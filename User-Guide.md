@@ -1,0 +1,58 @@
+# 📖 User Guide
+
+Welcome to the SteamOS Switcher user guide. This document covers everything from hardware/software requirements to daily usage.
+
+---
+
+## 🛠️ Prerequisites & Requirements
+
+Before installing, ensure your system meets these criteria to guarantee a seamless experience:
+
+### 1. Operating System
+* **Arch Linux** or Arch-based distributions (e.g., EndeavourOS, Manjaro).
+* **Display Manager:** Must use **SDDM** (standard for KDE Plasma).
+
+### 2. Desktop Environment
+* **KDE Plasma:** The scripts are specifically tuned to switch back to Plasma. While they can be adapted for others, KDE Plasma 6 is the recommended environment for the best Wayland support.
+
+### 3. Essential Packages
+Ensure these are installed on your system:
+* `gamescope`: For the Gaming Mode UI.
+* `steam`: Obviously!
+* `bash`: To run the core logic.
+* `sudo`: To handle session changes.
+
+### 4. Hardware Note
+* **GPU Drivers:** You should have your GPU drivers correctly configured (NVIDIA, AMD, or Intel). 
+* **Note for NVIDIA users:** Ensure you have DRM Kernel Mode Setting (KMS) enabled for the best Gamescope experience.
+
+---
+
+## 🎮 Daily Usage
+
+### 1. Entering Gaming Mode
+To enjoy the full console experience:
+1. **Log out** of your current session.
+2. On the **SDDM login screen**, open the **Session** menu (dropdown).
+3. Select **"SteamOS"** (or Steam/Gamescope).
+4. Log in, and Steam will boot directly into the Handheld UI.
+
+### 2. Switching to Desktop Mode
+When you are in Gaming Mode and want to go back to your Desktop:
+1. Press the **Steam Button** (or your mapped key).
+2. Go to **Power** > **Switch to Desktop**.
+3. The system will automatically transition to KDE Plasma.
+   * *Note: If it asks for a password, see the [Sudoers Setup](Sudoers-Setup) guide.*
+
+### 🔙 3. Returning to Gaming Mode (One-Click)
+Once on the Desktop, look for the **"Return to Gaming Mode"** icon:
+* Double-click it to jump straight back into the Steam UI.
+* This is a "one-way" shortcut designed to save you time.
+
+---
+
+## 🚀 Pro Tip: Wayland
+This switcher is optimized for **Wayland**. By using this modern protocol, you get better performance, no screen tearing, and a feeling that is identical to the actual Steam Deck.
+
+---
+[⬅️ Back to Home](Home)
