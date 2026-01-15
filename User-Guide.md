@@ -21,11 +21,11 @@ Ensure these are installed on your system. You can install them all at once with
 
 * **gamescope:** Required for the Gaming Mode UI.
 * **steam:** The core gaming platform.
-* **[MangoHud](https://github.com/flightlessmango/MangoHud) is an in-game overlay, it can display useful information and cap FPS.
+* [MangoHud](https://github.com/flightlessmango/MangoHud) is an in-game overlay, it can display useful information and cap FPS.
 
 ### 4. Optional Packages
 
-* **[GameMode](https://github.com/FeralInteractive/gamemode) is a daemon that automatically optimizes your system while playing games.
+* [GameMode](https://github.com/FeralInteractive/gamemode) is a daemon that automatically optimizes your system while playing games.
 
 `sudo pacman -S gamemode`
 
