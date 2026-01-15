@@ -42,7 +42,7 @@ To ensure Steam's advanced features work on Arch Linux, we must mimic the SteamO
 
 ## 3️⃣ gamescope-session (The Launcher):
 
-- What it does: It starts the Gamescope compositor with specific parameters (resolution, refresh rate) and then launches Steam in -gamepadui mode.
+- What it does: It starts the Gamescope compositor with specific parameters (resolution, refresh rate) and then launches Steam in SteamOs mode.
 
 - Why: This is what provides the actual "Console Experience". It creates the optimized environment where Steam runs exactly like it does on a Steam Deck.
 
