@@ -23,11 +23,11 @@ Ensure these are installed on your system. You can install them all at once with
 * **steam:** The core gaming platform.
 * **mangohud & lib32-mangohud:** Required for the performance overlay and system stability within our scripts.
 * **bash & sudo:** To run the core logic and handle session changes.
-
+[MangoHud](https://github.com/flightlessmango/MangoHud) is an in-game overlay, it can display useful information and cap FPS.
 ### 4. Optional Packages
 
-* **gamescope:** Required for the Gaming Mode UI.
-[GameMode](https://github.com/FeralInteractive/gamemode) is a daemon that automatically optimizes your system while playing games.
+* **gamemode:** [GameMode](https://github.com/FeralInteractive/gamemode) is a daemon that automatically optimizes your system while playing games.
+`sudo pacman -S gamemode`
 
 ### 4. Hardware Note
 * **GPU Drivers:** You should have your GPU drivers correctly configured (NVIDIA, AMD, or Intel). 
