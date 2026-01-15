@@ -29,15 +29,13 @@ Ensure these are installed on your system. You can install them all at once with
 
 `sudo pacman -S gamemode`
 
-5. Hardware & GPU Drivers (Vulkan Setup)
+###5. Hardware & GPU Drivers (Vulkan Setup)
 
 For the "Gaming Mode" to work, your Graphics Card (GPU) must support Vulkan. This is the technology that allows the SteamOS interface and modern games to run.
-Step 1: Check Vulkan Support
 
-First, verify if your GPU is compatible:
+Check if your GPU supports Vulkan
 
-    Search for your GPU model in the [Vulkan Hardware Database](http://vulkan.gpuinfo.org/).
-
+Search for your GPU in the [database](http://vulkan.gpuinfo.org/);
     Found it? You are good to go!
 
     Not on the list? Your GPU might be too old. You can still use Linux, but the "Gaming Mode" experience and modern game compatibility will be severely limited.
