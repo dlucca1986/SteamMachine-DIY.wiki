@@ -55,7 +55,7 @@ For the Gaming Mode to work, your Graphics Card (GPU) must support Vulkan. This 
 
 🔍 Step 1: Check Vulkan Support:
 
-- Search for your GPU in the [Vulkan Hardware Database](https://www.google.com/search?q=http://vulkan.gpuinfo.org/).
+- Search for your GPU in the [Vulkan Hardware Database](http://vulkan.gpuinfo.org/).
 
 If there’s an entry,.... You’re good to go!!
 
@@ -78,3 +78,20 @@ NVIDIA Users
 ```bash
 sudo pacman -S nvidia-utils lib32-nvidia-utils
 ```
+⚠️ Note: Remember to enable [DRM KMS](https://wiki.archlinux.org/title/NVIDIA#DRM_kernel_mode_setting) to avoid black screens.
+
+AMD Users (RADV - Recommended)
+```bash
+sudo pacman -S vulkan-radeon lib32-vulkan-radeon
+```
+AMD Users (AMDVLK - Alternative)
+```bash
+sudo pacman -S amdvlk lib32-amdvlk
+```
+Intel Users
+```bash
+sudo pacman -S vulkan-intel lib32-vulkan-intel
+```
+
+
+---
