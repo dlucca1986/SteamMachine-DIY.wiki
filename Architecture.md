@@ -19,6 +19,7 @@ To ensure Steam's advanced features work on Arch Linux, we must mimic the SteamO
 | `/usr/share/wayland-sessions/steam.desktop` | File | Enables the "SteamOS" entry in the SDDM login screen. |
 | `/usr/share/steamos-switcher/` | **Directory** | System backup for the `GameMode.desktop` shortcut. |
 | `/etc/sudoers.d/steamos-switcher` | Config | Security rule for passwordless session switching. |
+| `/etc/sddm.conf.d/steamos-switcher.conf` | Config | Dynamic State: Stores the last selected session for autologin. |
 
 ---
 
