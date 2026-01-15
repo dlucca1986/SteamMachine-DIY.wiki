@@ -42,6 +42,16 @@ Not on the list? That means your GPU is too old to support Vulkan. Without it, D
 Step 2: Install Core Vulkan Loader
 
 Open your terminal and install the essential Vulkan components:
+sudo pacman -S vulkan-icd-loader lib32-vulkan-icd-loader
+
+Step 3: Install GPU-Specific Drivers
+
+Install the driver that matches your hardware:
+
+    NVIDIA Users:
+sudo pacman -S nvidia-utils lib32-nvidia-utils
+(Note: Remember to enable [DRM KMS](https://www.google.com/search?q=https://wiki.archlinux.org/title/NVIDIA%23Kernel_mode_setting) to avoid black screens).
+AMD Users (RADV - Recommended):
 ---
 
 ## 🎮 Daily Usage
