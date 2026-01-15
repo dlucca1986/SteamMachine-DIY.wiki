@@ -24,6 +24,11 @@ Ensure these are installed on your system. You can install them all at once with
 * **mangohud & lib32-mangohud:** Required for the performance overlay and system stability within our scripts.
 * **bash & sudo:** To run the core logic and handle session changes.
 
+### 4. Optional Packages
+
+* **gamescope:** Required for the Gaming Mode UI.
+[GameMode](https://github.com/FeralInteractive/gamemode) is a daemon that automatically optimizes your system while playing games.
+
 ### 4. Hardware Note
 * **GPU Drivers:** You should have your GPU drivers correctly configured (NVIDIA, AMD, or Intel). 
 * **Note for NVIDIA users:** Ensure you have **DRM Kernel Mode Setting (KMS)** enabled for the best Gamescope experience.
@@ -50,11 +55,6 @@ When you are in Gaming Mode and want to go back to your Desktop:
 Once on the Desktop, look for the **"Return to Gaming Mode"** icon:
 * Double-click it to jump straight back into the Steam UI.
 * This is a "one-way" shortcut designed to save you time.
-
----
-
-## 🚀 Pro Tip: Wayland
-This switcher is optimized for **Wayland**. By using this modern protocol, you get better performance, no screen tearing, and a feeling that is identical to the actual Steam Deck.
 
 ---
 [⬅️ Back to Home](Home)
