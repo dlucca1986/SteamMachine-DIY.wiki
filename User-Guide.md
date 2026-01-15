@@ -31,3 +31,25 @@ sudo pacman -S steam gamescope mangohud lib32-mangohud
 🎮 [Steam](https://github.com/ValveSoftware/steam-runtime): A binary compatible runtime environment for Steam applications.
 
 📊 [MangoHud](https://github.com/flightlessmango/MangoHud): An in-game overlay to display system information and cap FPS.
+
+##➕ 4. Optional Packages
+
+⚡ [GameMode](https://github.com/FeralInteractive/gamemode): A daemon that automatically optimizes your system while playing games.
+To install:
+```bash
+sudo pacman -S gamemode
+```
+##⚙️ 5. Hardware & GPU Drivers (Vulkan Setup)
+
+For the Gaming Mode to work, your Graphics Card (GPU) must support Vulkan. This technology allows the SteamOS interface and modern games to run.
+🔍 Step 1: Check Vulkan Support
+
+    Search for your GPU in the [Vulkan Hardware Database](https://www.google.com/search?q=http://vulkan.gpuinfo.org/).
+
+    If there’s an entry: You’re good to go!
+
+    Not on the list? Your GPU is too old to support Vulkan. Without it, DXVK won’t work and performance will be worse.
+
+🏗️ Step 2: Install Core Vulkan Loader
+
+Open your terminal and install the essential Vulkan components:
