@@ -165,7 +165,5 @@ sudo pacman -S vulkan-intel lib32-vulkan-intel
 
 ```
 
-
-
 ---
-
+⬅️ [Back to Home](https://github.com/dlucca1986/SteamOS-Like-Session-Switcher-for-Linux-Desktop/wiki) :
