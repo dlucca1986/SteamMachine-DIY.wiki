@@ -19,7 +19,7 @@ Before installing, ensure your system meets these criteria to guarantee a seamle
 Ensure these are installed on your system. You can install them all at once with:
 `sudo pacman -S steam gamescope mangohud lib32-mangohud`
 
-* **gamescope:** Required for the Gaming Mode UI.
+* [Gamescope](https://github.com/ValveSoftware/gamescope) the micro-compositor formerly known as steamcompmgr.
 * **steam:** The core gaming platform.
 * [MangoHud](https://github.com/flightlessmango/MangoHud) is an in-game overlay, it can display useful information and cap FPS.
 
