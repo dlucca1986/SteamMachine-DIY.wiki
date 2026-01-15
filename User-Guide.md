@@ -20,7 +20,7 @@ Ensure these are installed on your system. You can install them all at once with
 `sudo pacman -S steam gamescope mangohud lib32-mangohud`
 
 * [Gamescope](https://github.com/ValveSoftware/gamescope) the micro-compositor formerly known as steamcompmgr.
-* **steam:** The core gaming platform.
+* [Steam](https://github.com/ValveSoftware/steam-runtime) A binary compatible runtime environment for Steam applications on Linux.
 * [MangoHud](https://github.com/flightlessmango/MangoHud) is an in-game overlay, it can display useful information and cap FPS.
 
 ### 4. Optional Packages
