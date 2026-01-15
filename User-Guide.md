@@ -59,3 +59,5 @@
 * 1. > 1. sudo pacman -S vulkan-intel lib32-vulkan-intel
 * 1. > 1. ---
 * 1. > 1. [⬅️ Back to Home](Home)
+***
+> 1. * __
