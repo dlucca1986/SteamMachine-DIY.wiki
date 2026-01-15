@@ -29,16 +29,14 @@ Ensure these are installed on your system. You can install them all at once with
 
 `sudo pacman -S gamemode`
 
-### 4. Hardware Note
+### 5. Hardware Note
+
 1. Check if your GPU supports Vulkan
 
 Search for your GPU in the [database](http://vulkan.gpuinfo.org/);
 
 If there’s an entry you’re good to go!
 Not on the list? That means your GPU is too old to support Vulkan. Without it, DXVK won’t work and performance and compatibility will be worse. However you still can game;
-
-    Skip next steps: 3. Install Vulkan and 4. Install Vulkan driver for your GPU driver.
-    Make sure to disable DXVK/D3DVK globally in [Lutris](https://discovery.endeavouros.com/wp-admin/post.php?post=2812&action=edit#heading--linux-gaming-lutris-config) and Steam.
 
 2. Install Vulkan
 
