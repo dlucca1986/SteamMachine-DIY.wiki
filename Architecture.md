@@ -106,7 +106,7 @@ To unlock the full "Console" experience, we use these scripts to satisfy Steam's
 
 1. **Trigger:** You click the "GameMode" icon on your Desktop or "Switch to Desktop" in Steam.
 2. **Logic:** `os-session-select` identifies the target environment.
-3. **Persistence:** `set-sddm-session` modifies `/var/lib/sddm/state.conf` to make the change permanent across reboots.
+3. **Persistence:** `set-sddm-session` modifies `/etc/sddm.conf.d/steamos-switcher.conf` to make the change permanent across reboots.
 4. **Execution:** The script restarts SDDM via `systemctl`.
 5. **Auto-Login:** SDDM reloads, reads the new state, and launches the chosen session (Plasma or Steam) immediately.
 
