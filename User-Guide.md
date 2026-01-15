@@ -52,28 +52,10 @@ Install the driver that matches your hardware:
 sudo pacman -S nvidia-utils lib32-nvidia-utils
 (Note: Remember to enable [DRM KMS](https://www.google.com/search?q=https://wiki.archlinux.org/title/NVIDIA%23Kernel_mode_setting) to avoid black screens).
 AMD Users (RADV - Recommended):
----
-
-## 🎮 Daily Usage
-
-### 1. Entering Gaming Mode
-To enjoy the full console experience:
-1. **Log out** of your current session.
-2. On the **SDDM login screen**, open the **Session** menu (dropdown).
-3. Select **"SteamOS"** (or Steam/Gamescope).
-4. Log in, and Steam will boot directly into the Handheld UI.
-
-### 2. Switching to Desktop Mode
-When you are in Gaming Mode and want to go back to your Desktop:
-1. Press the **Steam Button** (or your mapped key).
-2. Go to **Power** > **Switch to Desktop**.
-3. The system will automatically transition to KDE Plasma.
-   * *Note: If the screen stays black or asks for a password, see the [Sudoers Setup](Sudoers-Setup) guide.*
-
-### 🔙 3. Returning to Gaming Mode (One-Click)
-Once on the Desktop, look for the **"Return to Gaming Mode"** icon:
-* Double-click it to jump straight back into the Steam UI.
-* This is a "one-way" shortcut designed to save you time.
-
+sudo pacman -S vulkan-radeon lib32-vulkan-radeon
+AMD Users (AMDVLK - Alternative):
+sudo pacman -S amdvlk lib32-amdvlk
+Intel Users:
+sudo pacman -S vulkan-intel lib32-vulkan-intel
 ---
 [⬅️ Back to Home](Home)
