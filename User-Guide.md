@@ -29,41 +29,22 @@ Ensure these are installed on your system. You can install them all at once with
 
 `sudo pacman -S gamemode`
 
-### 5. Hardware Note
+5. Hardware & GPU Drivers (Vulkan Setup)
 
-1. Check if your GPU supports Vulkan
+For the "Gaming Mode" to work, your Graphics Card (GPU) must support Vulkan. This is the technology that allows the SteamOS interface and modern games to run.
+Step 1: Check Vulkan Support
 
-Search for your GPU in the [database](http://vulkan.gpuinfo.org/);
+First, verify if your GPU is compatible:
 
-If there’s an entry you’re good to go!
-Not on the list? That means your GPU is too old to support Vulkan. Without it, DXVK won’t work and performance and compatibility will be worse. However you still can game;
+    Search for your GPU model in the [Vulkan Hardware Database](http://vulkan.gpuinfo.org/).
 
-2. Install Vulkan
+    Found it? You are good to go!
 
-vulkan-icd-loader
-lib32-vulkan-icd-loader
+    Not on the list? Your GPU might be too old. You can still use Linux, but the "Gaming Mode" experience and modern game compatibility will be severely limited.
 
-3. Install GPU specific Vulkan
+Step 2: Install Core Vulkan Loader
 
-Nvidia
-
-nvidia-utils
-lib32-nvidia-utils
-
-AMD AMDVLK
-
-amdvlk
-lib32-amdvlk
-
-AMD RADV
-
-vulkan-radeon
-lib32-vulkan-radeon
-
-Intel
-
-vulkan-intel
-lib32-vulkan-intel
+Open your terminal and install the essential Vulkan components:
 ---
 
 ## 🎮 Daily Usage
