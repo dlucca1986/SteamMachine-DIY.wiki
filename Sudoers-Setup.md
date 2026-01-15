@@ -30,7 +30,7 @@ After running the command, you can verify that the rule is active by checking th
 
 
 ```
-cat /etc/sudoers.d/steamos-switcher
+sudo cat /etc/sudoers.d/steamos-switcher
 ```
 
 The output should show your username followed by the paths to the session scripts and the SDDM restart command.
