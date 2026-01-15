@@ -13,7 +13,7 @@ The cleanest way to handle permissions is to create a separate file in `/etc/sud
 Run this command in your terminal:
 
 ```bash
-echo "$USER ALL=(ALL) NOPASSWD: /usr/local/bin/os-session-select, /usr/local/bin/set-sddm-session, /usr/bin/systemctl restart sddm" | sudo tee /etc/sudoers.d/steamos-switcher
+echo "$USER ALL=(ALL) NOPASSWD: /usr/local/bin/os-session-select, /usr/local/bin/set-sddm-session, /usr/bin/systemctl restart sddm, /usr/bin/tee /etc/sddm.conf.d/steamos-switcher.conf" | sudo tee /etc/sudoers.d/steamos-switcher
 ```
 
 ### 🔍 Why is this the "Clean" way?
