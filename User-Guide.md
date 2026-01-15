@@ -35,10 +35,9 @@ For the "Gaming Mode" to work, your Graphics Card (GPU) must support Vulkan. Thi
 
 Check if your GPU supports Vulkan
 
-Search for your GPU in the [database](http://vulkan.gpuinfo.org/);
-    Found it? You are good to go!
-
-    Not on the list? Your GPU might be too old. You can still use Linux, but the "Gaming Mode" experience and modern game compatibility will be severely limited.
+* Search for your GPU in the [database](http://vulkan.gpuinfo.org/);
+If there’s an entry you’re good to go!
+Not on the list? That means your GPU is too old to support Vulkan. Without it, DXVK won’t work and performance and compatibility will be worse. However you still can game;
 
 Step 2: Install Core Vulkan Loader
 
