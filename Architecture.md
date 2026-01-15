@@ -1,60 +1,69 @@
 # 🏗️ Architecture & Logic
 
-This document provides full transparency on how the **SteamOS Switcher** works, where files are located, and how the session logic is handled.
+This document provides full transparency on how the **SteamOS Switcher** works, why we use symbolic links, and the purpose of every directory used.
 
 ---
 
-## 📁 File System Hierarchy
+## 📁 File System Hierarchy & Symbolic Links
 
-The installer places scripts and configurations in standard Linux directories to ensure compatibility and security.
+To ensure Steam's advanced features work on Arch Linux, we must mimic the SteamOS directory structure. We use **Symbolic Links** (symlinks) to redirect Steam's hardcoded calls to our custom scripts without cluttering your system.
 
-| Path | Purpose | Description |
+| Path | Type | Purpose |
 | :--- | :--- | :--- |
-| `/usr/local/bin/` | **Core Scripts** | Contains the main logic: `os-session-select`, `set-sddm-session`, `gamescope-session`, `jupiter-biosupdate`,`steamos-select-branch`,`steamos-session-select`,`steamos-update` |
-| `/usr/share/wayland-sessions/` | **Session Entry** | Adds "SteamOS" as a selectable session in your Login Screen (SDDM). |
-| `/etc/sudoers.d/` | **Permissions** | The `steamos-switcher` file that allows passwordless session hopping. |
+| `/usr/local/bin/os-session-select` | Script | The main orchestrator of the switch. |
+| `/usr/local/bin/set-sddm-session` | Script | Updates SDDM `state.conf` to change the default boot session. |
+| `/usr/local/bin/gamescope-session` | Script | Launches the Gamescope compositor with Steam Big Picture. |
+| `/usr/bin/os-session-select` | **Symlink** | Redirects to `/usr/local/bin/os-session-select`. |
+| `/usr/bin/set-sddm-session` | **Symlink** | Redirects to `/usr/local/bin/set-sddm-session`. |
+| `/usr/share/wayland-sessions/steam.desktop` | File | The entry that appears in the SDDM session menu. |
+| `/etc/sudoers.d/steamos-switcher` | Config | Security rule for passwordless switching. |
+
+### 📂 The `steamos-polkit-helpers` Folder
+Path: `/usr/bin/steamos-polkit-helpers/`
+
+Steam looks into this specific directory to execute privileged actions. We populate this folder with scripts that "bridge" Steam's requests to your Arch Linux system:
+* **Purpose:** It acts as a compatibility layer.
+* **Contents:** Scripts like `steamos-update`, `jupiter-biosupdate`, and `steamos-set-timezone`.
+* **Benefit:** This prevents "Permission Denied" errors within the Steam Deck UI.
 
 ---
 
-## ⚙️ How the Logic Works
+## 🔗 Why we use Symbolic Links?
 
-The switcher operates on a **"State-Swap"** logic. Instead of just launching an app, it reconfigures the Display Manager (SDDM) to remember your last choice.
+You might wonder why we don't just put everything in `/usr/bin/`. There are three key reasons:
 
-### 🔄 The Switching Cycle:
-
-1. **Initiation:** When you click "Gaming Mode", the script `os-session-select` is triggered.
-2. **Preference Write:** The script uses `set-sddm-session` to tell SDDM: *"The next time you start, boot into the Steam Gamescope session."*
-3. **Service Restart:** The script triggers `systemctl restart sddm`. This kills the current Desktop session and immediately starts the new one.
-4. **Seamless Boot:** Since the preference was saved, you bypass the login screen and land directly into Steam's Big Picture mode.
+1. **System Cleanliness:** By keeping the actual scripts in `/usr/local/bin/`, we follow Linux standards that separate user-installed scripts from system-managed binaries.
+2. **Steam Compatibility:** Steam is hardcoded to look for commands in `/usr/bin/steamos-session-select`. The symlink allows Steam to find what it needs while the actual logic stays safely in your "local" folder.
+3. **Easy Maintenance:** If you update the main script, all symlinks are automatically updated.
 
 ---
 
-## 📜 Script Breakdown
+## 📜 Script Breakdown (The "Fake" Scripts)
 
-### 1️⃣ `os-session-select`
-The main orchestrator. It detects your current environment and determines if you are trying to enter or exit Gaming Mode.
+To unlock the full SteamOS experience, we use "Shim" or "Dummy" scripts:
 
-### 2️⃣ `set-sddm-session`
-A specialized tool that modifies the SDDM configuration file (usually found in `/var/lib/sddm/state.conf`). It ensures that the change is persistent.
-
-### 3️⃣ `steam-gamescope-session`
-The wrapper that launches Steam. It doesn't just open Steam; it starts **Gamescope** (the micro-compositor) first, providing the authentic SteamOS console experience with proper scaling and performance.
+* **`jupiter-biosupdate`**: Steam checks for this to confirm it's running on Valve-certified environment. We provide a dummy version to unlock hardware-specific menu settings.
+* **`steamos-update`**: Instead of a broken link, this script can be pointed to `pacman` or simply tell Steam "System is up to date" to keep the UI clean.
+* **`steamos-select-branch`**: This allows the UI to show the "Beta/Stable" channel options without crashing.
 
 ---
 
-## 🛡️ Security & Permissions
+## ⚙️ The Switching Mechanism (Step-by-Step)
 
-We believe in the **Principle of Least Privilege**:
-
-* **Root Access:** `sudo` is only required for modifying SDDM state and restarting the service.
-* **Sudoers Rule:** The provided sudoers rule is **restricted** to specific file paths. It does not grant general root access to your user.
-* **No Binary Blobs:** All components are plain-text Bash scripts. You can inspect every single line of code before running it.
-
----
-
-## 🛠️ Uninstallation Logic
-We don't leave "trash" behind. The project is designed so that deleting the scripts and the sudoers rule completely reverts your system to its original state.
+1. **Trigger:** You click "Switch to Desktop" inside Steam.
+2. **Redirection:** Steam calls `/usr/bin/steamos-session-select`.
+3. **Symlink:** The system redirects that call to our script in `/usr/local/bin/os-session-select`.
+4. **Execution:** The script updates SDDM state and restarts the display manager.
+5. **Result:** You land back in KDE Plasma.
 
 ---
 
-[⬅️ Back to Home](Home)
+## 🛡️ Security & Integrity
+
+* **Human Readable:** Every file is a Bash script. No compiled binaries.
+* **Audit Ready:** You can inspect any script with `cat`.
+* **Minimal Sudo:** Only the bare minimum commands (restarting SDDM and writing its state) are authorized in `sudoers.d`.
+
+---
+
+[⬅️ Back to Home](https://github.com/dlucca1986/SteamOS-Like-Session-Switcher-for-Linux-Desktop/wiki)
