@@ -66,3 +66,15 @@ Without it, DXVK won’t work and performance will be worse.
 🏗️ Step 2: Install Core Vulkan Loader:
 
 Open your terminal and install the essential Vulkan components:
+To install:
+```bash
+sudo pacman -S vulkan-icd-loader lib32-vulkan-icd-loader
+```
+🏎️ Step 3: Install GPU-Specific Drivers
+
+Install the driver that matches your hardware:
+
+NVIDIA Users
+```bash
+sudo pacman -S nvidia-utils lib32-nvidia-utils
+```
