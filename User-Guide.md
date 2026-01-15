@@ -13,18 +13,20 @@ Before installing, ensure your system meets these criteria to guarantee a seamle
 * **Display Manager:** Must use **SDDM** (standard for KDE Plasma).
 
 ### 2. Desktop Environment
-* **KDE Plasma:** The scripts are specifically tuned to switch back to Plasma. While they can be adapted for others, KDE Plasma 6 is the recommended environment for the best Wayland support.
+* **KDE Plasma:** The scripts are specifically tuned to switch back to Plasma. KDE Plasma 6 is highly recommended for the best Wayland support.
 
 ### 3. Essential Packages
-Ensure these are installed on your system:
-* `gamescope`: For the Gaming Mode UI.
-* `steam`: Obviously!
-* `bash`: To run the core logic.
-* `sudo`: To handle session changes.
+Ensure these are installed on your system. You can install them all at once with:
+`sudo pacman -S steam gamescope mangohud lib32-mangohud`
+
+* **gamescope:** Required for the Gaming Mode UI.
+* **steam:** The core gaming platform.
+* **mangohud & lib32-mangohud:** Required for the performance overlay and system stability within our scripts.
+* **bash & sudo:** To run the core logic and handle session changes.
 
 ### 4. Hardware Note
 * **GPU Drivers:** You should have your GPU drivers correctly configured (NVIDIA, AMD, or Intel). 
-* **Note for NVIDIA users:** Ensure you have DRM Kernel Mode Setting (KMS) enabled for the best Gamescope experience.
+* **Note for NVIDIA users:** Ensure you have **DRM Kernel Mode Setting (KMS)** enabled for the best Gamescope experience.
 
 ---
 
@@ -42,7 +44,7 @@ When you are in Gaming Mode and want to go back to your Desktop:
 1. Press the **Steam Button** (or your mapped key).
 2. Go to **Power** > **Switch to Desktop**.
 3. The system will automatically transition to KDE Plasma.
-   * *Note: If it asks for a password, see the [Sudoers Setup](Sudoers-Setup) guide.*
+   * *Note: If the screen stays black or asks for a password, see the [Sudoers Setup](Sudoers-Setup) guide.*
 
 ### 🔙 3. Returning to Gaming Mode (One-Click)
 Once on the Desktop, look for the **"Return to Gaming Mode"** icon:
