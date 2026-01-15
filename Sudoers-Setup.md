@@ -37,4 +37,4 @@ The output should show your username followed by the paths to the session script
 
 ---
 
-⬅️ Back to Home https://github.com/dlucca1986/SteamOS-Like-Session-Switcher-for-Linux-Desktop/wiki
+⬅️ [Back to Home] (https://github.com/dlucca1986/SteamOS-Like-Session-Switcher-for-Linux-Desktop/wiki)
