@@ -26,4 +26,19 @@ Cause: Usually a conflict with the GPU driver or an unsupported refresh rate in 
 
 Fix: Ensure you are using the latest Mesa drivers (for AMD) or nvidia-open (for NVIDIA). You may also want to check the steamos-session-launch script to ensure the TARGET_WIDTH and HEIGHT match your monitor.
 
+🔍 Advanced Diagnostics (Logs)
+If the quick fixes don't work, we need to look under the hood. Our system tracks activity at two levels: Internal Scripts and System Journal.
 
+1️⃣ Project Logs (Internal Logic)
+Each core script maintains its own log file in /tmp/. These are the best place to check if our logic is failing.
+
+
+| Script | Log Path | Primary Focus |
+| :--- | :--- | :--- |
+| `os-session-select` | `/tmp/os-session-select.log` | Steam shutdown and session targeting. |
+| `set-sddm-session` | `/tmp/set-sddm-session.log` | SDDM config writing and NOPASSWD status. |
+| `steamos-session-launch` | `/tmp/steamos-session-launch.log` | Gamescope initialization and Vulkan env. |
+
+To watch all logs in real-time:
+
+tail -f /tmp/*.log
