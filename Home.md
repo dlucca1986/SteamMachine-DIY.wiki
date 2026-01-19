@@ -28,12 +28,12 @@ Solutions for common issues like session hangs, black screens, or missing deskto
 ---
 
 
-### 🌟 Project Goals
+### 🌟 Project Goals: 
+This project was born from a simple desire: **The seamless experience of SteamOS, with the absolute freedom of Arch Linux.**
 
-The goal of this switcher is to be:
-1. **Seamless:** Switching should feel like a console experience.
-2. **Transparent:** No hidden binaries, just clean Bash scripts.
-3. **Safe:** No overwriting of system files; we use modular configuration files (`/etc/sddm.conf.d/`).
+I wanted a system that feels like a console when I'm gaming, but remains a standard, uncompromised Linux desktop when I'm working. This switcher is a tribute to the incredible work put in by **Valve**, the community, and their partners. It allows you to appreciate the SteamOS interface while choosing exactly what to install and how to manage your own system.
+
+
 
 ---
 *Found a bug or have a suggestion? Feel free to open an Issue on the [Main Repository](../../).*
