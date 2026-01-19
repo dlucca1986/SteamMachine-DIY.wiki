@@ -2,7 +2,8 @@
 
 To achieve a seamless transition between Gaming Mode and Desktop Mode, the system requires permission to switch display sessions without a password prompt.
 
-Inside the Gamescope environment (Gaming Mode), password prompts cannot be displayed. Without a specific bypass rule, the "Switch to Desktop" command would simply fail or result in a black screen.
+Inside the Gamescope environment (Gaming Mode), password prompts cannot be displayed.
+Without a specific bypass rule, the "Switch to Desktop" command would simply fail or result in a black screen.
 
 
 ---
@@ -11,7 +12,8 @@ Inside the Gamescope environment (Gaming Mode), password prompts cannot be displ
 ## 🚀 Automated Setup
 Good news! The install.sh script handles this configuration automatically for you.
 
-It creates a dedicated security policy file located at /etc/sudoers.d/steamos-switcher. This is the professional way to handle permissions on Linux, as it leaves your main system configuration (/etc/sudoers) untouched.
+It creates a dedicated security policy file located at /etc/sudoers.d/steamos-switcher.
+This is the professional way to handle permissions on Linux, as it leaves your main system configuration (/etc/sudoers) untouched.
 
 
 ---
@@ -29,10 +31,14 @@ If you want to double-check the configuration or if the "Switch to Desktop" butt
 
 Run this command in your terminal:
 
-Bash
-
+```bash
 sudo cat /etc/sudoers.d/steamos-switcher
-Expected Output: The file should contain a line similar to this: %wheel ALL=(ALL) NOPASSWD: /usr/local/bin/os-session-select
+```
+The file should contain a line similar to this:
+
+```bash
+ %wheel ALL=(ALL) NOPASSWD: /usr/local/bin/os-session-select
+```
 
 (Note: %wheel refers to the administrator group on Arch Linux. If your user is part of this group, the rule is active.)
 
@@ -56,7 +62,13 @@ If you receive a "Permission Denied" error during a session switch:
 
 Ensure your user is part of the wheel group: groups $USER.
 
-Ensure the file has the correct permissions: sudo ls -l /etc/sudoers.d/steamos-switcher (it should be -r--r----- or 440).
+Ensure the file has the correct permissions:
+
+Run this command in your terminal:
+
+```bash
+sudo ls -l /etc/sudoers.d/steamos-switcher (it should be -r--r----- or 440).
+```
 
 
 ---
