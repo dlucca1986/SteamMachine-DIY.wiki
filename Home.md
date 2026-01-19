@@ -22,7 +22,13 @@ A deep dive into how the project works. Learn about the "Master/Helper" script s
 ### 🛠️ [Troubleshooting](Troubleshooting)
 Having issues with sessions? Screen staying black? Check here for common fixes and community-tested solutions.
 
+
+### ❓ Frequently Asked Questions (FAQ)
+Everything you need to know about using the SteamOS Switcher on your Linux system.
+
+
 ---
+
 
 ## 🌟 Project Goals
 
