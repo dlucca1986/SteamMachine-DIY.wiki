@@ -37,7 +37,7 @@ Ensure these are installed on your system. You can install them all at once with
 
 ```bash
 
-sudo pacman -S steam gamescope mangohud lib32-mangohud
+sudo pacman -S steam gamescope mangohud lib32-mangohud gamemode
 
 ```
 
@@ -50,6 +50,7 @@ sudo pacman -S steam gamescope mangohud lib32-mangohud
 
 - 📊 [MangoHud](https://github.com/flightlessmango/MangoHud): An in-game overlay to display system information and cap FPS.
 
+- ⚡ [GameMode](https://github.com/FeralInteractive/gamemode): A daemon that automatically optimizes your system while playing games.
 
 
 ---
@@ -57,17 +58,6 @@ sudo pacman -S steam gamescope mangohud lib32-mangohud
 
 
 ### ➕ 4. Optional Packages
-
-
-- ⚡ [GameMode](https://github.com/FeralInteractive/gamemode): A daemon that automatically optimizes your system while playing games.
-
-To install:
-
-```bash
-
-sudo pacman -S gamemode
-
-```
 
 
 ---
@@ -117,22 +107,6 @@ sudo pacman -S vulkan-icd-loader lib32-vulkan-icd-loader
 ### 🏎️ Step 3: Install GPU-Specific Drivers
 
 
-Install the driver that matches your hardware:
-
-
-- NVIDIA Users
-
-Open your terminal and install the nvidia drivers:
-
-```bash
-
-sudo pacman -S nvidia-utils lib32-nvidia-utils
-
-```
-
-⚠️ Note: Remember to enable [DRM KMS](https://wiki.archlinux.org/title/NVIDIA#DRM_kernel_mode_setting) to avoid black screens.
-
-
 - AMD Users (RADV - Recommended)
 
 
@@ -155,15 +129,6 @@ sudo pacman -S amdvlk lib32-amdvlk
 
 ```
 
-- Intel Users
-
-Open your terminal and install the intel drivers:
-
-```bash
-
-sudo pacman -S vulkan-intel lib32-vulkan-intel
-
-```
 
 ---
 ⬅️ [Back to Home](https://github.com/dlucca1986/SteamOS-Like-Session-Switcher-for-Linux-Desktop/wiki) :
