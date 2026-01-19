@@ -11,13 +11,10 @@ To ensure Steam's advanced features work on Arch Linux, we must mimic the SteamO
 | Path | Type | Purpose |
 | :--- | :--- | :--- |
 | `/usr/local/bin/` | **Directory** | **Master Source**: Contains all original scripts and logic. |
-| `/usr/bin/os-session-select` | **Symlink** | Redirects to `/usr/local/bin/os-session-select` (Global execution). |
-| `/usr/bin/steamos-update` | **Symlink** | Redirects to `/usr/local/bin/steamos-update`. |
-| `/usr/bin/jupiter-biosupdate` | **Symlink** | Redirects to `/usr/local/bin/jupiter-biosupdate`. |
-| `/usr/bin/steamos-select-branch` | **Symlink** | Redirects to `/usr/local/bin/steamos-select-branch`. |
-| `/usr/bin/steamos-polkit-helpers/` | **Directory** | Compatibility folder for Steam's privileged UI actions. |
+| `/usr/local/bin/steamos-helpers/` | **Directory** | **Original Shims**: Contains all original scripts and logic. |
+| `/usr/share/steamos-switcher/` | **Directory** | Contiene il template originale di GameMode.desktop. |
+| `/usr/bin/steamos-polkit-helpers/` | **Symlink/Dir** | Steam Bridge: Il punto di accesso dove Steam si aspetta di trovare gli helper per sbloccare le funzioni della UI |
 | `/usr/share/wayland-sessions/steam.desktop` | File | Enables the "SteamOS" entry in the SDDM login screen. |
-| `/usr/share/steamos-switcher/` | **Directory** | System backup for the `GameMode.desktop` shortcut. |
 | `/etc/sudoers.d/steamos-switcher` | Config | Security rule for passwordless session switching. |
 | `/etc/sddm.conf.d/steamos-switcher.conf` | Config | Dynamic State: Stores the last selected session for autologin. |
 
