@@ -14,10 +14,10 @@ Select a topic to learn more:
 The daily manual: how to switch modes, how to use the desktop shortcut, and what to expect during your gaming sessions.
 
 ### 🔑 [Sudoers Setup](Sudoers-Setup):
-**Essential Step!** Learn how to enable passwordless switching so you can jump between Desktop and Gaming mode without typing your password every time.
+Technical details about the passwordless switching logic automatically configured by the installer.
 
 ### 🏗️ [Architecture](Architecture):
-A deep dive into how the project works. Learn about the "Master/Helper" script structure and how we interact with SDDM safely.
+A deep dive into how the project works. Learn about the folder/script structure and how we interact with SDDM safely.
 
 ### ❓ [Frequently Asked Questions](Frequently-Asked-Questions):
 Quick answers to common questions about hardware compatibility (AMD/NVIDIA), Cloud Sync, and feature unlocking.
