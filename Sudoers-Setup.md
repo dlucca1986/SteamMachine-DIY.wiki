@@ -9,7 +9,7 @@ Without a specific bypass rule, the "Switch to Desktop" command would simply fai
 ---
 
 
-## 🚀 Automated Setup
+## 🚀 Automated Setup:
 Good news! The install.sh script handles this configuration automatically for you.
 
 It creates a dedicated security policy file located at /etc/sudoers.d/steamos-switcher.
@@ -26,7 +26,7 @@ Command: /usr/local/bin/os-session-select
 
 Scope: This allows the "Switch to Desktop" button to trigger the session change instantly.
 
-## 🛠️ Manual Verification
+## 🛠️ Manual Verification:
 If you want to double-check the configuration or if the "Switch to Desktop" button isn't working as expected, you can verify the rule manually.
 
 Run this command in your terminal:
@@ -57,7 +57,7 @@ Easy Removal: When you run uninstall.sh, this file is automatically deleted, res
 ---
 
 
-## ❓ Troubleshooting
+## ❓ Troubleshooting:
 If you receive a "Permission Denied" error during a session switch:
 
 Ensure your user is part of the wheel group: groups $USER.
@@ -70,8 +70,5 @@ Run this command in your terminal:
 sudo ls -l /etc/sudoers.d/steamos-switcher (it should be -r--r----- or 440).
 ```
 
-
 ---
-
-
 ⬅️ [Back to Home](https://github.com/dlucca1986/SteamOS-Like-Session-Switcher-for-Linux-Desktop/wiki) :
