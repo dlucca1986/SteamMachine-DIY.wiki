@@ -1,9 +1,9 @@
-## 🛠️ Troubleshooting
+### 🛠️ Troubleshooting
 This page helps you diagnose and fix common issues with the SteamOS Switcher.
 
 **Before diving into the logs**, please ensure your system is fully updated and you have restarted your computer to apply all changes and driver updates.
 
-### 🔄 Pre-Flight Check
+## 🔄 Pre-Flight Check
 First, ensure your system environment is ready by running these commands:
  
 * **Update your system:**
@@ -22,7 +22,9 @@ reboot
 
 ## 🚨 Common Issues & Quick Fixes
 
+
 ---
+
 
 ### **1. The "Return to Gaming Mode" icon is missing or not working**
 
@@ -96,7 +98,6 @@ sudo journalctl -u sddm -f
 journalctl --user -xe
 ```
 
-
 ## **💡 Pro-Tip for NVIDIA Users**
 If you see a black screen often, you likely need to enable DRM Kernel Mode Setting (KMS).
 
@@ -106,7 +107,6 @@ You must add `nvidia_drm.modeset=1` to your system's boot parameters (GRUB or sy
 
 Without this, Gamescope cannot claim the display socket properly.
 
+
 ---
-
-
 ⬅️ [Back to Home](https://github.com/dlucca1986/SteamOS-Like-Session-Switcher-for-Linux-Desktop/wiki) :
