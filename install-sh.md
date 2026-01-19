@@ -118,3 +118,7 @@ Finally, "bridge" scripts are deployed to emulate the SteamOS environment and sa
 
 Every file created can be instantly removed using the included uninstaller. 
 This project never overwrites original system binaries; it operates exclusively within `local` folders or through isolated configuration files in `.d/` directories.
+
+
+---
+⬅️ [Back to Home](https://github.com/dlucca1986/SteamOS-Like-Session-Switcher-for-Linux-Desktop/wiki) :
