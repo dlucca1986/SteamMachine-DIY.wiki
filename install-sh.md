@@ -1,6 +1,8 @@
 ### 🛠️ Deep Dive: The Installer Workflow [install.sh]
 
-This page provides a detailed technical breakdown of every action performed by the SteamOS Switcher installer. The entire process is designed to be atomic, secure, and non-intrusive.
+This page provides a detailed technical breakdown of every action performed by the SteamOS Switcher installer. 
+
+The entire process is designed to be secure, and non-intrusive.
 
 
 ---
@@ -86,9 +88,9 @@ The installer optimizes the Display Manager to handle Wayland compositors effect
 
 This is a critical step for gaming fluidity. The installer applies specialized Linux Capabilities to the Gamescope binary:
 
-Bash
-
+```Bash
 sudo setcap 'cap_sys_admin,cap_sys_nice,cap_ipc_lock+ep' $(command -v gamescope)
+```
 
 
 - **Why?** : This allows Gamescope to enable VRR (FreeSync), set process priorities (Nice), and lock memory (IPC Lock) 
@@ -98,7 +100,7 @@ sudo setcap 'cap_sys_admin,cap_sys_nice,cap_ipc_lock+ep' $(command -v gamescope)
 ---
 
 
-##🎭 Compatibility Shims Deployment:
+## 🎭 Compatibility Shims Deployment:
 
 Finally, "bridge" scripts are deployed to emulate the SteamOS environment and satisfy Steam Client requirements:
 
@@ -112,7 +114,7 @@ Finally, "bridge" scripts are deployed to emulate the SteamOS environment and sa
 ---
 
 
-##🛡️ Safety & Reversibility:
+## 🛡️ Safety & Reversibility:
 
 Every file created can be instantly removed using the included uninstaller. 
 This project never overwrites original system binaries; it operates exclusively within `local` folders or through isolated configuration files in `.d/` directories.
