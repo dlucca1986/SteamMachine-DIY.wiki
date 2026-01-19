@@ -40,7 +40,7 @@ The file should contain a line similar to this:
  %wheel ALL=(ALL) NOPASSWD: /usr/local/bin/os-session-select
 ```
 
-(Note: %wheel refers to the administrator group on Arch Linux. If your user is part of this group, the rule is active.)
+💡 Tip: (%wheel refers to the administrator group on Arch Linux. If your user is part of this group, the rule is active.)
 
 
 ---
