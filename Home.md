@@ -19,10 +19,10 @@ The daily manual: how to switch modes, how to use the desktop shortcut, and what
 ### 🏗️ [Architecture](Architecture)
 A deep dive into how the project works. Learn about the "Master/Helper" script structure and how we interact with SDDM safely.
 
-❓ [Frequently Asked Questions](Frequently Asked Questions)
+### ❓[Frequently Asked Questions](Frequently Asked Questions)
 Quick answers to common questions about hardware compatibility (AMD/NVIDIA), Cloud Sync, and feature unlocking.
 
-🛠️ [Troubleshooting](Troubleshooting)
+### 🛠️ [Troubleshooting](Troubleshooting)
 Solutions for common issues like session hangs, black screens, or missing desktop icons.
 
 ---
