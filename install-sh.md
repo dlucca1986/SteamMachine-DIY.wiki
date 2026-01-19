@@ -1,14 +1,16 @@
-🏗️ 1. Environment & Pre-Flight Checks
+### 🏗️ Environment & Pre-Flight Checks
 
-Prima di apportare modifiche, l'installer esegue un audit del sistema:
+Before applying any changes, the installer performs a comprehensive system audit:
 
-    Arch Linux Verification: Conferma che il sistema operativo sia basato su Arch.
+- **Arch Linux Verification** Confirms that the operating system is Arch-based.
 
-    Multilib Repository: Verifica se [multilib] è abilitato in /etc/pacman.conf. Se necessario, lo abilita per garantire la compatibilità con i driver Vulkan a 32-bit (essenziali per Proton).
+- **Multilib Repository**: Checks if the `[multilib]` repository is enabled in `/etc/pacman.conf`. 
 
-    Hardware Detection: Rileva la presenza di GPU AMD per assicurarsi che i driver vulkan-radeon siano configurati correttamente.
+    If missing, it enables it to ensure compatibility with 32-bit Vulkan drivers (Steam).
 
-📦 2. Dependency Management
+- **Hardware Detection**: Detects AMD GPUs to ensure that vulkan-radeon drivers are prioritized and correctly configured.
+
+###📦 Dependency Management
 
 L'installer sincronizza i database di pacman e installa i componenti core necessari:
 
@@ -38,7 +40,7 @@ Accesso limitato esclusivamente a:
 
     set-sddm-session: Per aggiornare dinamicamente l'autologin di SDDM.
 
-    steamos-return: Per gestire il ripristino della sessione Desktop.
+   steamos-session-select: Per gestire il ripristino della sessione Desktop.
 
 🖥️ 5. SDDM & Wayland Integration
 
