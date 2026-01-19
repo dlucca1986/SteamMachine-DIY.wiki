@@ -18,12 +18,16 @@ Before installing, ensure your system meets these criteria to guarantee a seamle
 
 * **Distro:** Arch Linux or Arch-based distributions (e.g., EndeavourOS, Manjaro).
 
+* **Hardware Architecture:** Full AMD Build Recommended.   This project is engineered to leverage AMD's open-source driver stack (Mesa/RADV).
+
 * **Display Manager:** Must use **SDDM** (standard for KDE Plasma).
 
 
 ### 🖥️ 2. Desktop Environment
 
 * **KDE Plasma:** The scripts are specifically tuned to switch back to Plasma. 
+
+* **Vulkan-Ready:** Since this is a Full AMD optimization, the session is built to run on Vulkan by default, ensuring maximum performance between the GPU and the Display.
 
 
 ---
@@ -32,7 +36,7 @@ Before installing, ensure your system meets these criteria to guarantee a seamle
 ### 📦 3. Essential Packages
 
 
-Ensure these are installed on your system. You can install them all at once with:
+Ensure these are installed on your system. You can install them all at once from your terminal with:
 
 
 ```bash
@@ -59,6 +63,7 @@ sudo pacman -S steam gamescope mangohud lib32-mangohud gamemode
 
 ### ➕ 4. Optional Packages
 
+- [Goverlay](https://github.com/benjamimgois/goverlay): Helps Linux gamers get the most out of their systems by providing an easy-to-use graphical interface to configure MangoHud, vkBasalt, and OptiScaler.
 
 ---
 
@@ -76,14 +81,10 @@ For the Gaming Mode to work, your Graphics Card (GPU) must support Vulkan. This 
 - Search for your GPU in the [Vulkan Hardware Database](http://vulkan.gpuinfo.org/).
 
 
-- If there’s an entry,.... You’re good to go!!
+- If your GPU is listed, you are ready to proceed! ✅.
 
 
-- Not on the list??? 
-
-- Your GPU is too old to support Vulkan. 
-
-- Without it, DXVK won’t work and performance will be worse.
+- Not on the list? Your GPU might lack native Vulkan support. Without it, Gamescope and DXVK cannot function properly
 
 
 ---
@@ -107,11 +108,11 @@ sudo pacman -S vulkan-icd-loader lib32-vulkan-icd-loader
 ### 🏎️ Step 3: Install GPU-Specific Drivers
 
 
-- AMD Users (RADV - Recommended)
+- AMD Users (RADV - High Performance & Recommended).
 
+This is the driver developed by Valve for SteamOS. It provides the best compatibility with Gamescope, HDR, and Ray Tracing.
 
 Open your terminal and install the amd drivers:
-
 
 ```bash
 
@@ -119,13 +120,42 @@ sudo pacman -S vulkan-radeon lib32-vulkan-radeon
 
 ```
 
-- AMD Users (AMDVLK - Alternative)
+- AMD Users (AMDVLK - Alternative).
+
+An alternative driver provided by AMD.
+
+- ⚠️ Note: Using both RADV and AMDVLK simultaneously may cause stability issues or performance conflicts. For this project, RADV is strongly recommended.
 
 Open your terminal and install the amd drivers:
 
 ```bash
 
 sudo pacman -S amdvlk lib32-amdvlk
+
+```
+
+
+### 🔄 6. What to Expect After Installation
+
+Once you have completed the installation and the mandatory Sudoers Setup, your system will gain new capabilities:
+
+* **A. The New Login Entry**: Look for a new session named **"SteamOS"** in your SDDM login screen. Selecting this will launch directly into the Gamescope-powered Gaming Mode.
+* **B. Seamless Switching**:
+    * **From Gaming Mode**: Use the **Power > Switch to Desktop** menu. The system will automatically log you out of Gamescope and launch your KDE Plasma session instantly.
+    * **From Desktop**: Use the new **"Return to Gaming Mode"** icon on your desktop to jump back into the console interface.
+* **C. Automatic Optimizations**:
+    * **Refresh Rate**: Locked to 120Hz (if supported).
+    * **GameMode**: Activated automatically for maximum CPU priority.
+    * **HDR/VRR**: Enabled at the compositor level for AMD hardware.
+
+
+💡 Tip: If anything goes wrong during the switch, you can always find a detailed log of the session at /tmp/gamescope-session.log. This is the first place to check if you encounter a black screen.
+
+Open your terminal :
+
+```bash
+
+cat /tmp/gamescope-session.log
 
 ```
 
