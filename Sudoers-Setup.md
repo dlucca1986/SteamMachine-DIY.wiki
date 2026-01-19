@@ -1,40 +1,65 @@
-# 🛡️ Sudoers Setup (Seamless Switching)
+## 🛡️ Sudoers Configuration (Automated)
 
-To allow a seamless transition between **Gaming Mode** and **Desktop Mode**, the system needs permission to switch sessions without asking for a password. 
+To achieve a seamless transition between Gaming Mode and Desktop Mode, the system requires permission to switch display sessions without a password prompt.
 
-In Gaming Mode, password prompts are often invisible or inaccessible, which would cause the system to hang. By creating a small "exception rule," we can make the switch instant and safe.
+Inside the Gamescope environment (Gaming Mode), password prompts cannot be displayed. Without a specific bypass rule, the "Switch to Desktop" command would simply fail or result in a black screen.
+
 
 ---
 
-### ⚡ Automatic Configuration (Recommended)
 
-The cleanest way to handle permissions is to create a separate file in `/etc/sudoers.d/`. This keeps your main system configuration untouched.
+## 🚀 Automated Setup
+Good news! The install.sh script handles this configuration automatically for you.
+
+It creates a dedicated security policy file located at /etc/sudoers.d/steamos-switcher. This is the professional way to handle permissions on Linux, as it leaves your main system configuration (/etc/sudoers) untouched.
+
+
+---
+
+
+## 🔍 What exactly was configured?
+The installer grants passwordless execution only to the specific command required to swap the session:
+
+Command: /usr/local/bin/os-session-select
+
+Scope: This allows the "Switch to Desktop" button to trigger the session change instantly.
+
+## 🛠️ Manual Verification
+If you want to double-check the configuration or if the "Switch to Desktop" button isn't working as expected, you can verify the rule manually.
 
 Run this command in your terminal:
 
-```bash
-echo "$USER ALL=(ALL) NOPASSWD: /usr/local/bin/os-session-select, /usr/local/bin/set-sddm-session, /usr/bin/systemctl restart sddm, /usr/bin/tee /etc/sddm.conf.d/steamos-switcher.conf" | sudo tee /etc/sudoers.d/steamos-switcher
-```
+Bash
 
-### 🔍 Why is this the "Clean" way?
-
-- Non-Invasive: It doesn't modify your main /etc/sudoers file. It creates a dedicated file called steamos-switcher.
-
-- Granular Control: It only grants passwordless access to the specific commands needed for the session switch. Everything else on your system remains protected by your password.
-
-- Easy Uninstallation: If you ever decide to remove the switcher, you can simply delete the rule with: sudo rm /etc/sudoers.d/steamos-switcher
-
-### 🛠️ Manual Verification
-
-After running the command, you can verify that the rule is active by checking the file content:
-
-
-```
 sudo cat /etc/sudoers.d/steamos-switcher
-```
+Expected Output: The file should contain a line similar to this: %wheel ALL=(ALL) NOPASSWD: /usr/local/bin/os-session-select
 
-The output should show your username followed by the paths to the session scripts and the SDDM restart command.
+(Note: %wheel refers to the administrator group on Arch Linux. If your user is part of this group, the rule is active.)
+
 
 ---
+
+
+## 🛡️ Why is this safe?
+Non-Invasive: It doesn't modify core system files. It lives in a dedicated directory.
+
+Granular Security: It only authorizes the session switcher. It does not give full root access to your user or other applications.
+
+Easy Removal: When you run uninstall.sh, this file is automatically deleted, restoring your system's original security state.
+
+
+---
+
+
+## ❓ Troubleshooting
+If you receive a "Permission Denied" error during a session switch:
+
+Ensure your user is part of the wheel group: groups $USER.
+
+Ensure the file has the correct permissions: sudo ls -l /etc/sudoers.d/steamos-switcher (it should be -r--r----- or 440).
+
+
+---
+
 
 ⬅️ [Back to Home](https://github.com/dlucca1986/SteamOS-Like-Session-Switcher-for-Linux-Desktop/wiki) :
