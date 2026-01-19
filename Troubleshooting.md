@@ -70,7 +70,7 @@ Each core script maintains its own log file in /tmp/. These are the best place t
 | Script | Log Path | Primary Focus |
 | :--- | :--- | :--- |
 | `os-session-select` | `/tmp/os-session-select.log` | Steam shutdown and session targeting. |
-| `set-sddm-session` | `/tmp/switch.log` | SDDM config writing and NOPASSWD status. |
+| `set-sddm-session` | `/tmp/sddm-restart.log` | SDDM config writing and NOPASSWD status. |
 | `steamos-session-launch` | `/tmp/gamescope-session.log` | Gamescope initialization and Vulkan env. |
 | `steamos-session-select` | `/tmp/steamos-return.log` | Removing autologin override to return to Desktop. |
 
