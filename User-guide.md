@@ -139,10 +139,17 @@ sudo pacman -S amdvlk lib32-amdvlk
 
 Once you have completed the installation and the mandatory Sudoers Setup, your system will gain new capabilities:
 
-* **A. The New Login Entry**: Look for a new session named **"SteamOS"** in your SDDM login screen. Selecting this will launch directly into the Gamescope-powered Gaming Mode.
+
+* **A. The New Login Entry**: Look for a new session named **"Steam (Gamescope)"** in your SDDM login screen. Selecting this will launch directly into the Gamescope-powered Gaming Mode.
+
+
 * **B. Seamless Switching**:
     * **From Gaming Mode**: Use the **Power > Switch to Desktop** menu. The system will automatically log you out of Gamescope and launch your KDE Plasma session instantly.
-    * **From Desktop**: Use the new **"Return to Gaming Mode"** icon on your desktop to jump back into the console interface.
+  
+
+ * **From Desktop**: Use the new "Return to Gaming Mode" icon on your desktop or find it in your Applications Menu ("System" category) to jump back into the console interface.
+
+
 * **C. Automatic Optimizations**:
     * **Refresh Rate**: Locked to 120Hz (if supported).
     * **GameMode**: Activated automatically for maximum CPU priority.
