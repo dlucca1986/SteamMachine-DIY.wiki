@@ -8,7 +8,7 @@ Without a specific bypass rule, the "Switch to Desktop" command would simply fai
 
 The install.sh script handles this configuration automatically for you.
 
-It creates a dedicated security policy file located at /etc/sudoers.d/steamos-switcher.
+It creates a dedicated security policy files located at /etc/sudoers.d/steamos-switcher.
 
 This is the professional way to handle permissions on Linux, as it leaves your main system configuration (/etc/sudoers) untouched.
 
@@ -17,9 +17,11 @@ This is the professional way to handle permissions on Linux, as it leaves your m
 
 
 ## 🔍 What exactly was configured?
-The installer grants passwordless execution only to the specific command required to swap the session:
+The installer grants passwordless execution only to these specific command required to swap the session:
 
-Command: /usr/local/bin/os-session-select
+`/usr/local/bin/os-session-select`
+ 
+`/usr/local/bin/steamos-session-select`
 
 Scope: This allows the "Switch to Desktop" button to trigger the session change instantly.
 
@@ -34,7 +36,7 @@ sudo cat /etc/sudoers.d/steamos-switcher
 The file should contain a line similar to this:
 
 ```bash
- %wheel ALL=(ALL) NOPASSWD: /usr/local/bin/os-session-select
+ %wheel ALL=(ALL) NOPASSWD: /usr/local/bin/os-session-select,/usr/local/bin/steamos-session-select
 ```
 
 💡 Tip: (%wheel refers to the administrator group on Arch Linux. If your user is part of this group, the rule is active.)
