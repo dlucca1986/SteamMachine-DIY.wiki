@@ -2,7 +2,7 @@
 # 📖 User Guide
 
 
-Welcome to the **SteamOS Switcher** user guide.
+Welcome to the **SteamMachine-DIY** user guide.
 
 This document covers everything from hardware/software requirements to daily usage.
 
