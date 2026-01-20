@@ -2,7 +2,9 @@
 # 📖 User Guide
 
 
-Welcome to the **SteamOS Switcher** user guide. This document covers everything from hardware/software requirements to daily usage.
+Welcome to the **SteamOS Switcher** user guide.
+
+This document covers everything from hardware/software requirements to daily usage.
 
 
 ---
@@ -57,6 +59,7 @@ sudo pacman -S steam gamescope mangohud lib32-mangohud gamemode
 - ⚡ [GameMode](https://github.com/FeralInteractive/gamemode): A daemon that automatically optimizes your system while playing games.
 
 
+
 ---
 
 
@@ -65,8 +68,17 @@ sudo pacman -S steam gamescope mangohud lib32-mangohud gamemode
 
 - [Goverlay](https://github.com/benjamimgois/goverlay): Helps Linux gamers get the most out of their systems by providing an easy-to-use graphical interface to configure MangoHud, vkBasalt, and OptiScaler.
 
----
+- [LACT](https://github.com/ilya-zlobintsev/LACT): This application allows you to control your AMD, Nvidia or Intel GPU on a Linux system.
 
+- [Bottles](https://github.com/bottlesdevs/Bottles):
+Run Windows software and games on Linux.
+
+- [ProtonUp-Qt](https://davidotek.github.io/protonup-qt/): Install and manage Proton-GE for Steam and Wine-GE for Lutris with this graphical user interface. Based on AUNaseef's ProtonUp, made with Python 3 and Qt 6.
+
+- [Lutris](https://lutris.net/): Lutris helps you install and play video games from all eras and from most gaming systems. By leveraging and combining existing emulators, engine re-implementations and compatibility layers, it gives you a central interface to launch all your games.
+
+
+---
 
 
 ### ⚙️ 5. Hardware & GPU Drivers (Vulkan Setup)
