@@ -25,6 +25,9 @@ Before installing, ensure your system meets these criteria to guarantee a seamle
 * **Display Manager:** Must use **SDDM** (standard for KDE Plasma).
 
 
+---
+
+
 ### 🖥️ 2. Desktop Environment
 
 * **KDE Plasma:** The scripts are specifically tuned to switch back to Plasma. 
