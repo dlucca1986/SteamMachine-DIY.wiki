@@ -3,16 +3,13 @@
 To achieve a seamless transition between Gaming Mode and Desktop Mode, the system requires permission to switch display sessions without a password prompt.
 
 Inside the Gamescope environment (Gaming Mode), password prompts cannot be displayed.
+
 Without a specific bypass rule, the "Switch to Desktop" command would simply fail or result in a black screen.
 
-
----
-
-
-## 🚀 Automated Setup:
-Good news! The install.sh script handles this configuration automatically for you.
+The install.sh script handles this configuration automatically for you.
 
 It creates a dedicated security policy file located at /etc/sudoers.d/steamos-switcher.
+
 This is the professional way to handle permissions on Linux, as it leaves your main system configuration (/etc/sudoers) untouched.
 
 
