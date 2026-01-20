@@ -24,10 +24,6 @@ Before installing, ensure your system meets these criteria to guarantee a seamle
 
 * **Display Manager:** Must use **SDDM** (standard for KDE Plasma).
 
-
----
-
-
 ### 🖥️ 2. Desktop Environment
 
 * **KDE Plasma:** The scripts are specifically tuned to switch back to Plasma. 
@@ -102,8 +98,6 @@ For the Gaming Mode to work, your Graphics Card (GPU) must support Vulkan. This 
 - Not on the list? Your GPU might lack native Vulkan support. Without it, Gamescope and DXVK cannot function properly
 
 
----
-
 ### 🏗️ Step 2: Install Core Vulkan Loader:
 
 
@@ -115,9 +109,6 @@ Open your terminal and install the essential Vulkan components:
 sudo pacman -S vulkan-icd-loader lib32-vulkan-icd-loader
 
 ```
-
-
----
 
 
 ### 🏎️ Step 3: Install GPU-Specific Drivers
@@ -148,6 +139,9 @@ Open your terminal and install the amd drivers:
 sudo pacman -S amdvlk lib32-amdvlk
 
 ```
+
+
+---
 
 
 ### 🔄 6. What to Expect After Installation
