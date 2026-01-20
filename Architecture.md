@@ -1,6 +1,6 @@
 ### 🏗️ Architecture & Logic
 
-This document provides full transparency on how the **SteamOS Switcher** works, our use of symbolic links, and the tactical purpose of each system component.
+This document provides full transparency on how the **SteamMachine-DIY** works, our use of symbolic links, and the tactical purpose of each system component.
 
 
 ---
