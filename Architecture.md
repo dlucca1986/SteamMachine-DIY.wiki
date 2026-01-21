@@ -87,4 +87,4 @@ To ensure Steam's advanced features work seamlessly, we mimic the SteamOS struct
 
 
 ---
-[⬅️ Back to Home](https://github.com/dlucca1986/SteamOS-Like-Session-Switcher-for-Linux-Desktop/wiki)
+[⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
