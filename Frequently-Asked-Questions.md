@@ -68,4 +68,4 @@ Everything you need to know about using the SteamOS Switcher on your Linux syste
 
 
 ---
-⬅️ [Back to Home](https://github.com/dlucca1986/SteamOS-Like-Session-Switcher-for-Linux-Desktop/wiki) :
+⬅️ [Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki) :
