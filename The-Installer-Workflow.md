@@ -102,11 +102,11 @@ sudo setcap 'cap_sys_admin,cap_sys_nice,cap_ipc_lock+ep' $(command -v gamescope)
 
 Finally, "bridge" scripts are deployed to emulate the SteamOS environment and satisfy Steam Client requirements:
 
-`jupiter-biosupdate`: Responds "OK" to firmware/BIOS checks.
+- `jupiter-biosupdate`: Responds "OK" to firmware/BIOS checks.
 
-`steamos-update`: Simulates successful OTA update checks.
+- `steamos-update`: Simulates successful OTA update checks.
 
-`steamos-set-timezone`: Intercepts UI localization requests to prevent settings errors.
+- `steamos-set-timezone`: Intercepts UI localization requests to prevent settings errors.
 
 
 ---
