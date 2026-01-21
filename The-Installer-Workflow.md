@@ -1,4 +1,5 @@
-### 🛠️ Deep Dive:
+## 🛠️ Deep Dive:
+
 This page provides a detailed technical breakdown of every action performed by the SteamOS Switcher installer. 
 
 The entire process is designed to be secure, and non-intrusive.
@@ -51,7 +52,7 @@ A dedicated directory hierarchy is created to keep the host system clean and org
 ---
 
 
-## 🔐 4. Privileged Access (Sudoers):
+## 🔐 Privileged Access (Sudoers):
 
 To enable seamless session switching without password prompts (matching the Steam Deck experience), a specific rule is created in: 
 `/etc/sudoers.d/steamos-switcher`.
@@ -67,7 +68,7 @@ Access is strictly limited to:
 
 
 
-## 🖥️ 5. SDDM & Wayland Integration:
+## 🖥️ SDDM & Wayland Integration:
 
 The installer optimizes the Display Manager to handle Wayland compositors effectively:
 
@@ -81,7 +82,7 @@ The installer optimizes the Display Manager to handle Wayland compositors effect
 ---
 
 
-## 🚀 6. Performance Optimization (`setcap`):
+## 🚀 Performance Optimization (`setcap`):
 
 This is a critical step for gaming fluidity. The installer applies specialized Linux Capabilities to the Gamescope binary:
 
