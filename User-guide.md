@@ -1,4 +1,3 @@
-
 # 📖 User Guide
 
 
@@ -10,19 +9,19 @@ This document covers everything from hardware/software requirements to daily usa
 ---
 
 
-### 🛠️ Prerequisites & Requirements
-
-
-Before installing, ensure your system meets these criteria to guarantee a seamless experience.
-
-
 ### 📍 1. Operating System
 
 * **Distro:** Arch Linux or Arch-based distributions (e.g., EndeavourOS, Manjaro).
 
-* **Hardware Architecture:** Full AMD Build Recommended.   This project is engineered to leverage AMD's open-source driver stack (Mesa/RADV).
+* **Hardware Architecture:** Full AMD Build Recommended. 
+
+    This project is engineered to leverage AMD's open-source driver stack (Mesa/RADV).
 
 * **Display Manager:** Must use **SDDM** (standard for KDE Plasma).
+
+
+---
+
 
 ### 🖥️ 2. Desktop Environment
 
@@ -34,17 +33,7 @@ Before installing, ensure your system meets these criteria to guarantee a seamle
 ---
 
 
-### 📦 3. Essential Packages
-
-
-Ensure these are installed on your system. You can install them all at once from your terminal with:
-
-
-```bash
-
-sudo pacman -S steam gamescope mangohud lib32-mangohud gamemode
-
-```
+### 📦 3. Installed Packages
 
 
 - 🚀 [Gamescope](https://github.com/ValveSoftware/gamescope): The micro-compositor formerly known as steamcompmgr.
@@ -58,9 +47,7 @@ sudo pacman -S steam gamescope mangohud lib32-mangohud gamemode
 - ⚡ [GameMode](https://github.com/FeralInteractive/gamemode): A daemon that automatically optimizes your system while playing games.
 
 
-
 ---
-
 
 
 ### ➕ 4. Optional Packages
@@ -80,71 +67,7 @@ Run Windows software and games on Linux.
 ---
 
 
-### ⚙️ 5. Hardware & GPU Drivers (Vulkan Setup)
-
-
-For the Gaming Mode to work, your Graphics Card (GPU) must support Vulkan. This technology allows the SteamOS interface and modern games to run.
-
-
-### 🔍 Step 1: Check Vulkan Support:
-
-
-- Search for your GPU in the [Vulkan Hardware Database](http://vulkan.gpuinfo.org/).
-
-
-- If your GPU is listed, you are ready to proceed! ✅.
-
-
-- Not on the list? Your GPU might lack native Vulkan support. Without it, Gamescope and DXVK cannot function properly
-
-
-### 🏗️ Step 2: Install Core Vulkan Loader:
-
-
-Open your terminal and install the essential Vulkan components:
-
-
-```bash
-
-sudo pacman -S vulkan-icd-loader lib32-vulkan-icd-loader
-
-```
-
-
-### 🏎️ Step 3: Install GPU-Specific Drivers
-
-
-- AMD Users (RADV - High Performance & Recommended).
-
-This is the driver developed by Valve for SteamOS. It provides the best compatibility with Gamescope, HDR, and Ray Tracing.
-
-Open your terminal and install the amd drivers:
-
-```bash
-
-sudo pacman -S vulkan-radeon lib32-vulkan-radeon
-
-```
-
-- AMD Users (AMDVLK - Alternative).
-
-An alternative driver provided by AMD.
-
-- ⚠️ Note: Using both RADV and AMDVLK simultaneously may cause stability issues or performance conflicts. For this project, RADV is strongly recommended.
-
-Open your terminal and install the amd drivers:
-
-```bash
-
-sudo pacman -S amdvlk lib32-amdvlk
-
-```
-
-
----
-
-
-### 🔄 6. What to Expect After Installation
+### 🔄 5. What to Expect After Installation
 
 Once you have completed the installation and the mandatory Sudoers Setup, your system will gain new capabilities:
 
@@ -165,16 +88,18 @@ Once you have completed the installation and the mandatory Sudoers Setup, your s
     * **HDR/VRR**: Enabled at the compositor level for AMD hardware.
 
 
-💡 Tip: If anything goes wrong during the switch, you can always find a detailed log of the session at /tmp/gamescope-session.log. This is the first place to check if you encounter a black screen.
+---
 
-Open your terminal :
 
-```bash
+### 🛡️ 6. Why we chose RADV over AMDVLK:
+Many users ask which driver they should use. SteamMachine-DIY enforces the use of RADV for the following reasons:
 
-cat /tmp/gamescope-session.log
+- Official Standard: It is the official driver chosen by Valve for the Steam Deck and SteamOS.
 
-```
+- Full Feature Support: It is currently the only driver that guarantees stable support for Gamescope, HDR colors, and advanced shading features.
+
+- Rock-Solid Stability: It prevents the frequent crashes and flickering often encountered with the AMDVLK driver in Wayland environments.
 
 
 ---
-⬅️ [Back to Home](https://github.com/dlucca1986/SteamOS-Like-Session-Switcher-for-Linux-Desktop/wiki) :
+⬅️ [Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki) :
