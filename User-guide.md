@@ -85,7 +85,7 @@ Run Windows software and games on Linux.
 
     * **Hardware-Aware Scaling**:The script queries the DRM kernel interface to ensure your requested resolution never exceeds the physical limits of your monitor, preventing "Out of Range" errors.
 
-    * **Safety Watchdog**: If a display driver crash occurs during the first 3 seconds, the system automatically triggers an Emergency Fallback (720p/60Hz) and preserves your broken config for inspection.
+    * **Safety Watchdog**: If a display driver crash occurs during the first 3 seconds, the system triggers an Emergency Fallback. It renames your current configuration to config.broken for inspection and launches a safe-mode session using native hardware negotiation to ensure you can always return to the UI and fix your settings.
 
     * **User Tailored**: All settings (HDR, VRR, Resolution) are easily customizable via the ~/.config/steamos-diy/config file.
 
