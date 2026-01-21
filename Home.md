@@ -26,7 +26,7 @@ A deep dive into how the project works. Learn about the folder/script structure 
 A deep dive into the intelligent launcher that manages Gamescope, hardware detection, and the safety "Watchdog" to prevent black screens.
 
 ### ❓ [Frequently Asked Questions](Frequently-Asked-Questions):
-Quick answers to common questions about hardware compatibility (AMD/NVIDIA), Cloud Sync, and feature unlocking.
+Quick answers to common questions.
 
 ### 🛠️ [Troubleshooting](Troubleshooting):
 Solutions for common issues like session hangs, black screens, or missing desktop icons.
