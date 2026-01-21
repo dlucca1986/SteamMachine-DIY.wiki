@@ -13,9 +13,8 @@ This document covers everything from hardware/software requirements to daily usa
 
 * **Distro:** Arch Linux or Arch-based distributions (e.g., EndeavourOS, Manjaro).
 
-* **Hardware Architecture:** Full AMD Build Recommended. 
-
-    This project is engineered to leverage AMD's open-source driver stack (Mesa/RADV).
+* **Hardware Architecture:** AMD & Intel Open Source Build.. 
+  * This project is engineered to leverage the high-performance Mesa driver stack (RADV for AMD, ANV for Intel).
 
 * **Display Manager:** Must use **SDDM** (standard for KDE Plasma).
 
@@ -100,12 +99,13 @@ Run Windows software and games on Linux.
 ---
 
 
-### 🛡️ Why we chose RADV over AMDVLK:
-Many users ask which driver they should use. SteamMachine-DIY enforces the use of RADV for the following reasons:
+### 🛡️ Why we choose Open Source Drivers (Mesa):
 
-- Official Standard: It is the official driver chosen by Valve for the Steam Deck and SteamOS.
+SteamMachine-DIY enforces the use of RADV (AMD) and ANV (Intel) via the Mesa driver stack for the following reasons:
 
-- Full Feature Support: It is currently the only driver that guarantees stable support for Gamescope, HDR colors, and advanced shading features.
+- Official Standard: RADV is the official driver chosen by Valve for the Steam Deck and SteamOS.
+
+- Full Feature Support: These drivers guarantee stable support for Gamescope, HDR colors, and advanced shading features that are often broken or missing in proprietary stacks.
 
 - Rock-Solid Stability: It prevents the frequent crashes and flickering often encountered with the AMDVLK driver in Wayland environments.
 
