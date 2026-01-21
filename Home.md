@@ -31,6 +31,10 @@ Quick answers to common questions.
 ### 🛠️ [Troubleshooting](Troubleshooting):
 Solutions for common issues like session hangs, black screens, or missing desktop icons.
 
+### 🔗 [Useful Links & Resources](Useful Links & Resources): 
+A curated list of tools, guides, and communities to help you get the most out of your DIY Steam Machine.
+
+
 ---
 
 
