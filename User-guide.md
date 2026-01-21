@@ -44,6 +44,7 @@ This document covers everything from hardware/software requirements to daily usa
 
 - 📊 [MangoHud](https://github.com/flightlessmango/MangoHud): An in-game overlay to display system information and cap FPS.
 
+
 - ⚡ [GameMode](https://github.com/FeralInteractive/gamemode): A daemon that automatically optimizes your system while playing games.
 
 
@@ -83,9 +84,10 @@ Once you have completed the installation and the mandatory Sudoers Setup, your s
 
 
 * **C. Automatic Optimizations**:
-    * **Refresh Rate**: Locked to 120Hz (if supported).
-    * **GameMode**: Activated automatically for maximum CPU priority.
-    * **HDR/VRR**: Enabled at the compositor level for AMD hardware.
+    * **Refresh Rate**: Locked to 60Hz.
+    * **Performance Ready**: GameMode is engaged automatically for maximum CPU priority, and MangoHUD support is pre-configured.
+    * **Safety Watchdog**: A dedicated monitor tracks the session startup; if a display error occurs, it automatically rolls back to a safe 720p/60Hz mode
+    * **User Tailored**: All settings (HDR, VRR, Resolution) are easily customizable via the ~/.config/steamos-diy/config file.
 
 
 ---
