@@ -1,4 +1,12 @@
-## 🛡️ Sudoers Configuration (Automated)
+## 🛡️ Sudoers Configuration
+
+This document covers the security policies and permission overrides configured by the installer to enable seamless, passwordless transitions between Desktop and Gaming Mode.
+
+
+---
+
+
+## 🛡️ Automated Security Setup
 
 To achieve a seamless transition between Gaming Mode and Desktop Mode, the system requires permission to switch display sessions without a password prompt.
 
@@ -24,6 +32,10 @@ The installer grants passwordless execution only to these specific commands requ
 - `/usr/local/bin/steamos-session-select` : **(Handles the session return logic)**
 
 Scope: This allows the "Switch to Desktop" button to trigger the session change instantly.
+
+
+---
+
 
 ## 🛠️ Manual Verification:
 If you want to double-check the configuration or if the "Switch to Desktop" button isn't working as expected, you can verify the rule manually.
@@ -60,15 +72,19 @@ Easy Removal: When you run uninstall.sh, this file is automatically deleted, res
 ## ❓ Troubleshooting:
 If you receive a "Permission Denied" error during a session switch:
 
-Ensure your user is part of the wheel group: groups $USER.
+- **Check Group Membership**: Ensure your user is part of the `wheel `group:
 
-Ensure the file has the correct permissions:
+`groups $USER`
 
-Run this command in your terminal:
+- **Verify File Permissions**: Sudo ignores policy files if they are too "open". 
+
+The file must have **440** permissions. 
+
+Check it with:
 
 ```bash
 sudo ls -l /etc/sudoers.d/steamos-switcher (it should be -r--r----- or 440).
 ```
 
 ---
-⬅️ [Back to Home](https://github.com/dlucca1986/SteamOS-Like-Session-Switcher-for-Linux-Desktop/wiki) :
+⬅️ [Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki) :
