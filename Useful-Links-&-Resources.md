@@ -23,6 +23,7 @@ A curated list of tools, guides, and communities to help you get the most out of
 ## 📚 **Deep Dive: Arch Wiki & Guides**
 * [Arch Wiki - Gaming](https://wiki.archlinux.org/title/Gaming): The definitive guide to gaming on Arch.
 * [Arch Wiki - AMDGPU](https://wiki.archlinux.org/title/AMDGPU): Official documentation for the AMD open-source driver.
+* [Arch Wiki - Intel Graphics](https://wiki.archlinux.org/title/Intel_graphics): Official documentation for Intel's open source driver stack.
 * [Arch Wiki - Improving Performance](https://wiki.archlinux.org/title/Improving_performance): A must-read for system-wide optimizations.
 * [Arch Wiki - Vulkan](https://wiki.archlinux.org/title/Vulkan): Vulkan is a low-overhead, cross-platform 3D graphics and compute API. First released in 2016, it is a successor to OpenGL.
 * [EndeavourOS Gaming 101](https://discovery.endeavouros.com/gaming/gaming-101/2022/01/): An excellent, user-friendly entry point for new users.
