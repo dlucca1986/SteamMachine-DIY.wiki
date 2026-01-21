@@ -22,7 +22,7 @@ Technical details about the passwordless switching logic automatically configure
 ### 🏗️ [Architecture](Architecture):
 A deep dive into how the project works. Learn about the folder/script structure and how we interact with SDDM safely.
 
-### 🚀 [steamos-session-launch](steamos-session-launch):
+### 🚀 [Steamos-Session-Launch](Steamos-Session-Launch):
 
 ### ❓ [Frequently Asked Questions](Frequently-Asked-Questions):
 Quick answers to common questions about hardware compatibility (AMD/NVIDIA), Cloud Sync, and feature unlocking.
