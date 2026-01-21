@@ -1,6 +1,10 @@
-## 🚀 steamos-session-launch: The 
+## 🚀 steamos-session-launch: The Session Orchestrator
 
-steamos-session-launch is the intelligent orchestrator of your gaming session. Its job is to launch Steam within Gamescope, ensuring that the session always starts, regardless of user configuration errors or hardware limitations.
+This document describes the technical logic, safety mechanisms, and configuration options of the steamos-session-launch script, which serves as the primary entry point for the SteamMachine-DIY gaming session.
+
+
+---
+
 
 ## 🛠️ What does it do?
 The script manages the transition between the Desktop (KDE/GNOME) and the Gaming Mode. Its main functions are:
@@ -22,7 +26,7 @@ If you manually enter flags in CUSTOM_ARGS that are known to break a standalone 
 - **Layer: Hardware Awareness**
 The script directly queries the Linux kernel (/sys/class/drm/) to determine the maximum physical resolution of your screen.
 
--   Example: If you set 4K in the config file but connect the PC to a 1080p monitor (or your mini-laptop’s 720p panel), the script corrects the values before launching to prevent a "No Signal" or "Out of Range" black screen.
+  - **Example**: If you set 4K in the config file but connect the PC to a 1080p monitor (or your mini-laptop’s 720p panel), the script corrects the values before launching to prevent a "No Signal" or "Out of Range" black screen.
 
 - **Layer: The Watchdog (Heartbeat Monitor)**
 After launching, the script monitors the process for 3 seconds. If Gamescope dies during this interval, the script recognizes that the video parameters were incompatible, renames the corrupted config file to .broken, and launches an emergency session.
@@ -76,3 +80,7 @@ Scenario | What happens? | Launcher Action
 
 ## 📂 Logs and Debugging
 If anything goes wrong, you can always check the log file: cat /tmp/gamescope-session.log This file records all steps, including "scrubbed" flags and hardware corrections.
+
+
+---
+⬅️ [Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki) :
