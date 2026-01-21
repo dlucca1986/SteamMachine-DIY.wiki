@@ -98,15 +98,6 @@ sudo journalctl -u sddm -f
 journalctl --user -xe
 ```
 
-## **💡 Pro-Tip for NVIDIA Users**
-If you see a black screen often, you likely need to enable DRM Kernel Mode Setting (KMS).
-
-This allows the Gaming Mode to "take control" of your screen.
-
-You must add `nvidia_drm.modeset=1` to your system's boot parameters (GRUB or systemd-boot).
-
-Without this, Gamescope cannot claim the display socket properly.
-
 
 ---
-⬅️ [Back to Home](https://github.com/dlucca1986/SteamOS-Like-Session-Switcher-for-Linux-Desktop/wiki) :
+⬅️ [Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki) :
