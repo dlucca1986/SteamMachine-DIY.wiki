@@ -9,7 +9,7 @@ This document covers everything from hardware/software requirements to daily usa
 ---
 
 
-### 📍 1. Operating System
+### 📍 Operating System
 
 * **Distro:** Arch Linux or Arch-based distributions (e.g., EndeavourOS, Manjaro).
 
@@ -23,7 +23,7 @@ This document covers everything from hardware/software requirements to daily usa
 ---
 
 
-### 🖥️ 2. Desktop Environment
+### 🖥️ Desktop Environment
 
 * **KDE Plasma:** The scripts are specifically tuned to switch back to Plasma. 
 
@@ -33,7 +33,7 @@ This document covers everything from hardware/software requirements to daily usa
 ---
 
 
-### 📦 3. Installed Packages
+### 📦 Installed Packages
 
 
 - 🚀 [Gamescope](https://github.com/ValveSoftware/gamescope): The micro-compositor formerly known as steamcompmgr.
@@ -50,7 +50,7 @@ This document covers everything from hardware/software requirements to daily usa
 ---
 
 
-### ➕ 4. Optional Packages
+### ➕ Optional Packages
 
 - [Goverlay](https://github.com/benjamimgois/goverlay): Helps Linux gamers get the most out of their systems by providing an easy-to-use graphical interface to configure MangoHud, vkBasalt, and OptiScaler.
 
@@ -67,7 +67,7 @@ Run Windows software and games on Linux.
 ---
 
 
-### 🔄 5. What to Expect After Installation
+### 🔄 What to Expect After Installation
 
 Once you have completed the installation and the mandatory Sudoers Setup, your system will gain new capabilities:
 
@@ -91,7 +91,7 @@ Once you have completed the installation and the mandatory Sudoers Setup, your s
 ---
 
 
-### 🛡️ 6. Why we chose RADV over AMDVLK:
+### 🛡️ Why we chose RADV over AMDVLK:
 Many users ask which driver they should use. SteamMachine-DIY enforces the use of RADV for the following reasons:
 
 - Official Standard: It is the official driver chosen by Valve for the Steam Deck and SteamOS.
