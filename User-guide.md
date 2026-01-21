@@ -77,17 +77,26 @@ Once you have completed the installation and the mandatory Sudoers Setup, your s
 
 
 * **B. Seamless Switching**:
-    * **From Gaming Mode**: Use the **Power > Switch to Desktop** menu. The system will automatically log you out of Gamescope and launch your KDE Plasma session instantly.
+
+    * **From Gaming Mode**: Use the Power > Switch to Desktop menu. The system will automatically exit Gamescope and launch your KDE Plasma session instantly.
   
+    * **From Desktop**: Use the new "Return to Gaming Mode" icon on your desktop or find it in your Applications Menu ("System" category) to jump back into the console interface.
 
- * **From Desktop**: Use the new "Return to Gaming Mode" icon on your desktop or find it in your Applications Menu ("System" category) to jump back into the console interface.
 
+* **C. Intelligent Session Management**:
+    * **Resilient Boot (The Parachute)**: The launcher starts in Safe Mode (1080p@60Hz) by default. If it detects a user config, it seamlessly transitions to your custom settings.
 
-* **C. Automatic Optimizations**:
-    * **Refresh Rate**: Locked to 60Hz.
-    * **Performance Ready**: GameMode is engaged automatically for maximum CPU priority, and MangoHUD support is pre-configured.
-    * **Safety Watchdog**: A dedicated monitor tracks the session startup; if a display error occurs, it automatically rolls back to a safe 720p/60Hz mode
+    * **Hardware-Aware Scaling**:The script queries the DRM kernel interface to ensure your requested resolution never exceeds the physical limits of your monitor, preventing "Out of Range" errors.
+
+    * **Safety Watchdog**: If a display driver crash occurs during the first 3 seconds, the system automatically triggers an Emergency Fallback (720p/60Hz) and preserves your broken config for inspection.
+
     * **User Tailored**: All settings (HDR, VRR, Resolution) are easily customizable via the ~/.config/steamos-diy/config file.
+
+* **D. Native Optimizations**:
+
+    * **Performance**: Feral GameMode is automatically engaged (GAMEMODE_AUTO=1).
+
+    * **Overlays**: MangoHUD is pre-configured and ready for use (STEAM_USE_MANGOAPP=1).
 
 
 ---
