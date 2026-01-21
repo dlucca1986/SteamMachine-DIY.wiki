@@ -17,11 +17,11 @@ This is the professional way to handle permissions on Linux, as it leaves your m
 
 
 ## 🔍 What exactly was configured?
-The installer grants passwordless execution only to these specific command required to swap the session:
+The installer grants passwordless execution only to these specific commands required to swap the session:
 
-`/usr/local/bin/os-session-select`
- 
-`/usr/local/bin/steamos-session-select`
+- `/usr/local/bin/set-sddm-session` : **(Handles the SDDM autologin change)**
+
+- `/usr/local/bin/steamos-session-select` : **(Handles the session return logic)**
 
 Scope: This allows the "Switch to Desktop" button to trigger the session change instantly.
 
@@ -33,10 +33,11 @@ Run this command in your terminal:
 ```bash
 sudo cat /etc/sudoers.d/steamos-switcher
 ```
-The file should contain a line similar to this:
+The file will contain : 
 
 ```bash
- %wheel ALL=(ALL) NOPASSWD: /usr/local/bin/os-session-select,/usr/local/bin/steamos-session-select
+ALL ALL=(ALL) NOPASSWD: /usr/local/bin/set-sddm-session
+ALL ALL=(ALL) NOPASSWD: /usr/local/bin/steamos-session-select
 ```
 
 💡 Tip: (%wheel refers to the administrator group on Arch Linux. If your user is part of this group, the rule is active.)
