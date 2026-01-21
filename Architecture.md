@@ -18,7 +18,9 @@ To ensure Steam's advanced features work seamlessly, we mimic the SteamOS struct
 | `/usr/share/steamos-switcher/GameMode.desktop` | File | **Template**: Source shortcut for the "Return to Gaming Mode" desktop icon. |
 | `/usr/share/wayland-sessions/steamos-switcher.desktop` | File | **Session Entry**: Enables the "SteamOS Switcher" entry in the SDDM login menu. |
 | `/etc/sudoers.d/steamos-switcher` | Config | **Security**: Grants NOPASSWD access for seamless, passwordless switching. |
+| `/etc/sddm.conf.d/10-wayland.conf` | Config | **Compatibility**: Display Server: Forces SDDM to run on Wayland to prevent X11 socket conflicts with Gamescope. |
 | `/etc/sddm.conf.d/zz-steamos-autologin.conf` | Config | **Dynamic State**: Persists the selected session (Steam vs Plasma) across reboots. |
+
 
 
 ---
@@ -26,8 +28,8 @@ To ensure Steam's advanced features work seamlessly, we mimic the SteamOS struct
 
 ## 📜 Detailed Component Breakdown
 
-### 📂 Directory: `/usr/local/bin/`
 
+### 📂 Directory: `/usr/local/bin/` : 
 ## 1️⃣ os-session-select
 - **What it does**: The primary logic gate. It determines the target environment and handles the graceful termination of Steam to ensure **Cloud Sync** completion before logout.
 - **Why**: Steam requires a reliable entry point to call the "Switch to Desktop" command. This script orchestrates the entire preparation phase.
@@ -73,6 +75,8 @@ To ensure Steam's advanced features work seamlessly, we mimic the SteamOS struct
 2. **Logic**: `os-session-select` identifies the target and ensures data (Cloud Sync) is safe.
 3. **Persistence**: `set-sddm-session` updates `/etc/sddm.conf.d/zz-steamos-autologin.conf` to set the next boot target.
 4. **Execution**: The script restarts SDDM via a detached `systemd-run` unit to ensure the process survives the session close.
+
+- **Technical Note**: We use `systemd-run --service-type=forking` to restart SDDM. This "detaches" the restart command from the current session. Without this, when the session closes, the restart command would be killed by the system before it could finish, leaving you stuck in a black screen.
 5. **Auto-Login**: SDDM reloads, reads the new state, and launches the chosen session immediately.
 
 
