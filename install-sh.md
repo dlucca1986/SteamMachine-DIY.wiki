@@ -1,5 +1,4 @@
-### 🛠️ Deep Dive: The Installer Workflow [install.sh]
-
+### 🛠️ Deep Dive: The Installer Workflow
 This page provides a detailed technical breakdown of every action performed by the SteamOS Switcher installer. 
 
 The entire process is designed to be secure, and non-intrusive.
@@ -17,8 +16,6 @@ Before applying any changes, the installer performs a comprehensive system audit
 - **Multilib Repository**: Checks if the `[multilib]` repository is enabled in `/etc/pacman.conf`. 
 
     If missing, it enables it to ensure compatibility with 32-bit Vulkan drivers (Steam).
-
-- **Hardware Detection**: Detects AMD GPUs to ensure that vulkan-radeon drivers are prioritized and correctly configured.
 
 
 ---
@@ -48,7 +45,7 @@ A dedicated directory hierarchy is created to keep the host system clean and org
 
 - `/usr/local/bin/steamos-helpers/`: A "sandbox" for compatibility scripts (Shims).
 
-- `/usr/bin/steamos-helpers/`: Symbolic links to ensure the Steam Client finds these helpers in the paths expected by Valve's SteamOS environment.
+- `/usr/bin/steamos-polkit-helpers/`: Symbolic links to ensure the Steam Client finds these helpers in the paths expected by Valve's SteamOS environment.
 
 
 ---
@@ -121,4 +118,4 @@ This project never overwrites original system binaries; it operates exclusively 
 
 
 ---
-⬅️ [Back to Home](https://github.com/dlucca1986/SteamOS-Like-Session-Switcher-for-Linux-Desktop/wiki) :
+⬅️ [Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki) :
