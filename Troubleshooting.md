@@ -1,17 +1,21 @@
-### 🛠️ Troubleshooting
-This page helps you diagnose and fix common issues with the SteamOS Switcher.
+## 🛠️ Troubleshooting
+This page helps you diagnose and fix common issues with the SteamMachine-DIY.
 
-**Before diving into the logs**, please ensure your system is fully updated and you have restarted your computer to apply all changes and driver updates.
+**Before diving into the logs**,please ensure your system is fully updated. Since we rely on the latest Mesa features for AMD (RADV) and Intel (ANV), keeping your drivers current is the first step to stability.
+
+
+---
+
 
 ## 🔄 Pre-Flight Check
-First, ensure your system environment is ready by running these commands:
+
+**Update system and drivers**:
  
-* **Update your system:**
 ```bash
 sudo pacman -Syu
 ```
 
-* **Restart your system:**
+* **Restart to apply kernel/driver changes:**
 ```bash
 reboot
 ```
@@ -26,7 +30,7 @@ reboot
 ---
 
 
-### **1. The "Return to Gaming Mode" icon is missing or not working**
+## **1. The "Return to Gaming Mode" icon is missing or not working**
 
 * **Cause:** The shortcut might not have execution permissions or was accidentally deleted during a manual desktop cleanup.
 
@@ -37,66 +41,91 @@ cp /usr/share/steamos-switcher/GameMode.desktop ~/Desktop/
 chmod +x ~/Desktop/GameMode.desktop
 ```
 
-### **2. Stuck in Gaming Mode (Can't return to Desktop)**
+## **2. Stuck in Gaming Mode (Can't return to Desktop)**
 * **Cause:** Steam might be failing to call the "Switch to Desktop" command or a process is hanging.
 
 * **Fix:** Use a "Emergency Terminal" (TTY) to force the switch:
 
-- ⌨️ Step 1: Press `Ctrl + Alt + F3` to open the terminal.
-- 👤 Step 2: Login with your Username and Password.
-- 🚀 Step 3: Run the command: `os-session-select plasma`
+  * ⌨️ Step 1: Press `Ctrl + Alt + F3` to open the terminal.
+  * 👤 Step 2: Login with your Username and Password.
+  * 🚀 Step 3: Run the command: `os-session-select plasma`
 
 (To go back to the visual interface after the command, press `Ctrl + Alt + F1 or F2`).
 
-### 3. **Black screen when launching Gaming Mode**
-* **Cause:** Usually a conflict with the GPU driver or an unsupported refresh rate in Gamescope.
 
-* **Fix:** Ensure you are using the latest `Mesa` drivers (for AMD) or `nvidia-open` (for NVIDIA).
+## 3. **Gaming Mode starts in a "Safe Mode" (Dynamic Res)**
+* **Cause:** Your custom configuration in ~/.config/steamos-diy/config likely caused a driver crash.
 
-    - If you have an ultra-wide or high-refresh monitor, you may need to check the `steamos-session-launch` file and adjust the `TARGET_WIDTH`
-and `HEIGHT `variables to match your screen.
+* **Fix:** The Watchdog has renamed your file to `config.broken`.
+
+  * Check the log: `cat /tmp/steamos-diy.log` to see what failed.
+  * Delete the broken config or fix the values and rename it back to `config`.
+
+## 4. **Vulkan / GPU Driver Errors**
+* **Cause**: Incorrect drivers for your hardware.
+
+* **Fix**: SteamMachine-DIY uses the high-performance **Mesa Open Source** stack.
+
+  * **AMD**: Ensure `vulkan-radeon `and `lib32-vulkan-radeon` are installed.
+
+  * **Intel**: Ensure `vulkan-intel` and `lib32-vulkan-intel` are installed.
 
 
 ---
 
 
-### **🔍 Advanced Diagnostics (Logs)**
-If the quick fixes don't work, we need to look under the hood.
+## **🔍 Advanced Diagnostics (Logs)**
+We have simplified the logging system. Instead of multiple files, we now use a consolidated stream for all session logic.
 
 Our system tracks activity at two levels: Internal Scripts and System Journal.
 
-## **1️⃣ Project Logs (Internal Logic)**
-Each core script maintains its own log file in /tmp/. These are the best place to check if our logic is failing.
+## 1️⃣ **The Master Log (Internal Logic)**
+This is the "Black Box" of your gaming session.
 
+| Log Path | Primary Focus |
+| :--- | :--- |
+| `/tmp/steamos-diy.log` | **All-in-one:** Hardware detection, Gamescope init, and Session Switching logic. |
 
-| Script | Log Path | Primary Focus |
-| :--- | :--- | :--- |
-| `os-session-select` | `/tmp/os-session-select.log` | Steam shutdown and session targeting. |
-| `set-sddm-session` | `/tmp/sddm-restart.log` | SDDM config writing and NOPASSWD status. |
-| `steamos-session-launch` | `/tmp/gamescope-session.log` | Gamescope initialization and Vulkan env. |
-| `steamos-session-select` | `/tmp/steamos-return.log` | Removing autologin override to return to Desktop. |
+It records hardware detection, resolution adjustments, and any watchdog triggers.
 
-To watch all logs in real-time run these commands in your terminal:
-
-```bash
-tail -f /tmp/*.log
+- To watch the logs in real-time while you switch sessions:
+```
+tail -f /tmp/steamos-diy.log
 ```
 
-## **2️⃣ System Logs (OS Level)**
-If our scripts look fine, the problem might be in the Linux system itself.
 
-- **Check the Login Manager (SDDM):**
+---
 
-```bash
+
+## 2️⃣ **System Logs (OS Level)**
+If the master log shows no errors, the issue might be at the Display Manager or Kernel level.
+
+- **Check the Login Manager (SDDM)**:
+
+```
 sudo journalctl -u sddm -f
 ```
 
-- **Check Gamescope/User Session:**
+- **Check Gamescope/Steam Environment**:
 
-
-```bash
-journalctl --user -xe
 ```
+journalctl --user -u plasma-kwin_wayland --since "5 min ago"
+```
+
+
+---
+
+
+## 🛠️ Recovery Command Summary
+
+If you are stuck in a session or need to reset your configurations, use these commands in a terminal (or TTY):
+
+| Goal | Command | Description |
+| :--- | :--- | :--- |
+| **Force Desktop Mode** | `os-session-select plasma` | Closes the gaming session and forces SDDM to load KDE Plasma. |
+| **Force Gaming Mode** | `os-session-select gamescope` | Sets the autologin to Gaming Mode and restarts the session. |
+| **Clear broken configs** | `rm ~/.config/steamos-diy/*.broken` | Deletes the backup files created by the Watchdog after a crash. |
+
 
 
 ---
