@@ -70,8 +70,6 @@ Run Windows software and games on Linux.
 
 ### 🔄 What to Expect After Installation
 
-Once you have completed the installation and the mandatory Sudoers Setup, your system will gain new capabilities:
-
 
 * **A. The New Login Entry**: Look for a new session named **"Steam (Gamescope)"** in your SDDM login screen. Selecting this will launch directly into the Gamescope-powered Gaming Mode.
 
@@ -84,7 +82,7 @@ Once you have completed the installation and the mandatory Sudoers Setup, your s
 
 
 * **C. Intelligent Session Management**:
-    * **Resilient Boot (The Parachute)**: The launcher starts in Safe Mode (1080p@60Hz) by default. If it detects a user config, it seamlessly transitions to your custom settings.
+    * **Resilient Boot (The Parachute)**: The launcher starts in Safe Mode **(1080p@60Hz)** by default. If it detects a user config, it seamlessly transitions to your custom settings.
 
     * **Hardware-Aware Scaling**:The script queries the DRM kernel interface to ensure your requested resolution never exceeds the physical limits of your monitor, preventing "Out of Range" errors.
 
@@ -94,9 +92,9 @@ Once you have completed the installation and the mandatory Sudoers Setup, your s
 
 * **D. Native Optimizations**:
 
-    * **Performance**: Feral GameMode is automatically engaged (GAMEMODE_AUTO=1).
+    * **Performance**: `Feral GameMode` is automatically engaged (`GAMEMODE_AUTO=1`).
 
-    * **Overlays**: MangoHUD is pre-configured and ready for use (STEAM_USE_MANGOAPP=1).
+    * **Overlays**: `MangoHUD` is pre-configured and ready for use (`STEAM_USE_MANGOAPP=1`).
 
 
 ---
