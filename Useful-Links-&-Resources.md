@@ -24,7 +24,9 @@ A curated list of tools, guides, and communities to help you get the most out of
 * [Arch Wiki - Gaming](https://wiki.archlinux.org/title/Gaming): The definitive guide to gaming on Arch.
 * [Arch Wiki - AMDGPU](https://wiki.archlinux.org/title/AMDGPU): Official documentation for the AMD open-source driver.
 * [Arch Wiki - Improving Performance](https://wiki.archlinux.org/title/Improving_performance): A must-read for system-wide optimizations.
+* [Arch Wiki - Vulkan](https://wiki.archlinux.org/title/Vulkan): Vulkan is a low-overhead, cross-platform 3D graphics and compute API. First released in 2016, it is a successor to OpenGL.
 * [EndeavourOS Gaming 101](https://discovery.endeavouros.com/gaming/gaming-101/2022/01/): An excellent, user-friendly entry point for new users.
+* [Mesa 3D](https://docs.mesa3d.org/envvars.html): The complete list of variables to tweak performance and debug the Mesa/RADV driver stack.
 
 ---
 
