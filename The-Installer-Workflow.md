@@ -2,8 +2,6 @@
 
 This page provides a detailed technical breakdown of every action performed by the SteamOS Switcher installer. 
 
-The entire process is designed to be secure, and non-intrusive.
-
 
 ---
 
@@ -18,6 +16,8 @@ Before applying any changes, the installer performs a comprehensive system audit
 
     If missing, it enables it to ensure compatibility with 32-bit Vulkan drivers (Steam).
 
+- **Hardware Detection**: Uses `lspci `to identify the GPU. This allows the installer to choose between `vulkan-radeon` (AMD) and `vulkan-intel` (Intel) automatically.
+
 
 ---
 
@@ -30,7 +30,12 @@ The installer synchronizes the pacman databases and installs the necessary core 
 
 - **Performance**: `gamemode`, `mangohud`, and `lib32-mangohud`.
 
-- **Graphics Stack**: Vulkan drivers (`vulkan-radeon`) and ICD loaders (both 32 and 64-bit).
+- **Intelligent Graphics Stack**: 
+
+   - **AMD**: Installs `vulkan-radeon` and `lib32-vulkan-radeon` (RADV).
+   - **Intel**: Installs `vulkan-intel` and `lib32-vulkan-intel` (ANV).
+
+- **Utility**: `mesa-utils` for hardware verification and debugging.
 
 - **Steam Client**: Ensures the latest version of the Steam client is installed.
 
@@ -42,11 +47,13 @@ The installer synchronizes the pacman databases and installs the necessary core 
 
 A dedicated directory hierarchy is created to keep the host system clean and organized:
 
-- `/usr/local/bin/`: Main binaries for the session switcher logic.
+- **System Binaries** `/usr/local/bin/`: Main binaries for the session switcher logic.
 
-- `/usr/local/bin/steamos-helpers/`: A "sandbox" for compatibility scripts (Shims).
+- **Compatibility Shims** `/usr/local/bin/steamos-helpers/`: A "sandbox" for compatibility scripts (Shims).
 
-- `/usr/bin/steamos-polkit-helpers/`: Symbolic links to ensure the Steam Client finds these helpers in the paths expected by Valve's SteamOS environment.
+- **User Configuration** `(~/.config/steamos-diy/)`: This is where your custom resolution, HDR, and VRR settings live.
+
+- **Steam Bridge** `/usr/bin/steamos-polkit-helpers/`: Symbolic links to ensure the Steam Client finds these helpers in the paths expected by Valve's SteamOS environment.
 
 
 ---
@@ -114,9 +121,11 @@ Finally, "bridge" scripts are deployed to emulate the SteamOS environment and sa
 
 ## 🛡️ Safety & Reversibility:
 
-Every file created can be instantly removed using the included uninstaller. 
-This project never overwrites original system binaries; it operates exclusively within `local` folders or through isolated configuration files in `.d/` directories.
+ - **Safety Watchdog**: During the first 3 seconds of a session, a monitor script verifies stability. If a crash occurs, it triggers an Emergency 720p Recovery.
 
+ - **Pacman Hook**: A hook is installed in `/etc/pacman.d/hooks/` to automatically re-apply performance capabilities whenever gamescope is updated by the system.
+
+- **Uninstaller**: Every file created can be removed. The project operates exclusively in `/usr/local/`, `/etc/sddm.conf.d/`, and user home directories, never overwriting core system files.
 
 ---
 ⬅️ [Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki) :
