@@ -1,28 +1,36 @@
-🔗 Useful Links & Resources
+## 🔗 Useful Links & Resources
+
 A curated list of tools, guides, and communities to help you get the most out of your DIY Steam Machine.
 
-🛠️ Tools (GUI)
-[LACT](https://github.com/ilya-zlobintsev/LACT): The best tool for AMD GPU control (Overclocking, undervolting, and custom fan curves).
+---
 
-[GOverlay](https://github.com/benjamimgois/goverlay): A simple UI to manage MangoHud, vkBasalt, and personalizing your performance overlay.
+## 🛠️ **System Tools**
+* [LACT](https://github.com/ilya-zlobintsev/LACT): The best tool for AMD GPU control (Overclocking, undervolting, and custom fan curves).
+* [MangoHud](https://github.com/flightlessmango/MangoHud): High-performance Vulkan/OpenGL overlay for monitoring FPS, temps, and load.
+* [GOverlay](https://github.com/benjamimgois/goverlay): Graphical UI to easily manage and style your MangoHud overlay.
+* [ProtonUp-Qt](https://github.com/DavidoTek/ProtonUp-Qt): Install and manage **Proton-GE** and **Wine-GE** with a single click.
 
-[ProtonUp-Qt](https://github.com/DavidoTek/ProtonUp-Qt): Essential for installing Proton-GE, which often fixes games that won't launch with official Proton.
+---
 
+## 🎮 **Game Launchers & Compatibility**
+* [ProtonDB](https://www.protondb.com/): Check compatibility reports and user tweaks for thousands of Steam games.
+* [Lutris](https://lutris.net/): The all-in-one launcher for GOG, Epic, Ubisoft, and classic emulators.
+* [Heroic Games Launcher](https://heroicgameslauncher.com/): Open-source alternative for Epic, GOG, and Amazon Games.
+* [Bottles](https://usebottles.com/): Run Windows apps and non-gaming software in isolated "bottles".
 
-🎮 Game Launchers & Compatibility
-[ProtonDB](https://www.protondb.com/): The "Bible" for Linux gaming. Check here to see if a game works and what tweaks it needs.
+---
 
-[Lutris](https://lutris.net/): The open gaming platform for Linux. Perfect for Epic Games, GOG, and Emulators.
+## 📚 **Deep Dive: Arch Wiki & Guides**
+* [Arch Wiki - Gaming](https://wiki.archlinux.org/title/Gaming): The definitive guide to gaming on Arch.
+* [Arch Wiki - AMDGPU](https://wiki.archlinux.org/title/AMDGPU): Official documentation for the AMD open-source driver.
+* [Arch Wiki - Improving Performance](https://wiki.archlinux.org/title/Improving_performance): A must-read for system-wide optimizations.
+* [EndeavourOS Gaming 101](https://discovery.endeavouros.com/gaming/gaming-101/2022/01/): An excellent, user-friendly entry point for new users.
 
-[Heroic Games Launcher](https://heroicgameslauncher.com/): A great native alternative for Epic, GOG, and Amazon Games.
+---
 
-[Bottles](https://usebottles.com/): For running non-gaming Windows software with ease.
+## ⚙️ **Core Components Documentation**
+* [Gamescope GitHub](https://github.com/ValveSoftware/gamescope): Learn about the flags and features of our session's compositor.
+* [Feral GameMode](https://github.com/FeralInteractive/gamemode): How the CPU optimization daemon works under the hood.
 
-📚 Official Documentation
-[Arch Wiki - Gaming](https://wiki.archlinux.org/title/Gaming): The most comprehensive guide to gaming on Arch Linux.
-
-[Gamescope GitHub](https://github.com/ValveSoftware/gamescope): Deep dive into the flags and features of the compositor we use.
-
-[Feral GameMode](https://github.com/FeralInteractive/gamemode): Technical details on how CPU optimization works.
-
-[Gaming](https://discovery.endeavouros.com/gaming/gaming-101/2022/01/)
+---
+⬅️ [Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
