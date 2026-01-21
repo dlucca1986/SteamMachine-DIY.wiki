@@ -13,6 +13,7 @@ To ensure Steam's advanced features work seamlessly, we mimic the SteamOS struct
 | Path | Type | Purpose |
 | :--- | :--- | :--- |
 | `/usr/local/bin/` | **Directory** | **Master Source**: Core logic (`os-session-select`, `set-sddm-session`, `steamos-session-launch`, `steamos-session-select`). |
+| `~/.config/steamos-diy/` | **Directory** | **User Space**: Stores user preferences, the parameters guide for steamos-session-launch. |
 | `/usr/local/bin/steamos-helpers/` | **Directory** | **Compatibility Shims**: Original scripts to unlock Steam UI features (`jupiter-biosupdate`, `steamos-update`, etc.). |
 | `/usr/bin/steamos-polkit-helpers/` | **Symlink** | **Steam Bridge**: Points to our helpers to satisfy Steam's hardcoded privileged calls. |
 | `/usr/share/steamos-switcher/GameMode.desktop` | File | **Template**: Source shortcut for the "Return to Gaming Mode" desktop icon. |
@@ -28,8 +29,23 @@ To ensure Steam's advanced features work seamlessly, we mimic the SteamOS struct
 
 ## 📜 Detailed Component Breakdown
 
+### 📂 User Configuration: `~/.config/steamos-diy/` : 
+This directory is created in the user's home folder to allow non-privileged customization.
 
-### 📂 Directory: `/usr/local/bin/` : 
+- `config`: The main configuration file. Users can define `TARGET_WIDTH`, `REFRESH_RATE`, `ENABLE_HDR`, and inject `CUSTOM_ARGS`.
+
+- `README_PARAMETERS.txt`: A built-in reference guide that explains every available toggle and safe value.
+
+- `config.broken`: Created automatically by the Watchdog if a session crashes, preserving the faulty settings for troubleshooting.
+
+
+---
+
+
+### 📂 Core Binaries: `/usr/local/bin/` :
+This is the core repository for the project's logic. These binaries are globally accessible and managed with root permissions to ensure system-wide stability.
+
+
 ## 1️⃣ os-session-select
 - **What it does**: The primary logic gate. It determines the target environment and handles the graceful termination of Steam to ensure **Cloud Sync** completion before logout.
 - **Why**: Steam requires a reliable entry point to call the "Switch to Desktop" command. This script orchestrates the entire preparation phase.
@@ -39,8 +55,15 @@ To ensure Steam's advanced features work seamlessly, we mimic the SteamOS struct
 - **Why**: Writing to `/etc/` and restarting services requires root privileges. This script allows a "passwordless" transition via dedicated sudoers rules.
 
 ## 3️⃣ steamos-session-launch
-- **What it does**: The session entry point. It initializes the Wayland environment, sets AMD/Vulkan performance variables, and executes **Gamescope** with optimized parameters (HDR, VRR).
-- **Why**: It creates the "Micro-Compositor" environment required for the handheld-optimized Steam UI.
+- **What it does**: The primary entry point for the Gaming Mode. It performs a 3-step initialization:
+
+  - **Scrubbing**: Cleans user arguments to prevent session-breaking flags.
+
+  - **Hardware Check**: Queries the DRM kernel to ensure resolution doesn't exceed monitor limits.
+
+  - **Watchdog**: Monitors the session for 3 seconds. If Gamescope crashes, it renames the config and triggers an Emergency 720p Recovery.
+
+- **Why**: It creates the "Micro-Compositor" environment required for the handheld-optimized Steam UI and to ensure the user is never locked out of their system due to a display configuration error.
 
 ## 4️⃣ steamos-session-select
 - **What it does**: A compatibility wrapper that specifically manages the removal of the autologin override when returning to the default desktop state.
@@ -50,7 +73,7 @@ To ensure Steam's advanced features work seamlessly, we mimic the SteamOS struct
 ---
 
 
-### 📂 Directory: `/usr/local/bin/steamos-helpers/`
+### 📂 Compatibility Shims: `/usr/local/bin/steamos-helpers/`
 *These shims are mirrored to `/usr/bin/steamos-polkit-helpers/` to satisfy hardcoded paths.*
 
 ## 5️⃣ jupiter-biosupdate & steamos-update
@@ -88,7 +111,7 @@ To ensure Steam's advanced features work seamlessly, we mimic the SteamOS struct
 * **Maximum Transparency**: Every file is a human-readable Bash script. No hidden binaries.
 * **Safe Permissions**: The installer sets executable bits only on necessary scripts.
 * **Localized Sudo**: Sudoers rules are strictly limited to the specific paths required for the switch, maintaining system-wide security.
-
+* **Separation of Concerns**: System logic stays in /usr/, while user preferences stay in $HOME
 
 ---
 [⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
