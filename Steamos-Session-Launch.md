@@ -14,7 +14,7 @@ Its primary job is to initialize Gamescope and launch Steam, ensuring the sessio
 
 The script launch the Gaming Mode Session. Its main functions are:
 
-- **Configuration Loading:** Dynamically imports user preferences from the local config file.
+- **Configuration Loading:** Dynamically imports user preferences from `~/.config/steamos-diy/config`.
 
 - **Intelligent Validation:** "Scrubs" input parameters to prevent software-level conflicts.
 
@@ -58,23 +58,26 @@ Inside the ~/.config/steamos-diy/ folder, users will find this quick guide for c
 You can modify the 'config' file with the following values:
 
 BASE VALUES:
-- TARGET_WIDTH     : Horizontal resolution (e.g., 1920, 1280, 2560)
-- TARGET_HEIGHT    : Vertical resolution (e.g., 1080, 720, 1440)
+- TARGET_WIDTH     : Horizontal resolution (e.g., 1920, 1280)
+- TARGET_HEIGHT    : Vertical resolution (e.g., 1080, 720)
 - REFRESH_RATE     : Frequency in Hz (e.g., 60, 120, 144)
 
 TOGGLES (1 = On, 0 = Off):
 - ENABLE_HDR       : Enable HDR (Requires compatible monitor)
-- ENABLE_VRR       : Enable Variable Refresh Rate (FreeSync/G-Sync)
+- ENABLE_VRR       : Enable Variable Refresh Rate
 - ENABLE_MANGOAPP  : Enable the Steam performance overlay
 
 POWER USERS:
-- CUSTOM_ARGS      : Insert additional Gamescope flags within quotes.
-                     Example: CUSTOM_ARGS="--upscaler fsr --fsr-sharpness 5"
+- CUSTOM_ARGS      : Additional Gamescope flags (e.g., "--upscaler fsr")
 
 -----------------------------------------------------------
-NOTE: In case of a critical error, the file will be renamed 
-to 'config.broken' and the system will start at 720p/60Hz 
-to allow you to fix the parameters.
+SAFETY WATCHDOG:
+In case of a crash, the file will be renamed to 'config.broken'.
+The system will trigger a "Naked Recovery" session using 
+native hardware negotiation to ensure you can always 
+return to the UI.
+
+LOGS: Check /tmp/steamos-diy.log for session diagnostics.
 ===========================================================
 ```
 
@@ -87,9 +90,9 @@ to allow you to fix the parameters.
 | Scenario | What happens? | Launcher Action |
 | :--- | :--- | :--- |
 | **Normal Boot** | User set correct values. | Steam starts normally with the chosen parameters. |
-| **Syntax Error** | Missing a quote or `=` in config. | Script detects the error and loads "Safe Defaults" (1080p/60Hz). |
-| **Small Monitor** | 1080p set on a 720p screen. | Script corrects the value to 720p before starting. |
-| **Driver Crash** | Video driver cannot handle the Hz/Res. | After 3 seconds, the script triggers **Safe Mode** (720p/60Hz). |
+| **Syntax Error** | Missing a quote or `=` in config. | Script detects the error and loads **"Safe Defaults"** (1080p/60Hz). |
+| **Hardware Limit** | Target resolution exceeds the physical monitor limits. | Script queries the DRM interface and scales down to the maximum supported resolution. |
+| **Critical Crash** | Video driver cannot handle the Hz/Res. | **Watchdog **triggers Naked Recovery: renames config to `.broken `and launches a pure session with native hardware negotiation.. |
 
 
 ---
@@ -99,7 +102,7 @@ to allow you to fix the parameters.
 
 If anything goes wrong, you can always check the log file: 
 
-`cat /tmp/gamescope-session.log `
+`cat /tmp/steamos-diy.log `
 
 This file records all steps, including "scrubbed" flags and hardware corrections.
 
