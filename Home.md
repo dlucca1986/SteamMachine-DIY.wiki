@@ -13,7 +13,7 @@ Select a topic to learn more:
 ### 📖 [User Guide](User-Guide):
 The daily manual: how to switch modes, how to use the desktop shortcut, and what to expect during your gaming sessions.
 
-### 🛠️ [The Installer Workflow](install-sh):
+### 🛠️ [The Installer Workflow](The-Installer-Workflow):
 This page provides a transparent technical explanation of every action performed by the SteamOS Switcher installer. 
 
 ### 🔑 [Sudoers Setup](Sudoers-Setup):
