@@ -1,4 +1,4 @@
-### 🛠️ Deep Dive: The Installer Workflow
+### 🛠️ Deep Dive:
 This page provides a detailed technical breakdown of every action performed by the SteamOS Switcher installer. 
 
 The entire process is designed to be secure, and non-intrusive.
