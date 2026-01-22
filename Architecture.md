@@ -19,8 +19,9 @@ To ensure Steam's advanced features work seamlessly, we mimic the SteamOS struct
 | `/usr/share/steamos-switcher/GameMode.desktop` | File | **Template**: Source shortcut for the "Return to Gaming Mode" desktop icon. |
 | `/usr/share/wayland-sessions/steamos-switcher.desktop` | File | **Session Entry**: Enables the "SteamOS Switcher" entry in the SDDM login menu. |
 | `/etc/sudoers.d/steamos-switcher` | Config | **Security**: Grants NOPASSWD access for seamless, passwordless switching. |
+| `//var/lib/sddm/state.conf` | Config | **State Persistence**: Syncs the SDDM interface with the chosen session. |
 | `/etc/sddm.conf.d/10-wayland.conf` | Config | **Compatibility**: Display Server: Forces SDDM to run on Wayland to prevent X11 socket conflicts with Gamescope. |
-| `/etc/sddm.conf.d/zz-steamos-autologin.conf` | Config | **Dynamic State**: Persists the selected session (Steam vs Plasma) across reboots. |
+| `/etc/sddm.conf.d/zz-steamos-autologin.conf` | Config | **Dynamic Autologin**: Managed override to enable/disable passwordless boot. |
 
 
 
@@ -61,14 +62,13 @@ This is the core repository for the project's logic. These binaries are globally
 
   - **Hardware Check**: Queries the DRM kernel to ensure resolution doesn't exceed monitor limits.
 
-  - **Watchdog**: Monitors the session for 3 seconds. If Gamescope crashes, it renames the config and triggers an Emergency 720p Recovery.
+  - **Watchdog**: Monitors the session for 5 seconds. If Gamescope crashes, it renames the config and triggers a Naked Recovery using native hardware negotiation.
 
 - **Why**: It creates the "Micro-Compositor" environment required for the handheld-optimized Steam UI and to ensure the user is never locked out of their system due to a display configuration error.
 
 ## 4️⃣ steamos-session-select
-- **What it does**: A compatibility wrapper that specifically manages the removal of the autologin override when returning to the default desktop state.
-- **Why**: Ensures a clean teardown and maintains compatibility with legacy SteamOS signals.
-
+- **What it does**: A compatibility wrapper that redirects Steam's internal "Switch to Desktop" request to the central session manager.
+- **Why**: Steam hardcodes this specific script name to exit Gaming Mode. By forwarding the call to `os-session-select "plasma"`, we ensure the autologin is removed and Cloud Sync is completed using our centralized logic.
 
 ---
 
@@ -99,7 +99,7 @@ This is the core repository for the project's logic. These binaries are globally
 3. **Persistence**: `set-sddm-session` updates `/etc/sddm.conf.d/zz-steamos-autologin.conf` to set the next boot target.
 4. **Execution**: The script restarts SDDM via a detached `systemd-run` unit to ensure the process survives the session close.
 
-- **Technical Note**: We use `systemd-run --service-type=forking` to restart SDDM. This "detaches" the restart command from the current session. Without this, when the session closes, the restart command would be killed by the system before it could finish, leaving you stuck in a black screen.
+- **Technical Note**: We use `systemd-run --scope` to detach the restart command from the current session. This ensures the command survives the session termination.
 5. **Auto-Login**: SDDM reloads, reads the new state, and launches the chosen session immediately.
 
 
