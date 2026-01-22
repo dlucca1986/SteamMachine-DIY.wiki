@@ -42,6 +42,7 @@ chmod +x ~/Desktop/GameMode.desktop
 ```
 
 ## **2. Stuck in Gaming Mode (Can't return to Desktop)**
+
 * **Cause:** Steam might be failing to call the "Switch to Desktop" command or a process is hanging.
 
 * **Fix:** Use a "Emergency Terminal" (TTY) to force the switch:
@@ -53,15 +54,18 @@ chmod +x ~/Desktop/GameMode.desktop
 (To go back to the visual interface after the command, press `Ctrl + Alt + F1 or F2`).
 
 
-## 3. **Gaming Mode starts in a "Safe Mode" (Dynamic Res)**
-* **Cause:** Your custom configuration in ~/.config/steamos-diy/config likely caused a driver crash.
+## 3. **Gaming Mode starts in a "Naked Recovery" (Native Res)**
 
-* **Fix:** The Watchdog has renamed your file to `config.broken`.
+* **Cause:** Your custom settings in `~/.config/steamos-diy/config` caused a driver crash. The **Watchdog** triggered a safety fallback.
 
-  * Check the log: `cat /tmp/steamos-diy.log` to see what failed.
-  * Delete the broken config or fix the values and rename it back to `config`.
+* **Fix**:
+  * Check the log: `cat /tmp/steamos-diy.log` to see the error.
+  * The Watchdog has renamed your config to `config.broken`.
+  * Fix the values in the file, then rename it back to `config`to try again.
+
 
 ## 4. **Vulkan / GPU Driver Errors**
+
 * **Cause**: Incorrect drivers for your hardware.
 
 * **Fix**: SteamMachine-DIY uses the high-performance **Mesa Open Source** stack.
@@ -71,11 +75,22 @@ chmod +x ~/Desktop/GameMode.desktop
   * **Intel**: Ensure `vulkan-intel` and `lib32-vulkan-intel` are installed.
 
 
+## 5. **HDR or VRR options are missing in Steam**
+
+* **Cause**: `gamescope` might have lost its privileged capabilities after a system update.
+
+* **Fix**: Although the installer sets up a **Pacman Hook** to automate this, you can force a manual reset:
+
+```bash
+sudo setcap 'cap_sys_admin,cap_sys_nice,cap_ipc_lock+ep' /usr/bin/gamescope
+```
+
+
 ---
 
 
 ## **🔍 Advanced Diagnostics (Logs)**
-We have simplified the logging system. Instead of multiple files, we now use a consolidated stream for all session logic.
+We use a consolidated logging stream to make debugging easier.
 
 Our system tracks activity at two levels: Internal Scripts and System Journal.
 
@@ -89,6 +104,7 @@ This is the "Black Box" of your gaming session.
 It records hardware detection, resolution adjustments, and any watchdog triggers.
 
 - To watch the logs in real-time while you switch sessions:
+
 ```
 tail -f /tmp/steamos-diy.log
 ```
