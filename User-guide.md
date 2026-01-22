@@ -13,7 +13,7 @@ This document covers everything from hardware/software requirements to daily usa
 
 * **Distro:** Arch Linux or Arch-based distributions (e.g., EndeavourOS, Manjaro).
 
-* **Hardware Architecture:** AMD & Intel Open Source Build.. 
+* **Hardware Architecture:** AMD & Intel Open Source Build.
   * This project is engineered to leverage the high-performance Mesa driver stack (RADV for AMD, ANV for Intel).
 
 * **Display Manager:** Must use **SDDM** (standard for KDE Plasma).
@@ -26,7 +26,7 @@ This document covers everything from hardware/software requirements to daily usa
 
 * **KDE Plasma:** The scripts are specifically tuned to switch back to Plasma. 
 
-* **Vulkan-Ready:** Since this is a Full AMD optimization, the session is built to run on Vulkan by default, ensuring maximum performance between the GPU and the Display.
+* **Vulkan-Ready:** Since this project is built for the Mesa open-source stack, the session runs on Vulkan by default (using RADV for AMD or ANV for Intel), ensuring maximum performance between the GPU and the Display.
 
 
 ---
@@ -45,6 +45,8 @@ This document covers everything from hardware/software requirements to daily usa
 
 
 - ⚡ [GameMode](https://github.com/FeralInteractive/gamemode): A daemon that automatically optimizes your system while playing games.
+
+- 🧩 [xorg-xwayland](https://wiki.archlinux.org/title/Wayland#Xwayland) : Is an X server that runs under Wayland and provides compatibility for native X11 applications that are yet to provide Wayland support.
 
 
 ---
@@ -70,7 +72,7 @@ Run Windows software and games on Linux.
 ### 🔄 What to Expect After Installation
 
 
-* **A. The New Login Entry**: Look for a new session named **"Steam (Gamescope)"** in your SDDM login screen. Selecting this will launch directly into the Gamescope-powered Gaming Mode.
+* **A. The New Login Entry**: Look for a new session named **"SteamOS Switcher"** in your SDDM login screen. Selecting this will launch directly into the Gamescope-powered Gaming Mode.
 
 
 * **B. Seamless Switching**:
@@ -85,7 +87,7 @@ Run Windows software and games on Linux.
 
     * **Hardware-Aware Scaling**:The script queries the DRM kernel interface to ensure your requested resolution never exceeds the physical limits of your monitor, preventing "Out of Range" errors.
 
-    * **Safety Watchdog**: If a display driver crash occurs during the first 3 seconds, the system triggers an Emergency Fallback. It renames your current configuration to config.broken for inspection and launches a safe-mode session using native hardware negotiation to ensure you can always return to the UI and fix your settings.
+    * **Safety Watchdog**: If a display driver crash occurs during the first **5 seconds**, the system triggers an **Emergency Naked Recovery**. It renames your current configuration to `config.broken` for inspection and launches a failsafe session using native hardware negotiation to ensure you can always return to the UI.
 
     * **User Tailored**: All settings (HDR, VRR, Resolution) are easily customizable via the ~/.config/steamos-diy/config file.
 
