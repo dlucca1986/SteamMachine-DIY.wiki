@@ -92,7 +92,7 @@ LOGS: Check /tmp/steamos-diy.log for session diagnostics.
 | **Normal Boot** | User set correct values. | Steam starts normally with the chosen parameters. |
 | **Syntax Error** | Missing a quote or `=` in config. | Script detects the error and loads **"Safe Defaults"** (1080p/60Hz). |
 | **Hardware Limit** | Target resolution exceeds the physical monitor limits. | Script queries the DRM interface and scales down to the maximum supported resolution. |
-| **Critical Crash** | Video driver cannot handle the Hz/Res. | **Watchdog ** triggers Naked Recovery: renames config to `.broken `and launches a pure session with native hardware negotiation.. |
+| **Critical Crash** | Video driver cannot handle the Hz/Res. | **Watchdog** triggers Naked Recovery: renames config to `.broken `and launches a pure session with native hardware negotiation.. |
 
 
 ---
