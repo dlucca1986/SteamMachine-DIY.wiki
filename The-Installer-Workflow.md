@@ -34,6 +34,7 @@ The installer synchronizes the pacman databases and installs the necessary core 
 
    - **AMD**: Installs `vulkan-radeon` and `lib32-vulkan-radeon` (RADV).
    - **Intel**: Installs `vulkan-intel` and `lib32-vulkan-intel` (ANV).
+   - **X11 Compatibility**: `xorg-xwayland` to ensure older titles run seamlessly within the Wayland-based Gamescope environment.
 
 - **Utility**: `mesa-utils` for hardware verification and debugging.
 
@@ -70,9 +71,10 @@ Access is strictly limited to:
 
 - `steamos-session-select`: To handle the "Return to Desktop" request and session teardown.
 
+- `os-session-select`: To orchestrate the cloud sync and cleanup process.
+
 
 ---
-
 
 
 ## 🖥️ SDDM & Wayland Integration:
@@ -121,7 +123,7 @@ Finally, "bridge" scripts are deployed to emulate the SteamOS environment and sa
 
 ## 🛡️ Safety & Reversibility:
 
- - **Safety Watchdog**: During the first 3 seconds of a session, a monitor script verifies stability. If a crash occurs, it triggers an Emergency 720p Recovery.
+ - **Safety Watchdog**: During the first **5 seconds**... triggers a **Naked Recovery** (native resolution) if a crash occurs.
 
  - **Pacman Hook**: A hook is installed in `/etc/pacman.d/hooks/` to automatically re-apply performance capabilities whenever gamescope is updated by the system.
 
