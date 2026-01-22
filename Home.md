@@ -1,4 +1,4 @@
-# 👋 Welcome to the SteamMachine-DIY Wiki
+# 👋 Welcome to the SteamMachine-DIY Wiki (AMD & Intel Only).
 
 Welcome to the official documentation! This project is designed to bring the seamless "Steam Deck experience" to your Arch-based Linux desktop or laptop. 
 
