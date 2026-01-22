@@ -14,24 +14,26 @@ Inside the Gamescope environment (Gaming Mode), password prompts cannot be displ
 
 Without a specific bypass rule, the "Switch to Desktop" command would simply fail or result in a black screen.
 
-The install.sh script handles this configuration automatically for you.
+The `install.sh` script handles this configuration automatically for you.
 
-It creates a dedicated security policy files located at /etc/sudoers.d/steamos-switcher.
+It creates a dedicated security policy files located at `/etc/sudoers.d/steamos-switcher`.
 
-This is the professional way to handle permissions on Linux, as it leaves your main system configuration (/etc/sudoers) untouched.
+This is the professional way to handle permissions on Linux, as it leaves your main system configuration (`/etc/sudoers`) untouched.
 
 
 ---
 
 
 ## 🔍 What exactly was configured?
-The installer grants passwordless execution only to these specific commands required to swap the session:
+The installer grants passwordless execution **strictly** to these specific commands required to manage sessions and system state:
 
-- `/usr/local/bin/set-sddm-session` : **(Handles the SDDM autologin change)**
+- `/usr/local/bin/set-sddm-session` : Handles the SDDM autologin configuration.
 
-- `/usr/local/bin/steamos-session-select` : **(Handles the session return logic)**
+- `/usr/local/bin/steamos-session-select` : Manages the primary session return logic.
 
-Scope: This allows the "Switch to Desktop" button to trigger the session change instantly.
+- `/usr/local/bin/os-session-select` : Orchestrates the graceful shutdown of Steam and cloud synchronization.
+
+**Scope**: This allows the "Switch to Desktop" button to trigger the session change instantly.
 
 
 ---
@@ -49,10 +51,9 @@ The file will contain :
 
 ```bash
 ALL ALL=(ALL) NOPASSWD: /usr/local/bin/set-sddm-session
+ALL ALL=(ALL) NOPASSWD: /usr/local/bin/os-session-select
 ALL ALL=(ALL) NOPASSWD: /usr/local/bin/steamos-session-select
 ```
-
-💡 Tip: (%wheel refers to the administrator group on Arch Linux. If your user is part of this group, the rule is active.)
 
 
 ---
@@ -61,9 +62,9 @@ ALL ALL=(ALL) NOPASSWD: /usr/local/bin/steamos-session-select
 ## 🛡️ Why is this safe?
 Non-Invasive: It doesn't modify core system files. It lives in a dedicated directory.
 
-Granular Security: It only authorizes the session switcher. It does not give full root access to your user or other applications.
+Granular Security: It only authorizes specific "wrappers". It does not grant your user general root access or a blank check for `sudo`.
 
-Easy Removal: When you run uninstall.sh, this file is automatically deleted, restoring your system's original security state.
+Easy Removal: When you run `uninstall.sh`, this file is automatically deleted, restoring your system's original security state.
 
 
 ---
@@ -72,19 +73,16 @@ Easy Removal: When you run uninstall.sh, this file is automatically deleted, res
 ## ❓ Troubleshooting:
 If you receive a "Permission Denied" error during a session switch:
 
-- **Check Group Membership**: Ensure your user is part of the `wheel `group:
-
-`groups $USER`
-
-- **Verify File Permissions**: Sudo ignores policy files if they are too "open". 
-
-The file must have **440** permissions. 
-
-Check it with:
+- **Verify File Permissions**:Sudo ignores policy files if they are too "open". The file must have **440**permissions. Check it with:
 
 ```bash
-sudo ls -l /etc/sudoers.d/steamos-switcher (it should be -r--r----- or 440).
+sudo ls -l /etc/sudoers.d/steamos-switcher
 ```
+
+The output should show `-r--r-----`
+
+- **Check Sudoers Syntax**: Ensure there are no typos if you edited the file manually. You can check the syntax with `sudo visudo -c`.
+
 
 ---
 ⬅️ [Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki) :
