@@ -1,5 +1,10 @@
 # 👋 Welcome to the SteamMachine-DIY Wiki (AMD & Intel Only).
 
+
+[![Version](https://img.shields.io/badge/Version-3.0.0-blue.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+
 Welcome to the official documentation! This project is designed to bring the seamless "Steam Deck experience" to your Arch-based Linux desktop or laptop. 
 
 Whether you are here to understand how it works or to fix a specific issue, you'll find everything you need in the sections below.
