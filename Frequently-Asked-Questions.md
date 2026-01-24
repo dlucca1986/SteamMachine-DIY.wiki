@@ -26,7 +26,7 @@ Everything you need to know about using the SteamMachine-DIY switcher on your Li
 * **A**: This is expected. The switcher stops the current session and launches a new Wayland compositor (Gamescope). We use a detached `systemd-run` unit to ensure the transition is handled safely without graphical deadlocks.
 
 **Q: Does this project support NVIDIA GPUs?**
-* **A**: **No.** SteamMachine-DIY is strictly engineered for the **Mesa Open Source stack** (RADV for AMD, ANV for Intel). NVIDIA's proprietary drivers do not currently support the full feature set required by Gamescope (like advanced HDR metadata and specific Wayland protocols) in a standalone session.
+* **A**: **No.** SteamMachine-DIY is strictly engineered for the **Mesa Open Source stack** (RADV for AMD, ANV for Intel). NVIDIA's proprietary drivers do not currently support the full feature set required by Gamescope in a standalone session.
 
 **Q: Why do I see "SteamOS" update options in the settings?**
 * **A**: The `steamos-helpers` scripts spoof a Valve-like environment to unlock Gaming Mode UI features (TDP, refresh rate, etc.). The "System Update" button in the UI is intercepted by a shim that simply reports "System up to date."
@@ -39,7 +39,7 @@ Everything you need to know about using the SteamMachine-DIY switcher on your Li
 ## 🛡️ Maintenance & Safety
 
 **Q: What happens if I set a resolution my monitor doesn't support?**
-* **A**: Our **Safety Watchdog** will detect the crash within 3 seconds. It will then rename your faulty config to `config.broken` and launch a **Safe Mode** session using native hardware negotiation to ensure you are never locked out.
+* **A**: Our **Safety Watchdog** will detect the crash within 3 seconds. It will immediately trigger a **Safe Mode** recovery, launching an emergency session with minimal defaults and native hardware negotiation to ensure you are never locked out of the UI.
 
 **Q: How can I uninstall the switcher?**
 * **A**: The project is non-intrusive. Simply run the `uninstall.sh` script. It will remove all binaries, symlinks, SDDM configs, Pacman Hooks, and Sudoers rules, restoring your system to its original state.
