@@ -1,113 +1,82 @@
-## 🚀 Steamos-Session-Launch
+# 🚀 Steamos-Session-Launch
 
-This document describes the technical logic, safety mechanisms, and configuration options of the `steamos-session-launch` script, which serves as the primary entry point for the SteamMachine-DIY gaming session.
+This document describes the technical logic, safety mechanisms, and configuration options of the `steamos-session-launch` script, which serves as the primary entry point for the **SteamMachine-DIY** gaming session.
 
-`steamos-session-launch` is the intelligent orchestrator of your gaming experience. 
-
-Its primary job is to initialize Gamescope and launch Steam, ensuring the session remains resilient against configuration errors or hardware mismatches.
-
+`steamos-session-launch` is the intelligent orchestrator of your gaming experience. Its primary job is to initialize **Gamescope** and launch **Steam**, ensuring the session remains resilient against configuration errors or hardware mismatches.
 
 ---
-
 
 ## 🛠️ Core Functions
 
-The script launch the Gaming Mode Session. Its main functions are:
+The script manages the transition into Gaming Mode through four critical phases:
 
-- **Configuration Loading:** Dynamically imports user preferences from `~/.config/steamos-diy/config`.
-
-- **Intelligent Validation:** "Scrubs" input parameters to prevent software-level conflicts.
-
-- **Hardware Awareness:** Queries the kernel to adapt to the monitor's physical limits.
-
-- **Watchdog Recovery:** Monitors session health and triggers an automatic rollback if a crash occurs.
-
+* **Hardware Auto-Detection**: If no config exists, it queries the kernel via DRM sysfs (`/sys/class/drm/`) to detect your monitor's native resolution.
+* **Configuration Loading**: Dynamically imports user preferences from `~/.config/steamos-diy/config`.
+* **Intelligent Validation**: Builds the Gamescope command line dynamically based on your toggles (HDR, VRR, MangoHUD).
+* **Watchdog Recovery**: Monitors session health and triggers an automatic rollback to **Safe Mode** if a crash occurs within the first 3 seconds.
 
 ---
-
 
 ## 🧠 The 3 Layers of Security
 
-The launcher doesn't just run a command; it performs a cascaded safety check to prevent the dreaded "Black Screen" or TTY lockout:
+The launcher performs a cascaded safety check to prevent the dreaded "Black Screen" or TTY lockout:
 
+### 1. Hardware Awareness (DRM Query)
+The script doesn't guess your resolution. It looks at the connected status in the kernel:
+- **Logic**: It reads the first connected output in `/sys/class/drm/card*-*/modes`.
+- **Safety**: If you move your PC from a 4K TV to a 1080p monitor, the script adapts or falls back to safe defaults, preventing "Out of Range" errors.
 
-- ### **Layer: Argument Scrubbing**
-If you manually enter flags in `CUSTOM_ARGS` that are known to break a standalone session (such as `--steam` or `-e`), the script removes them silently. This ensures Gamescope doesn't receive redundant instructions that would cause an immediate failure.
+### 2. Watchdog: The 3-Second Heartbeat Monitor
+The script measures the duration of the Gamescope process:
+- **The Test**: If the session terminates in **less than 3 seconds**, the script assumes a critical video or configuration error has occurred.
+- **The Action**: It triggers an emergency `exec` of itself in `--safe-mode`.
 
-- ### **Layer: Hardware Awareness**
-The script directly queries the Linux kernel (`/sys/class/drm/`) to determine the maximum physical resolution of your screen.
-
-  - **Example**: If you set 4K in the config file but connect the PC to a 1080p monitor (or your mini-laptop’s 720p panel), the script corrects the values before launching to prevent a "No Signal" or "Out of Range" black screen.
-
-- ### **Layer: The Watchdog (Heartbeat Monitor)**
-After launching, the script monitors the process for 5 seconds. If Gamescope dies during this interval, the script recognizes that the video parameters were incompatible, renames the corrupted config file to `.broken`, and launches an emergency session.
-
-
----
-
-
-## 📂 The README_PARAMETERS.txt File
-Inside the ~/.config/steamos-diy/ folder, users will find this quick guide for customization:
-
-
-```
-===========================================================
-           STEAM MACHINE DIY - PARAMETERS GUIDE
-===========================================================
-
-You can modify the 'config' file with the following values:
-
-BASE VALUES:
-- TARGET_WIDTH     : Horizontal resolution (e.g., 1920, 1280)
-- TARGET_HEIGHT    : Vertical resolution (e.g., 1080, 720)
-- REFRESH_RATE     : Frequency in Hz (e.g., 60, 120, 144)
-
-TOGGLES (1 = On, 0 = Off):
-- ENABLE_HDR       : Enable HDR (Requires compatible monitor)
-- ENABLE_VRR       : Enable Variable Refresh Rate
-- ENABLE_MANGOAPP  : Enable the Steam performance overlay
-
-POWER USERS:
-- CUSTOM_ARGS      : Additional Gamescope flags (e.g., "--upscaler fsr")
-
------------------------------------------------------------
-SAFETY WATCHDOG:
-In case of a crash, the file will be renamed to 'config.broken'.
-The system will trigger a "Naked Recovery" session using 
-native hardware negotiation to ensure you can always 
-return to the UI.
-
-LOGS: Check /tmp/steamos-diy.log for session diagnostics.
-===========================================================
-```
-
+### 3. Safe Mode (Emergency Recovery)
+When triggered, Safe Mode bypasses the user `config` file entirely:
+- **Environment**: Cleans the environment and uses minimal Gamescope flags (`-e`).
+- **Steam Recovery**: Adds the `-autoconfig` flag to Steam to reset the UI state.
+- **Goal**: Ensure you can sempre reach the Steam UI to troubleshoot, even if your custom settings are broken.
 
 ---
 
+## 📂 The Guide: `config` parameters
+Users can customize their experience by editing `~/.config/steamos-diy/config`. Here is a breakdown of the supported variables:
+
+| Variable | Values | Description |
+| :--- | :--- | :--- |
+| `TARGET_WIDTH` | e.g., `1920` | Horizontal resolution. |
+| `TARGET_HEIGHT` | e.g., `1080` | Vertical resolution. |
+| `REFRESH_RATE` | e.g., `60`, `144` | Target refresh rate for the compositor. |
+| `ENABLE_HDR` | `1` or `0` | Enables High Dynamic Range (Requires compatible GPU/Monitor). |
+| `ENABLE_MANGOAPP` | `1` or `0` | Injects the Steam performance overlay (MangoHUD). |
+| `CUSTOM_ARGS` | `"string"` | Add extra Gamescope flags (e.g., `--upscaler fsr`). |
+
+---
 
 ## 🔄 Execution Scenarios
 
-| Scenario | What happens? | Launcher Action |
+| Scenario | Behavior | Launcher Action |
 | :--- | :--- | :--- |
-| **Normal Boot** | User set correct values. | Steam starts normally with the chosen parameters. |
-| **Syntax Error** | Missing a quote or `=` in config. | Script detects the error and loads **"Safe Defaults"** (1080p/60Hz). |
-| **Hardware Limit** | Target resolution exceeds the physical monitor limits. | Script queries the DRM interface and scales down to the maximum supported resolution. |
-| **Critical Crash** | Video driver cannot handle the Hz/Res. | **Watchdog** triggers Naked Recovery: renames config to `.broken `and launches a pure session with native hardware negotiation.. |
-
+| **First Launch** | No config file found. | **Auto-Detects** hardware and creates a native `config`. |
+| **Normal Boot** | Correct values in config. | Steam starts normally with the chosen parameters. |
+| **Invalid Setting** | e.g., HDR enabled on non-HDR screen. | **Watchdog** detects the crash (< 3s) and enters **Safe Mode**. |
+| **Manual Safe Mode** | Running with `--safe-mode`. | Bypasses config and launches a "Naked Session". |
 
 ---
-
 
 ## 📂 Logs and Debugging
 
-If anything goes wrong, you can always check the log file: 
+The launcher is highly verbose to aid in troubleshooting. You can monitor the session in real-time or check the history:
 
-`cat /tmp/steamos-diy.log `
+`cat /tmp/steamos-diy.log`
 
-This file records all steps, including "scrubbed" flags and hardware corrections.
+**Inside the log, you will find:**
+- `[INFO]`: Standard initialization steps.
+- `[SUCCESS]`: Successful hardware detection or session completion.
+- `[ERROR]`: Crash detection with duration timing.
+- `[RECOVERY]`: Details about the emergency Safe Mode launch.
 
- - 💡 **Tip**: If your session starts in "Safe Mode" (low resolution), check your config folder. If you see a `config.broken` file, it means your previous settings caused a crash. Open it to find the error, fix it, and rename it back to `config `to try again.
-
+> 💡 **Tip**: If you find yourself stuck in a low-resolution session, check the log. If it says `Triggering emergency relaunch`, check your `config` file for typos or unsupported `CUSTOM_ARGS`.
 
 ---
-⬅️ [Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki) :
+[⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
