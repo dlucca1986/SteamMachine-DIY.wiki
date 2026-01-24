@@ -18,9 +18,7 @@ Before applying any changes, the installer performs a comprehensive system audit
 
 - **Hardware Detection**: Uses `lspci `to identify the GPU. This allows the installer to choose between `vulkan-radeon` (AMD) and `vulkan-intel` (Intel) automatically.
 
-
 ---
-
 
 ## 📦 Dependency Management:
 
@@ -40,9 +38,7 @@ The installer synchronizes the pacman databases and installs the necessary core 
 
 - **Steam Client**: Ensures the latest version of the Steam client is installed.
 
-
 ---
-
 
 ## 📂 System Directory Structure:
 
@@ -56,9 +52,7 @@ A dedicated directory hierarchy is created to keep the host system clean and org
 
 - **Steam Bridge** `/usr/bin/steamos-polkit-helpers/`: Symbolic links to ensure the Steam Client finds these helpers in the paths expected by Valve's SteamOS environment.
 
-
 ---
-
 
 ## 🔐 Privileged Access (Sudoers):
 
@@ -69,13 +63,9 @@ Access is strictly limited to:
 
 - `set-sddm-session`: To dynamically update the SDDM autologin configuration.
 
-- `steamos-session-select`: To handle the "Return to Desktop" request and session teardown.
-
 - `os-session-select`: To orchestrate the cloud sync and cleanup process.
 
-
 ---
-
 
 ## 🖥️ SDDM & Wayland Integration:
 
@@ -87,9 +77,7 @@ The installer optimizes the Display Manager to handle Wayland compositors effect
 
 - Configures `kwin_wayland` with the `--no-lockscreen` flag to ensure instantaneous transitions between modes.
 
-
 ---
-
 
 ## 🚀 Performance Optimization (`setcap`):
 
@@ -99,13 +87,9 @@ This is a critical step for gaming fluidity. The installer applies specialized L
 sudo setcap 'cap_sys_admin,cap_sys_nice,cap_ipc_lock+ep' $(command -v gamescope)
 ```
 
-
 - **Why?** : This allows Gamescope to enable VRR (FreeSync), set process priorities (Nice), and lock memory (IPC Lock) 
              without requiring full root privileges, ensuring minimum input latency and maximum stability.
-
-
 ---
-
 
 ## 🎭 Compatibility Shims Deployment:
 
@@ -117,17 +101,16 @@ Finally, "bridge" scripts are deployed to emulate the SteamOS environment and sa
 
 - `steamos-set-timezone`: Intercepts UI localization requests to prevent settings errors.
 
-
 ---
-
 
 ## 🛡️ Safety & Reversibility:
 
- - **Safety Watchdog**: During the first **5 seconds**... triggers a **Naked Recovery** (native resolution) if a crash occurs.
+ - **Safety Watchdog**: During the first **3 seconds**... triggers a **Naked Recovery** (native resolution) if a crash occurs.
 
  - **Pacman Hook**: A hook is installed in `/etc/pacman.d/hooks/` to automatically re-apply performance capabilities whenever gamescope is updated by the system.
 
 - **Uninstaller**: Every file created can be removed. The project operates exclusively in `/usr/local/`, `/etc/sddm.conf.d/`, and user home directories, never overwriting core system files.
 
 ---
+
 ⬅️ [Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki) :
