@@ -26,7 +26,6 @@ The policy file authorizes:
 
 * **`/usr/local/bin/set-sddm-session`**: Handles the SDDM autologin configuration overrides.
 * **`/usr/local/bin/os-session-select`**: Orchestrates the graceful shutdown of Steam and cloud synchronization.
-* **`/usr/local/bin/steamos-session-select`**: The core logic manager for session returns.
 
 ---
 
@@ -53,3 +52,5 @@ sudo cat /etc/sudoers.d/steamos-switcher
 * **Non-Invasive**: It doesn't modify core system files; it lives in a separate, modular directory.
 * **Granular Security**: It only authorizes specific "wrappers". It does not grant your user general root access or a "blank check" for sudo.
 * **Easy Removal**: When running the uninstaller, this file is deleted, immediately restoring the system's original security state.
+
+---
