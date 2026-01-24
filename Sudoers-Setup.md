@@ -1,88 +1,55 @@
-## 🛡️ Sudoers Configuration
+# 🛡️ Sudoers Configuration
 
 This document covers the security policies and permission overrides configured by the installer to enable seamless, passwordless transitions between Desktop and Gaming Mode.
 
-
 ---
-
 
 ## 🛡️ Automated Security Setup
 
-To achieve a seamless transition between Gaming Mode and Desktop Mode, the system requires permission to switch display sessions without a password prompt.
+To achieve a "Console-like" experience, the system must be able to switch display sessions without a password prompt. This is critical because, inside the **Gamescope** environment, graphical password prompts (polkit) cannot be displayed. 
 
-Inside the Gamescope environment (Gaming Mode), password prompts cannot be displayed.
+Without these specific bypass rules, the "Switch to Desktop" command would simply fail, resulting in a session hang or a black screen.
 
-Without a specific bypass rule, the "Switch to Desktop" command would simply fail or result in a black screen.
+### The "Modular" Approach
+The `install.sh` script automatically creates a dedicated security policy file at:
+`/etc/sudoers.d/steamos-switcher`
 
-The `install.sh` script handles this configuration automatically for you.
-
-It creates a dedicated security policy files located at `/etc/sudoers.d/steamos-switcher`.
-
-This is the professional way to handle permissions on Linux, as it leaves your main system configuration (`/etc/sudoers`) untouched.
-
+This is the industry-standard way to handle permissions on Linux. It keeps your main system configuration (`/etc/sudoers`) untouched and ensures that all project-related rules are isolated and easy to manage.
 
 ---
-
 
 ## 🔍 What exactly was configured?
-The installer grants passwordless execution **strictly** to these specific commands required to manage sessions and system state:
 
-- `/usr/local/bin/set-sddm-session` : Handles the SDDM autologin configuration.
+The installer grants passwordless execution **strictly** to the specific binaries required to manage session states. This allows the user to trigger a transition instantly.
 
-- `/usr/local/bin/steamos-session-select` : Manages the primary session return logic.
+The policy file authorizes:
 
-- `/usr/local/bin/os-session-select` : Orchestrates the graceful shutdown of Steam and cloud synchronization.
-
-**Scope**: This allows the "Switch to Desktop" button to trigger the session change instantly.
-
+* **`/usr/local/bin/set-sddm-session`**: Handles the SDDM autologin configuration overrides.
+* **`/usr/local/bin/os-session-select`**: Orchestrates the graceful shutdown of Steam and cloud synchronization.
+* **`/usr/local/bin/steamos-session-select`**: The core logic manager for session returns.
 
 ---
 
+## 🛠️ Manual Verification
 
-## 🛠️ Manual Verification:
-If you want to double-check the configuration or if the "Switch to Desktop" button isn't working as expected, you can verify the rule manually.
+If you wish to verify the configuration or troubleshoot a "Permission Denied" error, you can inspect the policy file manually.
 
-Run this command in your terminal:
-
+**Run the following command:**
 ```bash
 sudo cat /etc/sudoers.d/steamos-switcher
 ```
-The file will contain : 
+**Expected Output:**
 
-```bash
-ALL ALL=(ALL) NOPASSWD: /usr/local/bin/set-sddm-session
-ALL ALL=(ALL) NOPASSWD: /usr/local/bin/os-session-select
-ALL ALL=(ALL) NOPASSWD: /usr/local/bin/steamos-session-select
-```
+`ALL ALL=(ALL) NOPASSWD: /usr/local/bin/set-sddm-session`
 
+`ALL ALL=(ALL) NOPASSWD: /usr/local/bin/os-session-select`
+
+`ALL ALL=(ALL) NOPASSWD: /usr/local/bin/steamos-session-select`
 
 ---
-
 
 ## 🛡️ Why is this safe?
-Non-Invasive: It doesn't modify core system files. It lives in a dedicated directory.
 
-Granular Security: It only authorizes specific "wrappers". It does not grant your user general root access or a blank check for `sudo`.
-
-Easy Removal: When you run `uninstall.sh`, this file is automatically deleted, restoring your system's original security state.
-
-
----
-
-
-## ❓ Troubleshooting:
-If you receive a "Permission Denied" error during a session switch:
-
-- **Verify File Permissions**:Sudo ignores policy files if they are too "open". The file must have **440**permissions. Check it with:
-
-```bash
-sudo ls -l /etc/sudoers.d/steamos-switcher
-```
-
-The output should show `-r--r-----`
-
-- **Check Sudoers Syntax**: Ensure there are no typos if you edited the file manually. You can check the syntax with `sudo visudo -c`.
-
-
----
-⬅️ [Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki) :
+* **Non-Invasive**: It doesn't modify core system files; it lives in a separate, modular directory.
+* **Granular Security**: It only authorizes specific "wrappers". It does not grant your user general root access or a "blank check" for sudo.
+* **Easy Removal**: When running the uninstaller, this file is deleted, immediately restoring the system's original security state.
