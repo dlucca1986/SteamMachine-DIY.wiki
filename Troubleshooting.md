@@ -1,33 +1,25 @@
-## 🛠️ Troubleshooting
+# 🛠️ Troubleshooting
+
 This page helps you diagnose and fix common issues with the SteamMachine-DIY.
 
-**Before diving into the logs**,please ensure your system is fully updated. Since we rely on the latest Mesa features for AMD (RADV) and Intel (ANV), keeping your drivers current is the first step to stability.
-
+**Before diving into the logs**, please ensure your system is fully updated. Since we rely on the latest Mesa features for AMD (RADV) and Intel (ANV), keeping your drivers current is the first step to stability.
 
 ---
-
 
 ## 🔄 Pre-Flight Check
 
 **Update system and drivers**:
- 
 ```bash
 sudo pacman -Syu
 ```
-
 * **Restart to apply kernel/driver changes:**
 ```bash
 reboot
 ```
 
-
 ---
-
 
 ## 🚨 Common Issues & Quick Fixes
-
-
----
 
 
 ## **1. The "Return to Gaming Mode" icon is missing or not working**
@@ -37,7 +29,7 @@ reboot
 * **Fix:** Copy the template from the project folder and restore the correct permissions using these commands in your terminal:
 
 ```bash
-cp /usr/share/steamos-switcher/GameMode.desktop ~/Desktop/
+cp /usr/share/applications/GameMode.desktop ~/Desktop/
 chmod +x ~/Desktop/GameMode.desktop
 ```
 
@@ -54,15 +46,15 @@ chmod +x ~/Desktop/GameMode.desktop
 (To go back to the visual interface after the command, press `Ctrl + Alt + F1 or F2`).
 
 
-## 3. **Gaming Mode starts in a "Naked Recovery" (Native Res)**
+## 3. **Gaming Mode starts in a "Safe Mode" (Native Res)**
 
-* **Cause:** Your custom settings in `~/.config/steamos-diy/config` caused a driver crash. The **Watchdog** triggered a safety fallback.
+* **Cause:** Your custom settings in `~/.config/steamos-diy/config` caused a driver crash. The **Watchdog** detected the failure within 3 seconds and triggered an emergency relaunch.
 
 * **Fix**:
   * Check the log: `cat /tmp/steamos-diy.log` to see the error.
-  * The Watchdog has renamed your config to `config.broken`.
-  * Fix the values in the file, then rename it back to `config`to try again.
-
+  * Open your config: `nano ~/.config/steamos-diy/config`.
+  * Fix the values in the file.
+  * Restart the session.
 
 ## 4. **Vulkan / GPU Driver Errors**
 
@@ -85,33 +77,23 @@ chmod +x ~/Desktop/GameMode.desktop
 sudo setcap 'cap_sys_admin,cap_sys_nice,cap_ipc_lock+ep' /usr/bin/gamescope
 ```
 
-
 ---
 
-
 ## **🔍 Advanced Diagnostics (Logs)**
-We use a consolidated logging stream to make debugging easier.
-
-Our system tracks activity at two levels: Internal Scripts and System Journal.
 
 ## 1️⃣ **The Master Log (Internal Logic)**
 This is the "Black Box" of your gaming session.
 
 | Log Path | Primary Focus |
 | :--- | :--- |
-| `/tmp/steamos-diy.log` | **All-in-one:** Hardware detection, Gamescope init, and Session Switching logic. |
-
-It records hardware detection, resolution adjustments, and any watchdog triggers.
+| `/tmp/steamos-diy.log` | **All-in-one:** | Hardware detection, Gamescope init, and Session Switching logic. |
 
 - To watch the logs in real-time while you switch sessions:
 
 ```
 tail -f /tmp/steamos-diy.log
 ```
-
-
 ---
-
 
 ## 2️⃣ **System Logs (OS Level)**
 If the master log shows no errors, the issue might be at the Display Manager or Kernel level.
@@ -127,10 +109,7 @@ sudo journalctl -u sddm -f
 ```
 journalctl --user -u plasma-kwin_wayland --since "5 min ago"
 ```
-
-
 ---
-
 
 ## 🛠️ Recovery Command Summary
 
@@ -140,9 +119,8 @@ If you are stuck in a session or need to reset your configurations, use these co
 | :--- | :--- | :--- |
 | **Force Desktop Mode** | `os-session-select plasma` | Closes the gaming session and forces SDDM to load KDE Plasma. |
 | **Force Gaming Mode** | `os-session-select gamescope` | Sets the autologin to Gaming Mode and restarts the session. |
-| **Clear broken configs** | `rm ~/.config/steamos-diy/*.broken` | Deletes the backup files created by the Watchdog after a crash. |
-
-
+| **Clear broken configs** | `rm ~/.config/steamos-diy/config` | Deletes your config; it will be re-generated on next launch. |
 
 ---
+
 ⬅️ [Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki) :
