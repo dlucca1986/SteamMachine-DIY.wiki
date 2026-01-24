@@ -54,3 +54,5 @@ sudo cat /etc/sudoers.d/steamos-switcher
 * **Easy Removal**: When running the uninstaller, this file is deleted, immediately restoring the system's original security state.
 
 ---
+
+⬅️ [Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
