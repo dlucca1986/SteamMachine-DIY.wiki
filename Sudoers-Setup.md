@@ -43,7 +43,6 @@ sudo cat /etc/sudoers.d/steamos-switcher
 
 `ALL ALL=(ALL) NOPASSWD: /usr/local/bin/os-session-select`
 
-`ALL ALL=(ALL) NOPASSWD: /usr/local/bin/steamos-session-select`
 
 ---
 
