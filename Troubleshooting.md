@@ -46,12 +46,12 @@ chmod +x ~/Desktop/GameMode.desktop
 (To go back to the visual interface after the command, press `Ctrl + Alt + F1 or F2`).
 
 
-## 3. **Gaming Mode starts in a "Safe Mode" (Native Res)**
+## 3. **Gaming Mode starts in a "Safe Mode" (Low Res)**
 
-* **Cause:** Your custom settings in `~/.config/steamos-diy/config` caused a driver crash. The **Watchdog** detected the failure within 3 seconds and triggered an emergency relaunch.
+* **Cause:** Your custom settings in `~/.config/steamos-diy/config` caused a driver crash. The **Watchdog** detected the failure within 2 seconds and triggered an emergency relaunch.
 
 * **Fix**:
-  * Check the log: `cat /tmp/steamos-diy.log` to see the error.
+  * Check the log: `cat /var/log/steamos-diy.log` to see the error.
   * Open your config: `nano ~/.config/steamos-diy/config`.
   * Fix the values in the file.
   * Restart the session.
@@ -86,12 +86,12 @@ This is the "Black Box" of your gaming session.
 
 | Log Path | Primary Focus |
 | :--- | :--- |
-| `/tmp/steamos-diy.log` | **All-in-one:** | Hardware detection, Gamescope init, and Session Switching logic. |
+| `cat /var/log/steamos-diy.log` | **All-in-one:** | Hardware detection, Gamescope init, and Session Switching logic. |
 
 - To watch the logs in real-time while you switch sessions:
 
 ```
-tail -f /tmp/steamos-diy.log
+tail -f cat /var/log/steamos-diy.log
 ```
 ---
 
