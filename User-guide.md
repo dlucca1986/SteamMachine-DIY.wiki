@@ -34,14 +34,17 @@ Look for the **"SteamOS Switcher"** entry in your SDDM login screen. Selecting t
 * **From Desktop:** Use the **"Return to Gaming Mode"** icon on your desktop or find it in the "System" category of your Applications Menu.
 
 #### 3. Intelligent Session Management
-* **Hardware Auto-Detection:** On the first run, the system queries the DRM kernel interface to detect your monitor's native resolution and refresh rate, preventing "Out of Range" errors.
-* **Safety Watchdog (The Parachute):** If a display driver crash occurs during the first **3 seconds** of the session, the **Emergency Recovery** kicks in. It bypasses custom user settings to launch a "naked" failsafe session, ensuring you are never stuck at a black screen.
-* **User Tailored:** All settings (HDR, Resolution, Refresh Rate) are easily customizable via:  
-    `~/.config/steamos-diy/config`
+* **Hardware Auto-Detection:** On the first run, the system queries the DRM kernel interface to detect your monitor's native resolution and refresh rate, preventing "Out of Range" errors and ensuring optimal clarity.
+* **Safety Watchdog (The Parachute):** If a session crash occurs during the first **2 seconds** of execution (e.g., due to unsupported display settings), the **Emergency Recovery** kicks in. It automatically relaunches the session in **Safe Mode**, bypassing your custom configuration to ensure you always reach the Steam UI.
+* **User Tailored:** All key features are easily customizable via a single file: `~/.config/steamos-diy/config`. You can instantly toggle:
+    * **HDR** (High Dynamic Range)
+    * **VRR** (Adaptive Sync / FreeSync)
+    * **Mangoapp** (Performance Overlay)
+    * **Resolution & Refresh Rate**
 
 #### 4. Native Optimizations
-* **Performance:** `Feral GameMode` support is pre-installed. To enable it for a specific title, add `gamemoderun %command%` to the game's Launch Options in Steam.
-* **Overlays:** `MangoHUD` is pre-configured for the SteamOS experience (`STEAM_USE_MANGOAPP=1`).
+* **Performance:** `Feral GameMode` support is pre-installed and active. To leverage it for specific titles, simply add `gamemoderun %command%` to the game's Launch Options within Steam.
+* **Overlays:** Forget complex environment variables. You can now toggle the **MangoHud** system overlay directly by setting `ENABLE_MANGOAPP=1` in your configuration file.
 
 ---
 
