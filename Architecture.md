@@ -13,7 +13,7 @@ To ensure Steam's advanced features work seamlessly, we mimic the SteamOS struct
 | `/usr/local/bin/` | **Directory** | **Master Source**: Core logic (`os-session-select`, `set-sddm-session`, `steamos-session-launch`). |
 | `/usr/local/bin/steamos-helpers/` | **Directory** | **Compatibility Shims**: Scripts to unlock Steam UI features (Updates, Timezone, Branching). |
 | `/usr/bin/steamos-polkit-helpers/` | **Symlink** | **Steam Bridge**: Points to our helpers to satisfy Steam's hardcoded privileged calls. |
-| `/bin/steamos-session-select` | **Symlink** | **Main Hook**: Redirects Steam's internal "Switch to Desktop" command to our logic. |
+| `/usr/bin/steamos-session-select` | **Symlink** | **Main Hook**: Redirects Steam's internal "Switch to Desktop" command to our logic. |
 | `~/.config/steamos-diy/` | **Directory** | **User Space**: Stores hardware preferences (`config`) and session logs. |
 | `/usr/share/wayland-sessions/` | **Entry** | **Session Entry**: Enables the "SteamOS Switcher" in the SDDM login menu. |
 | `/etc/sudoers.d/steamos-switcher` | **Config** | **Security**: Grants `NOPASSWD` access for seamless, passwordless switching. |
@@ -43,6 +43,13 @@ The entry point for Gaming Mode. It performs a hardware check against the DRM ke
 * **`jupiter-biosupdate` & `steamos-update`**: Intercept firmware/update checks and return a "Success" signal to prevent UI hangs.
 * **`steamos-select-branch`**: Simulates SteamOS update channels to unlock the "System" settings menu.
 * **`steamos-set-timezone`**: Bridges timezone requests to ensure the UI clock stays accurate.
+
+---
+
+
+## 🔗 Session Management:
+*Located in `/usr/bin/` to handle UI-to-System transitions.*
+
 * **`steamos-session-select`**: The crucial bridge Steam calls to trigger the "Switch to Desktop" action. It connects the Steam UI to our backend transition logic.
 
 ---
