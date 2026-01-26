@@ -40,7 +40,7 @@ Look for the **"SteamOS Switcher"** entry in your SDDM login screen. Selecting t
     `~/.config/steamos-diy/config`
 
 #### 4. Native Optimizations
-* **Performance:** `Feral GameMode` is automatically engaged.
+* **Performance:** `Feral GameMode` support is pre-installed. To enable it for a specific title, add `gamemoderun %command%` to the game's Launch Options in Steam.
 * **Overlays:** `MangoHUD` is pre-configured for the SteamOS experience (`STEAM_USE_MANGOAPP=1`).
 
 ---
