@@ -118,7 +118,7 @@ If you are stuck in a session or need to reset your configurations, use these co
 | Goal | Command | Description |
 | :--- | :--- | :--- |
 | **Force Desktop Mode** | `os-session-select plasma` | Closes the gaming session and forces SDDM to load KDE Plasma. |
-| **Force Gaming Mode** | `os-session-select gamescope` | Sets the autologin to Gaming Mode and restarts the session. |
+| **Force Gaming Mode** | `os-session-select steam` | Sets the autologin to Gaming Mode and restarts the session. |
 | **Clear broken configs** | `rm ~/.config/steamos-diy/config` | Deletes your config; it will be re-generated on next launch. |
 
 ---
