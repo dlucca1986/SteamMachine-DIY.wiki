@@ -6,7 +6,7 @@ Welcome to the **SteamMachine-DIY** user guide. This document covers everything 
 
 ### 📍 System Requirements
 
-* **Distribution:** Arch Linux or any Arch-based derivative (EndeavourOS, Manjaro, etc.).
+* **Distribution:** Arch Linux (or any Arch-based distro).
 * **Hardware Architecture:** AMD & Intel Open Source Graphics only.
     * *Note: This project is engineered to leverage the high-performance Mesa driver stack (RADV for AMD, ANV for Intel).*
 * **Display Manager:** **SDDM** is required (standard for KDE Plasma).
