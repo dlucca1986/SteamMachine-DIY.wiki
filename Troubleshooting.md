@@ -46,15 +46,16 @@ chmod +x ~/Desktop/GameMode.desktop
 (To go back to the visual interface after the command, press `Ctrl + Alt + F1 or F2`).
 
 
-## 3. **Gaming Mode starts in a "Safe Mode" (Low Res)**
+## 3. Automatic Safe Mode Recovery
+Starting from version 3.2.2, the launcher includes an intelligent **Watchdog**.
 
-* **Cause:** Your custom settings in `~/.config/steamos-diy/config` caused a driver crash. The **Watchdog** detected the failure within 2 seconds and triggered an emergency relaunch.
+If a session lasts less than 2 seconds (indicating a critical crash), the system will automatically re-execute in **Safe Mode**.
+* **What it does:** It bypasses your config file, disables HDR/VRR/Mangoapp, and launches Steam with the `-autoconfig` flag.
+* **Purpose:** This resets corrupted internal video settings and ensures you can always reach the UI to fix your settings.
 
-* **Fix**:
-  * Check the log: `cat /var/log/steamos-diy.log` to see the error.
-  * Open your config: `nano ~/.config/steamos-diy/config`.
-  * Fix the values in the file.
-  * Restart the session.
+**Manual Trigger:**
+You can manually force Safe Mode by running:
+`steamos-session-launch --safe-mode`
 
 ## 4. **Vulkan / GPU Driver Errors**
 
