@@ -14,7 +14,8 @@ To ensure Steam's advanced features work seamlessly, we mimic the SteamOS struct
 | `/usr/local/bin/steamos-helpers/` | **Directory** | **Compatibility Shims**: Scripts to unlock Steam UI features (Updates, Timezone, Branching). |
 | `/usr/bin/steamos-polkit-helpers/` | **Symlink** | **Steam Bridge**: Points to our helpers to satisfy Steam's hardcoded privileged calls. |
 | `/usr/bin/steamos-session-select` | **Symlink** | **Main Hook**: Redirects Steam's internal "Switch to Desktop" command to our logic. |
-| `~/.config/steamos-diy/` | **Directory** | **User Space**: Stores hardware preferences (`config`) and session logs. |
+| `~/.config/steamos-diy/` | **Directory** | **User Space**: Stores hardware preferences (`config`) and reference guide (`config.example`). |
+| `/var/log/steamos-diy.log` | **File** | **Global Log**: Centralized session and error tracking (World-writable 666). |
 | `/usr/share/wayland-sessions/` | **Entry** | **Session Entry**: Enables the "SteamOS Switcher" in the SDDM login menu. |
 | `/etc/sudoers.d/steamos-switcher` | **Config** | **Security**: Grants `NOPASSWD` access for seamless, passwordless switching. |
 | `/etc/sddm.conf.d/10-wayland.conf` | **Config** | **Display Server**: Forces SDDM to Wayland to prevent X11 socket conflicts. |
@@ -33,7 +34,7 @@ The primary logic gate. It handles the graceful termination of Steam to ensure *
 A privileged helper that writes the target session into the SDDM autologin configuration. Since writing to `/etc/` requires root privileges, this script allows a "passwordless" transition via dedicated sudoers rules.
 
 #### 3️⃣ `steamos-session-launch`
-The entry point for Gaming Mode. It performs a hardware check against the DRM kernel and starts the **Watchdog**. If Gamescope crashes within the first **3 seconds**, it triggers an **Emergency Recovery** (native resolution) to prevent user lockout.
+The entry point for Gaming Mode. It performs a hardware check against the DRM kernel and starts the **Watchdog**. If Gamescope crashes within the first **2 seconds**, it triggers an **Emergency Recovery** (failsafe resolution) to prevent user lockout.
 
 ---
 
