@@ -1,5 +1,8 @@
 # 🏛️ Agnostic Architecture (System-Integrated Overlay)
 
+> [!TIP]
+> This page refers to the **v3.1.0+** Agnostic Architecture.
+
 The core philosophy of **SteamMachine-DIY v3.1.0** is to provide a "System Overlay" that remains hardware-agnostic. This means the project doesn't force a specific driver or vendor, but instead builds an intelligent environment that adapts to your Arch Linux installation.
 
 ---
