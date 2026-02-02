@@ -17,6 +17,7 @@ A curated list of tools, guides, and communities to help you get the most out of
 * [Lutris](https://lutris.net/): The all-in-one launcher for GOG, Epic, Ubisoft, and classic emulators.
 * [Heroic Games Launcher](https://heroicgameslauncher.com/): Open-source alternative for Epic, GOG, and Amazon Games.
 * [Bottles](https://usebottles.com/): Run Windows apps and non-gaming software in isolated "bottles".
+* [Emudeck](https://github.com/dragoonDorise/EmuDeck): EmuDeck is a collection of scripts that allows you to autoconfigure your Steam Deck or any other Linux Distro, it creates your roms directory structure and downloads all of the needed Emulators for you along with the best configurations for each of them.
 
 ---
 
@@ -29,7 +30,8 @@ A curated list of tools, guides, and communities to help you get the most out of
 * [Arch Wiki - Wayland](https://wiki.archlinux.org/title/Wayland): Wayland is a display server protocol. It has been widely established as the successor of the X Window System.
 * [EndeavourOS Gaming 101](https://discovery.endeavouros.com/gaming/gaming-101/2022/01/): An excellent, user-friendly entry point for new users.
 * [Mesa 3D](https://docs.mesa3d.org/envvars.html): The complete list of variables to tweak performance and debug the Mesa/RADV driver stack.
-* [Command line options](https://developer.valvesoftware.com/wiki/Command_line_options) : Command line options (also referred as command line arguments, command line parameters or launch options on [Steam](https://developer.valvesoftware.com/wiki/Steam).
+* [Command line options](https://developer.valvesoftware.com/wiki/Command_line_options) : Command line options (also referred as command line
+arguments, command line parameters or launch options on [Steam](https://developer.valvesoftware.com/wiki/Steam).
 
 ---
 
