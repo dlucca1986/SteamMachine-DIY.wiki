@@ -16,7 +16,7 @@ Welcome to the official documentation! This project is designed to bring the sea
 *Recommended for new installations. Features **Systemd native services**, TTY1 Direct Autologin, and centralized system configuration.*
 
 * 📖 **[Systemd: User Guide](https://github.com/dlucca1986/SteamMachine-DIY/wiki/User-Guide-(v3.1.0-))**: Daily use, switching modes, and using the `sdy` wrapper.
-* 🏗️ **[Systemd: Architecture](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Architecture-(v3.1.0-))**: Deep dive into the System Overlay, `/etc/default/steamos-diy` master config, and service units.
+* 🏗️ **[Systemd: Architecture](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Systemd:-Architecture-(v3.1.0-))**: Deep dive into the System Overlay, `/etc/default/steamos-diy` master config, and service units.
 * 🛠️ **[Systemd: Installer Workflow](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Installer-Workflow:-SteamOS%E2%80%90DIY-(v3.1.0))**: Explanation of the `install.sh` logic.
 * ⚡ **[Systemd: Zero-DM Setup](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Zero-DM-(v3.1.0-))**: Technical details on TTY1 Autologin and bypassing SDDM/GDM.
 * 🎮 **[Systemd: Universal Game Wrapper](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Universal-Game-Wrapper)**:  An intelligent wrapper designed to sit between Steam and your games. It handles environment injection, per-game configurations, and advanced diagnostics without ever touching Steam's internal files.
