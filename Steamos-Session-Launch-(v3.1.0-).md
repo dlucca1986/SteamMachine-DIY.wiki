@@ -1,7 +1,8 @@
 # 🚀 Steamos-Session-Launch (v3.1.0 )
 
-The `steamos-session-launch` is the intelligent orchestrator of the gaming session.
-In this version, it operates as a **System-Integrated Overlay,** prioritizing global configurations for maximum stability and ensuring a seamless transition even in **DM-Less** (Display Manager-less) environments.
+> The `steamos-session-launch` is the intelligent orchestrator of the gaming session.
+>
+> In this version, it operates as a **System-Integrated Overlay,** prioritizing global configurations for maximum stability and ensuring a seamless transition even in **DM-Less** (Display Manager-less) environments.
 
 ---
 
