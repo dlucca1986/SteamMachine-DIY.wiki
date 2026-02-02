@@ -26,10 +26,18 @@ Every component of SteamMachine-DIY (the Launcher, the `sdy` wrapper, and the Sy
 ## 💡 2. Pro Tip: Diagnostic Aliases
 
 To make debugging easier, we recommend adding these aliases to your `.bashrc` or `.zshrc`. They allow you to monitor your system in real-time or pull specific error reports instantly.
+To enable these commands, you need to add them to your user configuration and reload it:
+
+1. **Open your configuration file:**
+
+```bash
+nano ~/.bashrc
+```
+
+2. **Paste the aliases at the end of the file**.
 
 > [!NOTE]
 > ### ⌨️ Recommended Aliases
-> Add these to your `~/.bashrc` to transform your terminal into a professional diagnostic console.
 >
 > ```bash
 > # --- 🔍 LOG MONITORING ---
@@ -82,6 +90,14 @@ To make debugging easier, we recommend adding these aliases to your `.bashrc` or
 > # Switch to Desktop Mode (Plasma)
 > alias sdy-mode-desktop='steamos-session-select desktop'
 > ```
+
+3. **Save and exit (`Ctrl+O`, `Enter`, `Ctrl+X`)**.
+
+4. **Apply the changes**:
+
+```bash
+source ~/.bashrc
+```
 
 ---
 
