@@ -1,7 +1,7 @@
 # ❓ Frequently Asked Questions (v3.1.0+)
 
 > [!IMPORTANT]
-> This FAQ is specifically for the **Agnostic / Systemd-native** version of SteamMachine-DIY.
+> This FAQ is specifically for the **Systemd-native** version of SteamMachine-DIY.
 
 ---
 
@@ -44,3 +44,21 @@ Yes! If you add a "Non-Steam Game" to your library, you can still use `sdy %comm
 If the "Switch to Desktop" button in Steam fails, use the CLI:
 ```bash
 steamos-session-select desktop
+```
+This will gracefully stop the Gaming session and launch KDE Plasma on TTY1.
+
+---
+
+### 8. My Desktop session is laggy or has tearing.
+Make sure you haven't forced a specific refresh rate in the Master Config that your monitor can't handle in Plasma. Plasma uses its own compositor (KWin), which is separate from Gamescope.
+
+## 🛠️ System & Updates
+
+### 9. Will a system update (e.g., pacman -Syu) break the DIY setup?
+Since we use standard Systemd Units and Agnostic Paths, updates are generally safe. The only thing to watch for is Kernel updates; make sure to rebuild your Early KMS if you change kernels.
+
+10. Where is the main configuration file?
+Everything is centralized in one place: `sudo nano /etc/default/steamos-diy`
+
+---
+[⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
