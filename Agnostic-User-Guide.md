@@ -56,11 +56,11 @@ Every game you launch through Steam is automatically optimized by our **Universa
 ---
 
 ### 📦 Essential Core Packages
-* **Gamescope**: The micro-compositor that powers the Steam Deck UI.
-* **Steam**: The heart of the experience.
-* **MangoHud**: Performance monitoring and FPS capping.
-* **Feral GameMode**: System-level optimizations for background tasks during gaming.
-* **Pipewire**: Low-latency audio management.
+* 🚀 [Gamescope](https://github.com/ValveSoftware/gamescope): The micro-compositor formerly known as steamcompmgr.
+* 🎮 [Steam](https://github.com/ValveSoftware/steam-runtime): A binary compatible runtime environment for Steam applications.
+* 📊 [MangoHud](https://github.com/flightlessmango/MangoHud): An in-game overlay to display system information and cap FPS.
+* ⚡ [GameMode](https://github.com/FeralInteractive/gamemode): A daemon that automatically optimizes your system while playing games.
+* 🧩 [xorg-xwayland](https://wiki.archlinux.org/title/Wayland#Xwayland): An X server that runs under Wayland for compatibility with native X11 applications.
 
 ---
 
