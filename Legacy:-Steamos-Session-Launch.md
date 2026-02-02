@@ -6,7 +6,7 @@ In this version, the script is a standalone orchestrator that relies on **SDDM**
 > ### ⚡ Using Version 3.1.0 or newer?
 > The launcher has been completely rewritten. It is now a **Systemd-native orchestrator** with intelligent hardware detection and a safety watchdog.
 >
-> 👉 **[Systemd: Steamos-Session-Launch](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Steamos-Session-Launch)**
+> 👉 If you are using the new **(v3.1.0+) version**, please refer to the **[Systemd: Steamos-Session-Launch](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Steamos-Session-Launch)** page.
 
 ---
 
