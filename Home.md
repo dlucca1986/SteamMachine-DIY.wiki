@@ -24,7 +24,7 @@ Welcome to the official documentation! This project is designed to bring the sea
 * 🔑 **[Systemd: Sudoers](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Systemd:-Sudoers-(v3.1.0-))**: Technical details about the passwordless switching logic.
 * 🚀 **[Systemd: Steamos-Session-Launch](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Systemd:-Steamos-Session-Launch-(v3.1.0-))**: A deep dive into the intelligent launcher that manages Gamescope, hardware detection, and the safety "Watchdog" to prevent black screens.
 * 🛠️ **[Systemd: Troubleshooting](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Systemd:-Troubleshooting-(v3.1.0-))**: Solving issues with TTY1 handovers, GPU DRI locks, and logs.
-* ❓ **[Systemd: Frequently Asked Questions](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Frequently-Asked-Questions-(v3.1.0-))**: Quick answers for Systemd version.
+* ❓ **[Systemd: Frequently Asked Questions](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Systemd:-Frequently-Asked-Questions-(v3.1.0-))**: Quick answers for Systemd version.
 
 ---
 
