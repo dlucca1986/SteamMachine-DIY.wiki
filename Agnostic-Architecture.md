@@ -49,6 +49,8 @@ Steam expects certain commands to exist (like `steamos-reboot` or `steamos-contr
 2.  **Agnostic Redirection**: When Steam calls a "Deck-specific" function, our architecture intercepts it and translates it into a standard Arch Linux command (e.g., calling `systemctl` instead of a proprietary SteamOS binary).
 3.  **Clean Uninstallation**: Since we track every link and file in this hierarchy, running the `uninstall.sh` script restores your Arch Linux filesystem to its original state without leaving "orphan" scripts behind.
 
+---
+
 ## 🔄 The Agnostic Boot Flow
 
 This diagram explains how the system moves from power-on to the UI:
