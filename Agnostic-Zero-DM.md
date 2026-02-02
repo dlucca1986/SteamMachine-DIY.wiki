@@ -50,29 +50,30 @@ The heart of the "Zero-DM" setup is the relationship between the Gaming Mode and
 
 ## 🛠️ Troubleshooting the Handover
 
-If the system boots to a black screen or a CLI prompt instead of Steam, check these common points:
+If the system boots to a black screen or a CLI prompt instead of Steam, don't panic! This usually depends on how your specific hardware handles the transition to the GPU.
 
-### 1. Early KMS (Crucial for Zero-DM)
-Since we bypass the Display Manager, the GPU drivers must be loaded as early as possible. This is called **Early KMS**. Depending on your Arch-based distro, you might use `mkinitcpio` (Arch default) or `dracut` (EndeavourOS default).
+### 1. Early KMS Optimization
+To ensure a flicker-free boot, GPU drivers should load as early as possible (**Early KMS**). The installer automatically detects if your system uses `mkinitcpio` (Arch) or `dracut` (EndeavourOS) and attempts to configure it for you. 
 
-#### **Option A: For MKINITCPIO users**
-Edit `/etc/mkinitcpio.conf` and add your driver to the `MODULES` array:
-* **AMD**: `MODULES=(amdgpu)`
-* **Intel**: `MODULES=(i915)` or `MODULES=(xe)`
-* **Then run**: `sudo mkinitcpio -P`
+If you still see a black screen, you can manually verify the configuration:
 
-#### **Option B: For DRACUT users (EndeavourOS)**
-Create a configuration file at `/etc/dracut.conf.d/kms.conf`:
-* **Content**: `force_drivers+=" amdgpu "` (or `i915` / `xe`)
-* **Then run**: `sudo dracut-rebuild`
+* **For MKINITCPIO users**: 
+    Edit `/etc/mkinitcpio.conf`, add your driver to the `MODULES=(...)` array (e.g., `amdgpu` or `i915`), and run `sudo mkinitcpio -P`.
+* **For DRACUT users**: 
+    Create `/etc/dracut.conf.d/kms.conf` with the line `force_drivers+=" amdgpu "` (or `i915`), and run `sudo dracut-rebuild`.
 
 ### 2. Service Status
-If the drivers are fine but Steam doesn't start, check the user service status from a TTY:
+If the drivers are loaded but the session doesn't start, check the background service status from a TTY (Ctrl+Alt+F2):
 `systemctl --user status steamos-gamemode.service`
 
-### 3. The "Parachute"
-If the TTY1 login fails, the launcher's **10-Second Watchdog** will attempt to log the error. Check the global log for details:
+### 3. The "Parachute" (Logs)
+If everything else fails, the launcher's **10-Second Watchdog** captures the error. You can read the full diagnostic report here:
 `cat /var/log/steamos-diy.log`
+
+---
+
+> [!TIP]
+> **Pro Tip**: Using Early KMS not only fixes black screens but also makes the transition from the boot splash to Steam significantly faster and more professional.
 
 ---
 
