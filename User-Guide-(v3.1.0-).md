@@ -67,9 +67,13 @@ Every game you launch through Steam is automatically optimized by our **Universa
 
 ---
 
-### 🛠️ Troubleshooting (Quick Fix)
-* **Black Screen on Boot?** Ensure **Early KMS** is active. See the **[Zero-DM Setup](Zero-DM-Setup)** page for Dracut/Mkinitcpio instructions.
-* **Something feels slow?** Check the logs: `cat /var/log/steamos-diy.log`. Our new logging system tags everything from `[INIT]` to `[LAUNCH]`.
+### ➕ Optional Packages
+
+* [Goverlay](https://github.com/benjamimgois/goverlay): Graphical interface to configure MangoHud, vkBasalt, and OptiScaler.
+* [LACT](https://github.com/ilya-zlobintsev/LACT): Control your AMD, Nvidia, or Intel GPU on Linux.
+* [Bottles](https://github.com/bottlesdevs/Bottles): Run Windows software and games on Linux.
+* [ProtonUp-Qt](https://davidotek.github.io/protonup-qt/): Install and manage Proton-GE and Wine-GE.
+* [Lutris](https://lutris.net/): Central interface to launch all your games and emulators.
 
 ---
 
