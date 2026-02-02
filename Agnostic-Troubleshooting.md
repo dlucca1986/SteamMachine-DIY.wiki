@@ -116,7 +116,7 @@ If the Power Menu doesn't trigger the switch:
   steamos-session-select desktop
   ```
 
-  * Note: Since the script uses `sudo `for systemctl, it will trigger the transition on TTY1 regardless of where you type it.
+  * Note: Since the script uses `sudo`for systemctl, it will trigger the transition on TTY1 regardless of where you type it.
 
 * **Check the logs**: If the switch fails, check the specialized tag:
 
