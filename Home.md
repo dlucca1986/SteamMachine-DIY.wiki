@@ -23,7 +23,7 @@ Welcome to the official documentation! This project is designed to bring the sea
 * 🛠️ **[Systemd: SteamMachine-DIY Control Center](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Systemd:-SteamMachine%E2%80%90DIY-Control-Center)**: A specialized Python-based utility that acts as the brain of the system. It orchestrates hardware configurations, manages the Safe Mode state, and provides a bridge between the system services and the user interface.
 * 🔑 **[Systemd: Sudoers](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Systemd:-Sudoers-(v3.1.0-))**: Technical details about the passwordless switching logic.
 * 🚀 **[Systemd: Steamos-Session-Launch](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Systemd:-Steamos-Session-Launch-(v3.1.0-))**: A deep dive into the intelligent launcher that manages Gamescope, hardware detection, and the safety "Watchdog" to prevent black screens.
-* 🛠️ **[Systemd: Troubleshooting](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Troubleshooting-(v3.1.0-))**: Solving issues with TTY1 handovers, GPU DRI locks, and logs.
+* 🛠️ **[Systemd: Troubleshooting](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Systemd:-Troubleshooting-(v3.1.0-))**: Solving issues with TTY1 handovers, GPU DRI locks, and logs.
 * ❓ **[Systemd: Frequently Asked Questions](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Frequently-Asked-Questions-(v3.1.0-))**: Quick answers for Systemd version.
 
 ---
