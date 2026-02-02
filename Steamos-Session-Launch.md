@@ -54,7 +54,8 @@ Logs are now tagged for easier debugging via `cat /var/log/steamos-diy.log`:
 * `[CRITICAL]`: Logs watchdog triggers and Safe Mode recovery attempts.
 * `[STEAM_ERR]`: Automatic extraction of Steam's internal errors using the **SDY Marker**.
 
-> **[!IMPORTANT] If you find yourself in a low-resolution "Safe Mode" session, check the log. It usually means your requested settings (like 4K or HDR) were rejected by the display or the GPU driver**.
+> [!IMPORTANT]
+> **If you find yourself in a low-resolution "Safe Mode" session, check the log. It usually means your requested settings (like 4K or HDR) were rejected by the display or the GPU driver**.
 
 ---
 
