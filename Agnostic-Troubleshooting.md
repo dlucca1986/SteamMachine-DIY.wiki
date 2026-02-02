@@ -7,18 +7,6 @@
 
 ---
 
-La pagina è quasi perfetta, ma c'è una piccola ripetizione nel titolo della sezione 1 (appare due volte). Ho pulito la struttura, rimosso il duplicato e rifinito il testo per renderlo fluido.
-
-Ecco la versione definitiva e pulita in formato RAW:
-
-Markdown
-# 🛠️ Agnostic Troubleshooting (v3.1.0+)
-
-> [!TIP]
-> This page is for the **Systemd-native version**. In Version 3.1.0+, the system is designed to be self-healing. When an error occurs, the most important tool is the **Global Log**.
-
----
-
 ## 🔍 1. Understanding the Global Log
 
 Every component of SteamMachine-DIY (the Launcher, the `sdy` wrapper, and the Systemd units) now writes to a centralized log file. Logs are tagged so you can instantly identify where the boot or launch sequence failed.
