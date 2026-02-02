@@ -12,13 +12,13 @@ Welcome to the official documentation! This project is designed to bring the sea
 
 ## 🧭 Navigation
 
-### 🚀 [NEW] Agnostic System Overlay (Main Branch)
-*Recommended for new installations. Features Systemd integration, TTY1 Autologin, and Hardware-Agnostic architecture.*
+### 🚀 [NEW] System-Integrated Overlay (Main Branch)
+*Recommended for new installations. Features **Systemd native services**, TTY1 Direct Autologin, and centralized system configuration.*
 
-* 📖 **[Agnostic: User Guide](Agnostic-User-Guide)**: Daily use, switching modes, and using the `sdy` wrapper.
-* 🏗️ **[Agnostic: Architecture](Agnostic-Architecture)**: Deep dive into the System Overlay, `/etc/default/steamos-diy` master config, and Systemd services.
-* ⚡ **[Agnostic: Zero-DM Setup](Agnostic-Zero-DM)**: Technical details on TTY1 Autologin and bypassing SDDM/GDM.
-* 🛠️ **[Agnostic: Troubleshooting](Agnostic-Troubleshooting)**: Solving issues with TTY1 handovers, GPU DRI locks, and logs.
+* 📖 **[Systemd: User Guide](Agnostic-User-Guide)**: Daily use, switching modes, and using the `sdy` wrapper.
+* 🏗️ **[Systemd: Architecture](Agnostic-Architecture)**: Deep dive into the System Overlay, `/etc/default/steamos-diy` master config, and service units.
+* ⚡ **[Systemd: Zero-DM Setup](Agnostic-Zero-DM)**: Technical details on TTY1 Autologin and bypassing SDDM/GDM.
+* 🛠️ **[Systemd: Troubleshooting](Agnostic-Troubleshooting)**: Solving issues with TTY1 handovers, GPU DRI locks, and logs.
 
 ---
 
