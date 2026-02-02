@@ -1,7 +1,18 @@
+# 🚀 Steamos-Session-Launch
+
+> [!IMPORTANT]
+> ### ⚡ Using Version 3.1.0 or newer?
+> The launcher has been completely rewritten. It is now a **Systemd-native orchestrator** with intelligent hardware detection and a safety watchdog.
+>
+> 👉 **[Systemd: Steamos-Session-Launch](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Steamos-Session-Launch)**
+> *(Discover the new Agnostic Architecture and Zero-DM logic)*
+
+---
+
 > [!CAUTION]
 > ### 🏛️ LEGACY LAUNCHER DOCUMENTATION
 > This page refers to **Version 3.0.0** (Script-based / SDDM).
-> If you are using the new Systemd-native version (v3.1.0+), please refer to the **[Systemd: Steamos-Session-Launch](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Steamos-Session-Launch)** page.
+> If you are using the new Systemd-native version (v3.1.0+), please refer to the link above
 
 ---
 
