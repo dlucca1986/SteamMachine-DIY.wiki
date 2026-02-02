@@ -20,7 +20,7 @@ While the project is optimized for **AMD/Intel (Mesa)**, NVIDIA is supported via
 Since we don't have a Desktop Environment running behind Steam, use the Linux Virtual Terminals:
 * Press `Ctrl + Alt + F2` to switch to **TTY2**.
 * Login with your username and password.
-* Use our [Diagnostic Aliases](Agnostic-Troubleshooting#2-pro-tip-diagnostic-aliases) to debug.
+* Use our [Diagnostic Aliases](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Troubleshooting-(v3.1.0-)) to debug.
 
 ---
 
@@ -30,7 +30,7 @@ Since we don't have a Desktop Environment running behind Steam, use the Linux Vi
 This is normal on DIY hardware. We include **SteamOS Compatibility Shims** (`jupiter-biosupdate`, `steamos-update`) that trick the UI. These scripts do nothing but return a "Success" code to keep the Steam UI happy.
 
 ### 5. Why is my resolution stuck at 720p?
-You are likely in **Safe Mode**. This happens if the [Watchdog](Agnostic-Troubleshooting#3-the-10-second-watchdog-safe-mode) detected a boot failure. 
+You are likely in **Safe Mode**. This happens if the [Watchdog](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Troubleshooting-(v3.1.0-)) detected a boot failure. 
 * **Fix**: Check your global config at `/etc/default/steamos-diy` and ensure your monitor supports the target resolution.
 
 ### 6. Does `sdy` work with non-Steam games?
