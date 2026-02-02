@@ -1,4 +1,4 @@
-# 🛠️ Agnostic Troubleshooting (v3.1.0+)
+# 🛠️ Systemd Troubleshooting (v3.1.0+)
 
 > [!TIP]
 > This page is for the **Systemd-native version**.
