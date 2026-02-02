@@ -2,8 +2,9 @@
 
 > [!TIP]
 > This page refers to the **v3.1.0+** launcher integrated with Systemd services.
-
-The `steamos-session-launch` is the intelligent orchestrator of the gaming session. In this version, it operates as a **System-Integrated Overlay,** prioritizing global configurations for maximum stability and ensuring a seamless transition even in **DM-Less** (Display Manager-less) environments.
+> The `steamos-session-launch` is the intelligent orchestrator of the gaming session.
+>
+> In this version, it operates as a **System-Integrated Overlay,** prioritizing global configurations for maximum stability and ensuring a seamless transition even in **DM-Less** (Display Manager-less) environments.
 
 ---
 
