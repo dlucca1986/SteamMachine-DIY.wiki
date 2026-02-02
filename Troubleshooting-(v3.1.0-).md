@@ -1,9 +1,8 @@
 # 🛠️ Systemd Troubleshooting (v3.1.0+)
 
-> [!TIP]
-> This page is for the **Systemd-native version**.
+> [!IMPORTANT]
+> This page is specifically for the **Systemd-native** version of SteamMachine-DIY.
 >
-> In Version 3.1.0+, the system is designed to be self-healing. When an error occurs, the most important tool is the **Global Log**.
 
 ---
 
