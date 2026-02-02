@@ -1,3 +1,9 @@
+> [!CAUTION]
+> ### 🏛️ LEGACY DOCUMENTATION
+> This page refers to **Version 3.0.0 and below** (Manual scripts/SDDM).
+> If you are using the new **(v3.1.0+) version**, please refer to the **[Agnostic: Architecture](Agnostic-Architecture)** page.
+---
+
 # 🛡️ Sudoers Configuration
 
 This document covers the security policies and permission overrides configured by the installer to enable seamless, passwordless transitions between Desktop and Gaming Mode.
