@@ -5,7 +5,6 @@
 > The launcher has been completely rewritten. It is now a **Systemd-native orchestrator** with intelligent hardware detection and a safety watchdog.
 >
 > 👉 **[Systemd: Steamos-Session-Launch](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Steamos-Session-Launch)**
-> *(Discover the new Agnostic Architecture and Zero-DM logic)*
 
 ---
 
