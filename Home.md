@@ -20,7 +20,7 @@ Welcome to the official documentation! This project is designed to bring the sea
 * ⚡ **[Systemd: Zero-DM Setup](Agnostic-Zero-DM)**: Technical details on TTY1 Autologin and bypassing SDDM/GDM.
 * 🛠️ **[Systemd: Troubleshooting](Agnostic-Troubleshooting)**: Solving issues with TTY1 handovers, GPU DRI locks, and logs.
 * 🚀 **[Systemd: Steamos-Session-Launch](Steamos-Session-Launch)**: A deep dive into the intelligent launcher that manages Gamescope, hardware detection, and the safety "Watchdog" to prevent black screens.
-* 🎮 **[Systemd: Universal Game Wrapper (sdy)](Universal Game Wrapper)**:
+* 🎮 **[Systemd: Universal Game Wrapper](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Universal-Game-Wrapper)**:
 
 ---
 
