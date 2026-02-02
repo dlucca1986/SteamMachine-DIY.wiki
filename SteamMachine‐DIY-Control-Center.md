@@ -46,7 +46,7 @@ A dedicated diagnostic console that handles the **Global Log**:
 To ensure the Control Center is easily accessible from the **KDE Plasma** desktop, a specialized `.desktop` entry is provided:
 
 * **Name**: `SteamOS-DIY Control`
-* **Command**: `python /usr/local/bin/control_center.py`
+* **Command**: `/usr/local/bin/steamos-diy-control`
 * **Window Management**: Uses `StartupWMClass=SteamOS-DIY Control` to ensure KWin correctly manages window rules, resizing, and taskbar grouping.
 
 ---
