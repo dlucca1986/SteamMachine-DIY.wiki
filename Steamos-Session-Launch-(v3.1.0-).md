@@ -5,7 +5,7 @@ In this version, it operates as a **System-Integrated Overlay,** prioritizing gl
 
 ---
 
-## 🏗️ Technical Workflow (v3.1.0)
+## 🏗️ Technical Workflow
 
 ### 1. Master Initialization
 The launcher first sources the **Global Master Config** at `/etc/default/steamos-diy`. 
