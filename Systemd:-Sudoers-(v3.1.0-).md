@@ -1,6 +1,6 @@
 # 🛡️ Sudoers Configuration (v3.1.0+)
 
-This document covers the security policies and permission overrides configured to enable seamless, passwordless transitions between Desktop and Gaming Mode using the new **systemd-based** architecture.
+> This document covers the security policies and permission overrides configured to enable seamless, passwordless transitions between Desktop and Gaming Mode using the new **systemd-based** architecture.
 
 ---
 
