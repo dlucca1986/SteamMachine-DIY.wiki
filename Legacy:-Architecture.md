@@ -4,7 +4,8 @@ This document provides full transparency on how **SteamMachine-DIY** operates, o
 > [!IMPORTANT]
 > ### ⚡ Using Version 3.1.0 or newer?
 > You are in the right place! The architecture has evolved from a simple script collection to a **Systemd-native orchestrator**.
-> 👉 **[Systemd: Architecture](Agnostic-Architecture)**
+>
+> 👉 If you are using the new **(v3.1.0+) version**, please refer to the **[Systemd: Architecture](Agnostic-Architecture)** page.
 
 
 ---
