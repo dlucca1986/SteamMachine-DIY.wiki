@@ -4,7 +4,6 @@
 > If you are using the new **(v3.1.0+) version**, please refer to the **[Agnostic: Architecture](Agnostic-Architecture)** page.
 ---
 
-
 # 🏗️ Architecture & Logic
 
 This document provides full transparency on how **SteamMachine-DIY** operates, our strategic use of symbolic links, and the tactical purpose of each system component.
