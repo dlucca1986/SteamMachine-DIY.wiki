@@ -22,6 +22,7 @@ Welcome to the official documentation! This project is designed to bring the sea
 * 🚀 **[Systemd: Steamos-Session-Launch](Steamos-Session-Launch)**: A deep dive into the intelligent launcher that manages Gamescope, hardware detection, and the safety "Watchdog" to prevent black screens.
 * 🎮 **[Systemd: Universal Game Wrapper](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Universal-Game-Wrapper)**:  An intelligent wrapper designed to sit between Steam and your games. It handles environment injection, per-game configurations, and advanced diagnostics without ever touching Steam's internal files.
 * 🛠️ **[Systemd: SteamMachine-DIY Control Center](https://github.com/dlucca1986/SteamMachine-DIY/wiki/SteamMachine%E2%80%90DIY-Control-Center)**: A specialized Python-based utility that acts as the brain of the system. It orchestrates hardware configurations, manages the Safe Mode state, and provides a bridge between the system services and the user interface.
+* **[Systemd: Faq](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Frequently-Asked-Questions-(v3.1.0-))**: Quick answers for Systemd version.
 
 ---
 
