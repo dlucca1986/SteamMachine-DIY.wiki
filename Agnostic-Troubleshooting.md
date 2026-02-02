@@ -29,15 +29,58 @@ To make debugging easier, we recommend adding these aliases to your `.bashrc` or
 
 > [!NOTE]
 > ### ⌨️ Recommended Aliases
+> Add these to your `~/.bashrc` to transform your terminal into a professional diagnostic console.
+>
 > ```bash
-> # Monitor the system live (Real-time logs)
+> # --- 🔍 LOG MONITORING ---
+> # Monitor the global log in real-time
 > alias sdy-logs='tail -f /var/log/steamos-diy.log'
-> 
-> # Extract only critical errors and watchdog events
-> alias sdy-errors='grep -E "\[CRITICAL\]|\[STEAM_ERR\]" /var/log/steamos-diy.log'
-> 
-> # Check the current status of the Systemd Orchestrator
+>
+> # Monitor ONLY Steam output (extracted by the sdy wrapper)
+> alias sdy-steam='tail -f /var/log/steamos-diy.log | grep "\[STEAM_ERR\]"'
+>
+> # Extract the last 50 critical errors and watchdog triggers
+> alias sdy-errors='grep -E "\[CRITICAL\]|\[STEAM_ERR\]" /var/log/steamos-diy.log | tail -n 50'
+>
+> # Filter logs for initialization and hardware mapping phases
+> alias sdy-init='grep -E "\[INIT\]|\[CONFIG\]" /var/log/steamos-diy.log'
+>
+> # --- 🚀 SESSION & SYSTEMD ---
+> # Check the status and health of Gaming Mode
 > alias sdy-status='systemctl --user status steamos-gamemode.service'
+>
+> # Check the status of Desktop Mode (KDE Plasma)
+> alias sdy-status-desktop='systemctl --user status steamos-desktop.service'
+>
+> # Read deep Systemd journal logs for the Gaming service
+> alias sdy-journal='journalctl --user -u steamos-gamemode.service -f'
+>
+> # --- 🛠️ EMERGENCY & RESET ---
+> # "Nuclear Option": Force-release the GPU by killing hung processes
+> alias sdy-gpu-fix='sudo fuser -k /dev/dri/card*'
+>
+> # Restart the Game Mode service (from TTY or Desktop)
+> alias sdy-restart='systemctl --user restart steamos-gamemode.service'
+>
+> # Clean up stale Wayland sockets (prevents startup failures)
+> alias sdy-clean-wayland='rm -f /run/user/$(id -u)/wayland-0*'
+>
+> # --- 📺 HARDWARE & DISPLAY ---
+> # Instant check of resolutions detected by the Kernel (DRM)
+> alias sdy-drm='cat /sys/class/drm/*/modes'
+>
+> # Verify Vulkan driver status (Mesa RADV/ANV)
+> alias sdy-vulkan='vulkaninfo --summary'
+>
+> # Check which process is currently using the graphics card
+> alias sdy-gpu-user='sudo fuser -v /dev/dri/card*'
+>
+> # --- 🔄 QUICK SWITCH ---
+> # Return to Gaming Mode (Steam)
+> alias sdy-mode-game='steamos-session-select steam'
+>
+> # Switch to Desktop Mode (Plasma)
+> alias sdy-mode-desktop='steamos-session-select desktop'
 > ```
 
 ---
@@ -51,9 +94,19 @@ If TTY1 stays black but the system is "running", the GPU driver loaded too late.
 
 ### B. "Switch to Desktop" Missing or Non-Responsive
 If the Power Menu doesn't trigger the switch:
-* **Manual Trigger**: Switch to TTY2 (`Ctrl+Alt+F2`) and run:
-  `steamos-session-select plasma`
-* **Check Polkit**: Ensure the helpers are correctly symlinked in `/usr/bin/steamos-polkit-helpers/`.
+* **Manual Trigger**: Switch to TTY2 (`Ctrl+Alt+F2`) login with your user, and run:
+
+  ```bash
+  steamos-session-select desktop
+  ```
+
+  * Note: Since the script uses `sudo `for systemctl, it will trigger the transition on TTY1 regardless of where you type it.
+
+* **Check the logs**: If the switch fails, check the specialized tag:
+
+  ```bash
+  grep "[Session-Select]" /var/log/steamos-diy.log
+  ```
 
 ### C. Safe Mode Triggered
 If the system boots into a low resolution (720p) and everything feels slow:
