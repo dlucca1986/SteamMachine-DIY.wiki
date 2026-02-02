@@ -1,4 +1,5 @@
 # 🛠️ Troubleshooting & Diagnostics
+**Before diving into the logs**, please ensure your system is fully updated. Since we rely on the latest Mesa features for AMD (RADV) and Intel (ANV), keeping your drivers current is the first step to stability.
 
 > [!IMPORTANT]
 > ### 🚀 Using Version 3.1.0 or newer?
@@ -11,10 +12,6 @@
 > [!CAUTION]
 > ### 🏛️ Legacy Systems (v3.0.0 and below)
 > This page refers to Version 3.0.0 (Script-based / SDDM). If you are using the new Systemd-native version (v3.1.0+), please refer to the link above
-
----
-
-**Before diving into the logs**, please ensure your system is fully updated. Since we rely on the latest Mesa features for AMD (RADV) and Intel (ANV), keeping your drivers current is the first step to stability.
 
 ---
 
