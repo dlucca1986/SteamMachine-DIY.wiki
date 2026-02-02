@@ -1,70 +1,66 @@
 # 🛠️ SteamMachine-DIY Control Center
 
-The **Control Center** (`control_center.py`) is a professional GUI utility built with PyQt6. It acts as the central command hub for your DIY Steam Machine, allowing you to manage system configurations, per-game profiles, and real-time diagnostics from a single interface.
+The **Control Center** (`control_center.py`) is the graphical heart of the project. Built with **PyQt6**, it acts as a professional command hub that orchestrates hardware configurations, manages per-game profiles, and provides deep system diagnostics.
 
 ---
 
-## 🚀 1. Core Interface Modules
+## 🚀 1. Core Logic: The Master Bridge
 
-The application is organized into four specialized tabs designed for complete system management:
+The Control Center is designed to be **Agnostic**. Upon startup, it parses the system master file at `/etc/default/steamos-diy` to identify all critical paths and synchronize the environment:
 
-### 📺 Gamescope (Main Config)
-This tab manages the master configuration file located at `/etc/default/steamos-diy`.
-* **Smart Editor**: Features an **Intelligent Autocompleter** for Gamescope arguments (e.g., `fsr`, `nis`, `fps-limit`).
-* **Syntax Highlighting**: Color-coded variables and comments for better readability.
-* **Example Toggle**: Instantly switch between your active config and a reference `config.example`.
+* **Configuration Directory**: `~/.config/steamos-diy`
+* **Game Profiles**: `~/.config/steamos-diy/games`
+* **Global Log**: `/var/log/steamos-diy.log`
+* **Steam Logs**: `console-linux.txt` (used for intelligent game synchronization).
+
+---
+
+## ⚙️ 2. Key Modules & Tabs
+
+### 📺 Gamescope (Main Configuration)
+This tab is the primary editor for your global compositor settings.
+* **SmartTextEdit with Autocomplete**: An intelligent editor that suggests parameters like `hdr-enabled`, `fsr`, `refresh`, and `fps-limit` as you type.
+* **ConfHighlighter**: Custom syntax highlighting that distinguishes between variables, numeric values, and comments for error-free editing.
+* **Safety Toggle**: An "Open Example" button allows you to view `config.example` for reference without overwriting your active setup.
+
+### 🎮 Sdy Config (Game Profiles)
+This module manages the individual configuration files created by the `sdy` wrapper.
+* **Target Last Game**: A powerful feature that parses the Steam log for the `SDY_REATTIVO_START` marker. It instantly identifies and opens the configuration for the last game you played.
+* **Profile Management**: Allows editing of per-game environment variables and launch arguments (e.g., MangoHud toggles or specific performance prefixes).
 
 ### 📊 System Info
-Provides a real-time overview of your hardware and software state:
-* **Software**: Displays OS version, Kernel, and current Session type (Wayland/X11).
-* **Hardware**: Monitors Memory usage and provides detailed device reports (GPU/Network/Audio) via `lspci`.
-
-### 🎮 Sdy Config (Per-Game Profiling)
-Directly manages your `sdy` wrapper configurations:
-* **Dynamic Targeting**: Includes a "Target Last Game" button that uses the **SDY Marker** to automatically open the configuration of the game you just closed.
-* **Profile Editor**: Edit and save specific prefixes (like `mangohud`) or extra arguments for individual games.
-* **Auto-List**: Scans `~/.config/steamos-diy/games/` to list all existing game profiles.
+Provides a hardware and software "Snapshot" of your machine:
+* **Live Monitoring**: Tracks memory usage in real-time.
+* **Hardware Audit**: Uses `lspci` to report detailed information on the GPU, Audio, and Network controllers.
 
 ### 📋 System Logs
-A powerful diagnostic viewer for the global log file:
-* **Live Filtering**: Search through logs in real-time to isolate specific errors or tags.
-* **Smart Highlighting**: Automatically colors `[ERROR]`, `[LAUNCH]`, and `[CRITICAL]` tags to make troubleshooting instant.
-* **Log Management**: Tools to copy the entire log to the clipboard or clear it for a fresh debug session.
+A dedicated diagnostic console that handles the **Global Log**:
+* **LogHighlighter**: Automatically colors log levels. `[ERROR]` and `[CRITICAL]` tags are highlighted in **red**, while `[LAUNCH]` and `gamescope` events are **blue**.
+* **Real-time Filter**: A search bar to instantly isolate issues by keyword (e.g., "failed", "init", or "driver").
+* **Ansi Strip**: Automatically cleans terminal escape codes (colors) from the raw log for clear reading.
 
 ---
 
-## ⚙️ 2. Intelligent Features
+## 🖥️ 3. Desktop Integration
 
-### 🧠 Smart Autocompletion
-The editor is aware of the most common Gamescope and system variables. When typing, it will suggest parameters like:
-* `hdr-enabled`, `force-composition`, `prefer-output`
-* `MESA_DISK_CACHE_SINGLE_FILE`, `vblank_mode`, `mangohud`
+To ensure the Control Center is easily accessible from the **KDE Plasma** desktop, a specialized `.desktop` entry is provided:
 
-### 🔄 Steam Integration (Diagnostic Sync)
-The Control Center reads the Steam `console-linux.txt` log. By searching for the `SDY_REATTIVO_START` marker, it can perfectly synchronize your system settings with the last game executed in Steam.
+* **Name**: `SteamOS-DIY Control`
+* **Command**: `python /usr/local/bin/control_center.py`
+* **Window Management**: Uses `StartupWMClass=SteamOS-DIY Control` to ensure KWin correctly manages window rules, resizing, and taskbar grouping.
 
 ---
 
-## 🛠️ 3. Execution & Paths
+## 🔍 4. Technical Requirements
 
-The Control Center respects the **Agnostic Master File** and uses the following paths:
+The Control Center relies on the following stack:
 
-| Component | Path |
-| :--- | :--- |
-| **Master Config** | `/etc/default/steamos-diy` |
-| **User Configs** | `~/.config/steamos-diy` |
-| **Game Profiles** | `~/.config/steamos-diy/games/` |
-| **Global Log** | `/var/log/steamos-diy.log` |
-
-### Manual Launch
-If you need to run the Control Center from the terminal:
-```bash
-python /usr/local/bin/steamos-control-center
-```
+* **Runtime**: Python 3.10+
+* **GUI Framework**: PyQt6
+* **System Dependencies**: `lspci` (pciutils), `free` (procps-ng).
 
 > [!NOTE]
-> ### 📦 Requirements
-> The Control Center requires Python 3.10+ and the PyQt6 library. These dependencies are automatically handled during the [Systemd Installation].
+> These dependencies are automatically handled during the **[Systemd Installation]** phase of the setup.
 
 ---
 [⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
