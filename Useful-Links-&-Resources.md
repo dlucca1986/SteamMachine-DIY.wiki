@@ -29,6 +29,7 @@ A curated list of tools, guides, and communities to help you get the most out of
 * [Arch Wiki - Wayland](https://wiki.archlinux.org/title/Wayland): Wayland is a display server protocol. It has been widely established as the successor of the X Window System.
 * [EndeavourOS Gaming 101](https://discovery.endeavouros.com/gaming/gaming-101/2022/01/): An excellent, user-friendly entry point for new users.
 * [Mesa 3D](https://docs.mesa3d.org/envvars.html): The complete list of variables to tweak performance and debug the Mesa/RADV driver stack.
+* [Command line options](https://developer.valvesoftware.com/wiki/Command_line_options) : Command line options (also referred as command line arguments, command line parameters or launch options on [Steam](https://developer.valvesoftware.com/wiki/Steam).
 
 ---
 
