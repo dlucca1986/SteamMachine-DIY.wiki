@@ -29,35 +29,29 @@ The Control Center manages the master configuration file. Here are the primary t
 
 ---
 
-## 🔍 3. Diagnostic Integration
+## 🛡️ 3. Safe Mode & Self-Healing
 
-The Control Center is the tool that powers the `sdy-errors` and `sdy-steam` aliases. 
+One of the most powerful features of the Control Center is its **Self-Healing** capability. 
+If the system detects that Gamescope has crashed repeatedly or failed to reach the Steam UI:
 
-1. **Log Parsing**: It reads the raw logs from Steam and the System.
-2. **Filtering**: It uses Python's regex capabilities to strip away noise.
-3. **Reporting**: It writes the cleaned output back to `/var/log/steamos-diy.log` with the `[STEAM_ERR]` or `[CRITICAL]` tags.
+1. It triggers a **Safe Mode** flag.
+2. It overrides user settings with hardware-agnostic defaults.
+3. It logs the event under the `[CRITICAL]` tag in the Global Log.
 
 ---
 
-## 🛠️ 4. CLI Usage (Advanced)
+## 🔍 4. Diagnostic Reporting
 
-While the Control Center usually runs as a background service or via Steam shortcuts, it can be called manually for debugging:
+The Control Center powers the advanced troubleshooting aliases. By parsing raw data, it provides:
 
-```bash
-# Force a hardware re-detection
-steamos-control-center --detect
+* **Clean Error Reports**: Strips noise from Steam logs to show only why a game failed to launch.
+* **Initialization Logs**: Provides the `[INIT]` and `[CONFIG]` feedback during the boot phase.
 
-# Manually trigger/reset Safe Mode
-steamos-control-center --safemode [on|off]
+---
 
-# Validate current configuration
-steamos-control-center --check
+> [!NOTE]
+> ### 🐍 Backend Architecture
+> Built with **Python 3.10+**, the tool is designed to be lightweight and fast, running as a transient process during session transitions to keep system overhead at near-zero.
 
-
-
-[!IMPORTANT]
-
-🐍 Python Dependencies
-The Control Center requires Python 3.10+ and specific hardware interaction libraries (like pyudev for device detection). These are handled automatically by the Agnostic Installer.
-
+---
 [⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
