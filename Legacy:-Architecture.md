@@ -1,11 +1,10 @@
 # 🏗️ Architecture & Logic
 
 > [!IMPORTANT]
-> ### 🚀 Using Version 3.1.0 or newer?
+> ### ⚡ Using Version 3.1.0 or newer?
 > You are in the right place! This page covers the new **Systemd-native architecture**, Zero-DM boot, and the hardware-agnostic logic.
-> 
 > 👉 **[Agnostic: Architecture](Agnostic-Architecture)**
-> *(Currently viewing the most up-to-date documentation)*
+
 
 ---
 
