@@ -2,8 +2,9 @@
 
 > [!TIP]
 > This page refers to the **v3.1.0+** Agnostic User Guide.
-
-Welcome to the new era of **SteamMachine-DIY**. Version 3.1.0 introduces a modular, DM-less architecture designed for speed, stability, and hardware independence.
+> Welcome to the new era of **SteamMachine-DIY**.
+>
+> Version 3.1.0 introduces a modular, DM-less architecture designed for speed, stability, and hardware independence.
 
 ---
 
