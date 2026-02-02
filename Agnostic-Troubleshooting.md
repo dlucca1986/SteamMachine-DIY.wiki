@@ -15,3 +15,4 @@ Every component of SteamMachine-DIY (the Launcher, the `sdy` wrapper, and the Sy
 Run this command in a terminal (or from TTY2 if the UI is frozen):
 ```bash
 cat /var/log/steamos-diy.log
+```
