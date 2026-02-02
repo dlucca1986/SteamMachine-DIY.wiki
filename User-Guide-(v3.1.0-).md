@@ -35,6 +35,12 @@ On every boot, the system queries your kernel's DRM interface. It automatically 
 * HDR / VRR Capabilities.
 * **Safety Watchdog**: If your custom settings cause a crash, the **10-Second Watchdog** will intervene and relaunch Steam in **Safe Mode** (Native Res @ 60Hz) so you never get stuck.
 
+#### 4. SteamOS-DIY Control Center (The Hub)
+Introducing our native Python-based dashboard. No more editing text files manually for basic diagnostics.
+* **Real-time Monitoring**: Watch CPU, GPU, and RAM usage directly from the desktop.
+* **Hardware Audit**: Instant access to PCI and GPU details to verify your drivers and hardware state.
+* **Log Viewer**: Integrated diagnostic logs to troubleshoot session transitions without opening a terminal.
+
 ---
 
 ### ⚙️ Customizing Your Experience
@@ -63,6 +69,7 @@ Every game you launch through Steam is automatically optimized by our **Universa
 * 🎮 [Steam](https://github.com/ValveSoftware/steam-runtime): A binary compatible runtime environment for Steam applications.
 * 📊 [MangoHud](https://github.com/flightlessmango/MangoHud): An in-game overlay to display system information and cap FPS.
 * ⚡ [GameMode](https://github.com/FeralInteractive/gamemode): A daemon that automatically optimizes your system while playing games.
+* 🖥️ [PyQt6](https://www.riverbankcomputing.com/software/pyqt/): Powers the **SteamOS-DIY Control Center** graphical interface.
 * 🧩 [xorg-xwayland](https://wiki.archlinux.org/title/Wayland#Xwayland): An X server that runs under Wayland for compatibility with native X11 applications.
 
 ---
