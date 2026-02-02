@@ -15,7 +15,7 @@ Welcome to the official documentation! This project is designed to bring the sea
 ### 🚀 [NEW] System-Integrated Overlay (Main Branch)
 *Recommended for new installations. Features **Systemd native services**, TTY1 Direct Autologin, and centralized system configuration.*
 
-* 📖 **[Systemd: User Guide](https://github.com/dlucca1986/SteamMachine-DIY/wiki/User-Guide-(v3.1.0-))**: Daily use, switching modes, and using the `sdy` wrapper.
+* 📖 **[Systemd: User Guide](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Systemd:-User-Guide-(v3.1.0-))**: Daily use, switching modes, and using the `sdy` wrapper.
 * 🏗️ **[Systemd: Architecture](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Systemd:-Architecture-(v3.1.0-))**: Deep dive into the System Overlay, `/etc/default/steamos-diy` master config, and service units.
 * 🛠️ **[Systemd: Installer Workflow](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Systemd:-Installer-Workflow-(v3.1.0))**: Explanation of the `install.sh` logic.
 * ⚡ **[Systemd: Zero-DM Setup](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Systemd:-Zero-DM-(v3.1.0-))**: Technical details on TTY1 Autologin and bypassing SDDM/GDM.
