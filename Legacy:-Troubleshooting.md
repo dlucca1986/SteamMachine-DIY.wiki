@@ -4,7 +4,7 @@
 > ### 🚀 Using Version 3.1.0 or newer?
 > The troubleshooting logic has changed. In the new **Zero-DM architecture**, all diagnostic info is centralized in a single log.
 >
-> 👉 **[GO TO SYSTEMD DIAGNOSTICS](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Systemd:-Architecture)**
+> 👉 **[Agnostic Troubleshooting](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Systemd:-Architecture)**
 > *(Learn how to use the Global Log and the 10-Second Watchdog)*
 
 ---
