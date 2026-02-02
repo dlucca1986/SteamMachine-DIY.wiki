@@ -16,7 +16,7 @@ Welcome to the official documentation! This project is designed to bring the sea
 *Recommended for new installations. Features **Systemd native services**, TTY1 Direct Autologin, and centralized system configuration.*
 
 * 📖 **[Systemd: User Guide](Agnostic-User-Guide)**: Daily use, switching modes, and using the `sdy` wrapper.
-* 🏗️ **[Systemd: Architecture](Agnostic-Architecture)**: Deep dive into the System Overlay, `/etc/default/steamos-diy` master config, and service units.
+* 🏗️ **[Systemd: Architecture](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Architecture-(v3.1.0-))**: Deep dive into the System Overlay, `/etc/default/steamos-diy` master config, and service units.
 * ⚡ **[Systemd: Zero-DM Setup](Agnostic-Zero-DM)**: Technical details on TTY1 Autologin and bypassing SDDM/GDM.
 * 🎮 **[Systemd: Universal Game Wrapper](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Universal-Game-Wrapper)**:  An intelligent wrapper designed to sit between Steam and your games. It handles environment injection, per-game configurations, and advanced diagnostics without ever touching Steam's internal files.
 * 🛠️ **[Systemd: SteamMachine-DIY Control Center](https://github.com/dlucca1986/SteamMachine-DIY/wiki/SteamMachine%E2%80%90DIY-Control-Center)**: A specialized Python-based utility that acts as the brain of the system. It orchestrates hardware configurations, manages the Safe Mode state, and provides a bridge between the system services and the user interface.
