@@ -1,4 +1,6 @@
-# 🚀 Steamos-Session-Launch
+# 🚀 Steamos-Session-Launch (Legacy)
+This document describes the technical logic of the `steamos-session-launch` script for the Legacy (v3.0.0) branch. 
+In this version, the script is a standalone orchestrator that relies on **SDDM** and local user configurations to initialize the gaming session.
 
 > [!IMPORTANT]
 > ### ⚡ Using Version 3.1.0 or newer?
@@ -12,14 +14,6 @@
 > ### 🏛️ LEGACY LAUNCHER DOCUMENTATION
 > This page refers to **Version 3.0.0** (Script-based / SDDM).
 > If you are using the new Systemd-native version (v3.1.0+), please refer to the link above
-
----
-
-# 🚀 Steamos-Session-Launch (Legacy)
-
-This document describes the technical logic of the `steamos-session-launch` script for the Legacy (v3.0.0) branch. 
-
-In this version, the script is a standalone orchestrator that relies on **SDDM** and local user configurations to initialize the gaming session.
 
 ---
 
