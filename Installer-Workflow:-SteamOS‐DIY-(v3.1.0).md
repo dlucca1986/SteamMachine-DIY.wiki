@@ -59,3 +59,6 @@ In case of issues, the user can consult the centralized log:
 `tail -f /var/log/steamos-diy.log`
 
 To uninstall and restore the system to its original state (including restoring the Display Manager), use the `uninstall.sh` script.
+
+---
+[⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
