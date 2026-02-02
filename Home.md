@@ -19,11 +19,7 @@ Welcome to the official documentation! This project is designed to bring the sea
 * 🏗️ **[Systemd: Architecture](Agnostic-Architecture)**: Deep dive into the System Overlay, `/etc/default/steamos-diy` master config, and service units.
 * ⚡ **[Systemd: Zero-DM Setup](Agnostic-Zero-DM)**: Technical details on TTY1 Autologin and bypassing SDDM/GDM.
 * 🛠️ **[Systemd: Troubleshooting](Agnostic-Troubleshooting)**: Solving issues with TTY1 handovers, GPU DRI locks, and logs.
-
----
-
-### 🧠 Core Components (Common to all versions)
-* 🚀 **[Steamos-Session-Launch](Steamos-Session-Launch)**: A deep dive into the intelligent launcher that manages Gamescope, hardware detection, and the safety "Watchdog" to prevent black screens.
+* 🚀 **[Systemd: Steamos-Session-Launch](Steamos-Session-Launch)**: A deep dive into the intelligent launcher that manages Gamescope, hardware detection, and the safety "Watchdog" to prevent black screens.
 
 ---
 
@@ -34,7 +30,7 @@ Welcome to the official documentation! This project is designed to bring the sea
 * 🏗️ **[Legacy: Architecture](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Legacy:-Architecture)**: How the project worked with folder-based scripts and SDDM.
 * 🛠️ **[Legacy: Installer Workflow](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Legacy:-The-Installer-Workflow)**: Explanation of the original `install.sh` logic.
 * 🔑 **[Legacy: Sudoers Setup](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Legacy:-Sudoers-Setup)**: Technical details about the original passwordless switching logic.
-
+* 🚀 **[Legacy: Steamos-Session-Launch](Steamos-Session-Launch)**: A deep dive into the intelligent launcher that manages Gamescope, hardware detection, and the safety "Watchdog" to prevent black screens.
 ---
 
 ### ❓ General Resources
