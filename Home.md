@@ -30,10 +30,10 @@ Welcome to the official documentation! This project is designed to bring the sea
 ### 🏛️ [LEGACY] Original Version (Legacy Branch)
 *For older installations using the manual script-based approach and SDDM.*
 
-* 📖 **[Legacy: User Guide](Legacy:-User-guide)**
-* 🏗️ **[Legacy: Architecture](Legacy:-Architecture)**
-* 🛠️ **[Legacy: Installer Workflow](Legacy:-Installer-Workflow)**
-* 🔑 **[Legacy: Sudoers Setup](Legacy:-Sudoers-Setup)**
+* 📖 [[Legacy: User guide]]
+* 🏗️ [[Legacy: Architecture]]
+* 🛠️ [[Legacy: Installer Workflow]]
+* 🔑 [[Legacy: Sudoers Setup]]
 
 ---
 
