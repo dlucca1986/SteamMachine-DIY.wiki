@@ -4,8 +4,7 @@ Welcome to the **SteamMachine-DIY** user guide. This document covers everything 
 
 > [!IMPORTANT]
 > ### 🚀 Using Version 3.1.0 or newer?
-> The User Guide has changed.
->
+> The User Guide has been updated to reflect the new architecture and the hardware-agnostic logic.
 > 👉  If you are using the new **(v3.1.0+) version**, please refer to the **[Agnostic: User Guide](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Agnostic-User-Guide)** page.
 
 ---
@@ -13,7 +12,6 @@ Welcome to the **SteamMachine-DIY** user guide. This document covers everything 
 > [!CAUTION]
 > ### 🏛️ LEGACY DOCUMENTATION
 > This page refers to Version 3.0.0 (Script-based / SDDM). If you are using the new Systemd-native version (v3.1.0+), please refer to the link above
-
 
 ---
 
