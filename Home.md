@@ -31,7 +31,7 @@ Welcome to the official documentation! This project is designed to bring the sea
 *For older installations using the manual script-based approach and SDDM.*
 
 * 📖 **[Legacy: User Guide](User-Guide)**: The original manual for version 3.0.0 and below.
-* 🏗️ **[Legacy: Architecture](Architecture)**: How the project worked with folder-based scripts and SDDM.
+* 🏗️ **[Legacy:-Architecture](Architecture)**: How the project worked with folder-based scripts and SDDM.
 * 🛠️ **[Legacy: Installer Workflow](The-Installer-Workflow)**: Explanation of the original `install.sh` logic.
 * 🔑 **[Legacy: Sudoers Setup](Sudoers-Setup)**: Technical details about the original passwordless switching logic.
 
