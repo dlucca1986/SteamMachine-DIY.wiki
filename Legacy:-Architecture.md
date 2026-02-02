@@ -1,8 +1,17 @@
+
+> [!IMPORTANT]
+> ### 🚀 Using Version 3.1.0 or newer?
+> You are in the right place! This page covers the new **Systemd-native architecture**, Zero-DM boot, and the hardware-agnostic logic.
+> 
+> 👉 **[Agnostic: Architecture](Agnostic-Architecture)**
+> *(Currently viewing the most up-to-date documentation)*
+
+---
+
 > [!CAUTION]
 > ### 🏛️ LEGACY DOCUMENTATION
 > This page refers to **Version 3.0.0 and below** (Manual scripts/SDDM).
-> If you are using the new **(v3.1.0+) version**, please refer to the **[Agnostic: Architecture](Agnostic-Architecture)** page.
----
+> If you are using the old version, please refer to the **[Legacy Launcher](Legacy-Launcher)** page.
 
 # 🏗️ Architecture & Logic
 
