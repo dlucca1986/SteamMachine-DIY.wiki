@@ -1,7 +1,7 @@
 > [!CAUTION]
 > ### 🏛️ LEGACY DOCUMENTATION
 > This page refers to **Version 3.0.0 and below** (Manual scripts/SDDM).
-> If you are using the new **(v3.1.0+) version**, please refer to the **[Agnostic: Architecture](Agnostic-Architecture)** page.
+> If you are using the new **(v3.1.0+) version**, please refer to the **[Agnostic: User Guide](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Agnostic-User-Guide)** page.
 ---
 
 # 📖 User Guide
