@@ -1,4 +1,7 @@
 # 🛠️ Troubleshooting
+> [!CAUTION]
+> This page refers to **Version 3.0.0** Troubleshooting.
+> If you are using the new Systemd-native version (v3.1.0+), please refer to the **[Systemd: Steamos-Session-Launch](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Steamos-Session-Launch)** page.
 
 This page helps you diagnose and fix common issues with the SteamMachine-DIY.
 
