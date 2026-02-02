@@ -1,3 +1,4 @@
+# 🏗️ Architecture & Logic
 
 > [!IMPORTANT]
 > ### 🚀 Using Version 3.1.0 or newer?
@@ -13,7 +14,6 @@
 > This page refers to **Version 3.0.0 and below** (Manual scripts/SDDM).
 > If you are using the old version, please refer to the **[Legacy Launcher](Legacy-Launcher)** page.
 
-# 🏗️ Architecture & Logic
 
 This document provides full transparency on how **SteamMachine-DIY** operates, our strategic use of symbolic links, and the tactical purpose of each system component.
 
