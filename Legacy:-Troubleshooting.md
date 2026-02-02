@@ -11,8 +11,7 @@
 
 > [!CAUTION]
 > ### 🏛️ Legacy Systems (v3.0.0 and below)
-> The information below only applies to the **Old Manual Scripts** version using SDDM/script. 
-> If you are still using the legacy version, continue reading below.
+> This page refers to Version 3.0.0 (Script-based / SDDM). If you are using the new Systemd-native version (v3.1.0+), please refer to the link above
 
 ---
 
