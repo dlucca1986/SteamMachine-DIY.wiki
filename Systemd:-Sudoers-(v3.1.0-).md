@@ -41,3 +41,32 @@ To verify that the permissions have been applied correctly or to troubleshoot "P
 **Run the following command:**
 ```bash
 sudo cat /etc/sudoers.d/steamos-diy
+```
+
+**Expected Agnostic Output**:
+
+```bash
+# --- SteamOS-DIY: Passwordless Sudo Privileges ---
+
+# Session Launchers
+%wheel ALL=(ALL) NOPASSWD: /usr/local/bin/steamos-session-launch
+
+# Service Management (User-Agnostic)
+# The wildcard '*' allows any user in the 'wheel' group to manage their own sessions
+%wheel ALL=(ALL) NOPASSWD: /usr/bin/systemctl start steamos-gamemode@*
+%wheel ALL=(ALL) NOPASSWD: /usr/bin/systemctl stop steamos-gamemode@*
+%wheel ALL=(ALL) NOPASSWD: /usr/bin/systemctl start steamos-desktop@*
+%wheel ALL=(ALL) NOPASSWD: /usr/bin/systemctl stop steamos-desktop@*
+```
+
+---
+
+## 🛡️ Security Best Practices
+
+* **User-Agnostic (`%wheel`)**: Instead of hardcoding a specific username, we use the `%wheel` group. This ensures the tool works for any authorized administrator on the system.
+* **Granular Control**: We use wildcards (`@*`) to limit sudo access specifically to SteamOS-DIY services, preventing unauthorized access to other system units.
+* **Safe Uninstallation**: The uninstaller completely removes this file, instantly restoring your system's original security posture.
+
+---
+
+⬅️ [Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
