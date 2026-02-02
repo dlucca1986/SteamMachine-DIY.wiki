@@ -1,9 +1,9 @@
 # 🏗️ Architecture & Logic
+This document provides full transparency on how **SteamMachine-DIY** operates, our strategic use of symbolic links, and the tactical purpose of each system component.
 
 > [!IMPORTANT]
 > ### ⚡ Using Version 3.1.0 or newer?
-> You are in the right place! The architecture has evolved from a simple script collection to a **Systemd-native orchestrator**. This page covers the new Zero-DM boot logic and the hardware-agnostic "Shim" layer.
->
+> You are in the right place! The architecture has evolved from a simple script collection to a **Systemd-native orchestrator**.
 > 👉 **[Agnostic: Architecture](Agnostic-Architecture)**
 
 
@@ -12,9 +12,6 @@
 > [!CAUTION]
 > ### 🏛️ LEGACY DOCUMENTATION
 > This page refers to Version 3.0.0 (Script-based / SDDM). If you are using the new Systemd-native version (v3.1.0+), please refer to the link above
-
-
-This document provides full transparency on how **SteamMachine-DIY** operates, our strategic use of symbolic links, and the tactical purpose of each system component.
 
 ---
 
