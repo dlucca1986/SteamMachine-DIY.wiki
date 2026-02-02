@@ -5,7 +5,6 @@
 > The troubleshooting logic has changed. In the new **Zero-DM architecture**, all diagnostic info is centralized in a single log.
 >
 > 👉 **[Agnostic Troubleshooting](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Agnostic-Troubleshooting)**
-> *(Learn how to use the Global Log and the 10-Second Watchdog)*
 
 ---
 
