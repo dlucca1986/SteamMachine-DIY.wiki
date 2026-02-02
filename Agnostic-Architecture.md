@@ -2,8 +2,9 @@
 
 > [!TIP]
 > This page refers to the **v3.1.0+** Agnostic Architecture.
-
-The core philosophy of **SteamMachine-DIY v3.1.0** is to provide a "System Overlay" that remains hardware-agnostic. Instead of forcing specific drivers or vendors, it builds an intelligent environment that adapts to your Arch Linux installation, ensuring a "vanilla" system feel with SteamOS-like power.
+> The core philosophy of **SteamMachine-DIY v3.1.0** is to provide a "System Overlay" that remains hardware-agnostic.
+>
+> Instead of forcing specific drivers or vendors, it builds an intelligent environment that adapts to your Arch Linux installation, ensuring a "vanilla" system feel with SteamOS-like power.
 
 ---
 
