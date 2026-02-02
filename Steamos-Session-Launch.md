@@ -3,7 +3,7 @@
 > [!TIP]
 > This page refers to the **v3.1.0+** launcher integrated with Systemd services.
 
-The `steamos-session-launch` is the intelligent orchestrator of the gaming session. In this version, it operates as a **System-Integrated Overlay**, prioritizing global configurations for maximum stability.
+The `steamos-session-launch` is the intelligent orchestrator of the gaming session. In this version, it operates as a **System-Integrated Overlay,** prioritizing global configurations for maximum stability and ensuring a seamless transition even in **DM-Less** (Display Manager-less) environments.
 
 ---
 
@@ -11,7 +11,14 @@ The `steamos-session-launch` is the intelligent orchestrator of the gaming sessi
 
 ### 1. Master Initialization
 The launcher first sources the **Global Master Config** at `/etc/default/steamos-diy`. 
-* **Agnostic D-Bus**: It automatically detects the `CURRENT_UID` to export the correct `DBUS_SESSION_BUS_ADDRESS`, ensuring Steam can talk to system services even without a Display Manager.
+One of the most significant upgrades in v3.1.0 is how it handles the **Session Bus**. In traditional setups, the Display Manager (SDDM/GDM) sets up the D-Bus environment. Since SteamMachine-DIY v3.1.0 can run directly from TTY1, the launcher now handles this manually:
+
+```
+CURRENT_UID=$(id -u)
+export DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/${CURRENT_UID}/bus"
+```
+
+**Why this matters**: This ensures Steam can talk to system services for power management (Shutdown/Suspend), audio (Pipewire), and controller input without needing a traditional login manager
 
 ### 2. Dual-Layer Configuration
 The script loads settings in two stages:
@@ -25,11 +32,18 @@ To ensure the user never gets stuck in a black screen, the launcher monitors the
 
 ---
 
-## 📂 New Logging System
+## 📂 Configuration Parameters
+
+
+---
+
+## 📊 New Logging & Diagnostics
 Logs are now tagged for easier debugging via `cat /var/log/steamos-diy.log`:
 * `[INIT]`: UID and User detection.
 * `[CONFIG]`: Hardware and resolution mapping.
 * `[LAUNCH]`: The final Gamescope command line.
+*  `[CRITICAL]`: Logs watchdog triggers and Safe Mode recovery attempts.
 * `[STEAM_ERR]`: Automatic extraction of Steam's internal errors using the **SDY Marker**.
 
+[!IMPORTANT] If you find yourself in a low-resolution "Safe Mode" session, check the log. It usually means your requested settings (like 4K or HDR) were rejected by the display or the GPU driver.
 ---
