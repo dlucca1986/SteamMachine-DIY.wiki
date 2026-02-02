@@ -1,6 +1,6 @@
 # 🎮 Universal Game Wrapper (sdy)
 
-The `sdy` script is an intelligent wrapper designed to sit between Steam and your games. It handles environment injection, per-game configurations, and advanced diagnostics without ever touching Steam's internal files.
+> The `sdy` script is an intelligent wrapper designed to sit between Steam and your games. It handles environment injection, per-game configurations, and advanced diagnostics without ever touching Steam's internal files.
 
 ---
 
