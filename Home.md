@@ -32,8 +32,8 @@ Welcome to the official documentation! This project is designed to bring the sea
 
 * 📖 **[Legacy: User Guide](User-Guide)**: The original manual for version 3.0.0 and below.
 * 🏗️ **[Legacy: Architecture](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Legacy:-User%E2%80%90guide)**: How the project worked with folder-based scripts and SDDM.
-* 🛠️ **[Legacy: Installer Workflow](The-Installer-Workflow)**: Explanation of the original `install.sh` logic.
-* 🔑 **[Legacy: Sudoers Setup](Sudoers-Setup)**: Technical details about the original passwordless switching logic.
+* 🛠️ **[Legacy: Installer Workflow](Th)**: Explanation of the original `install.sh` logic.
+* 🔑 **[Legacy: Sudoers Setup](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Legacy:-Sudoers-Setup)**: Technical details about the original passwordless switching logic.
 
 ---
 
