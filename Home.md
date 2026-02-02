@@ -34,10 +34,11 @@ Welcome to the official documentation! This project is designed to bring the sea
 * 🔑 **[Legacy: Sudoers Setup](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Legacy:-Sudoers-Setup)**: Technical details about the original passwordless switching logic.
 * 🚀 **[Legacy: Steamos-Session-Launch](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Legacy:-Steamos-Session-Launch)**: A deep dive into the intelligent launcher that manages Gamescope, hardware detection, and the safety "Watchdog" to prevent black screens.
 * 🛠️ **[Legacy: Troubleshooting](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Legacy:-Troubleshooting)**: This page helps you diagnose and fix common issues with the SteamMachine-DIY.
+* ❓ **[Legacy: Frequently Asked Questions](Frequently-Asked-Questions)**: Quick answers for all versions.
+
 ---
 
 ### ❓ General Resources
-* ❓ **[Frequently Asked Questions](Frequently-Asked-Questions)**: Quick answers for all versions.
 * 🔗 **[Useful Links & Resources](Useful-Links-&-Resources)**: Community tools, guides, and credits.
 
 ---
