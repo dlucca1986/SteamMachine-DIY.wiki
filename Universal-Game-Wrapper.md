@@ -62,4 +62,16 @@ It uses the **SDY Marker** logic:
 
 ---
 
+## 📝 Example Configuration
+
+When a game is launched, a configuration file is generated. You can edit it to inject your custom logic:
+
+**File:** `~/.config/steamos-diy/games/YourGameFolderName.conf`
+
+```bash
+# Custom settings for this specific game folder
+export GAME_PRE_COMMAND="your_prefix_here"
+export GAME_ARGS="--your-arguments-here"
+```
+
 [⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
