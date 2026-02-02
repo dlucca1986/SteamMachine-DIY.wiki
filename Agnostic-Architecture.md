@@ -26,6 +26,29 @@ Steam expects certain paths to exist (like official Steam Deck binaries). Our ar
 
 ---
 
+## 📁 File System Hierarchy & Logic
+
+To ensure Steam's advanced features work seamlessly, we mimic the SteamOS structure while maintaining a clean separation between core system binaries and custom user logic. This "Shim Layer" ensures that official Steam updates don't break the host system.
+
+| Path | Type | Purpose |
+| :--- | :--- | :--- |
+| `/etc/default/steamos-diy` | **Global Config** | The "Single Source of Truth". Stores system-wide hardware defaults and log tags. |
+| `/usr/local/bin/steamos-session-launch` | **Master Binary** | The intelligent orchestrator (v3.1.0) that handles Gamescope and Steam. |
+| `/etc/systemd/user/steamos-gamemode.service` | **Systemd Unit** | Defines the Gaming Mode session and its conflicts with the Desktop environment. |
+| `/usr/bin/steamos-polkit-helpers/*` | **Privileged Helpers** | Agnostic scripts for power management, screen brightness, and Wi-Fi control. |
+| `/etc/sudoers.d/steamos-diy` | **Security Policy** | Grants restricted, passwordless access to specific hardware helpers only. |
+| `~/.config/steamos-diy/config` | **User Override** | Optional file for user-specific tweaks (HDR, Custom Res, Refresh Rate). |
+| `/var/log/steamos-diy.log` | **Global Log** | Centralized diagnostic file for both Launcher and Steam error extraction. |
+
+---
+
+### 🧠 The "Shim" Philosophy
+Steam expects certain commands to exist (like `steamos-reboot` or `steamos-control-pxe`). Instead of modifying your system binaries, we use **Symlinks** and **Wrappers**:
+
+1.  **Non-Intrusive Integration**: We place our logic in `/usr/local/bin/` (which has priority in the `$PATH`) rather than touching `/usr/bin/` directly whenever possible.
+2.  **Agnostic Redirection**: When Steam calls a "Deck-specific" function, our architecture intercepts it and translates it into a standard Arch Linux command (e.g., calling `systemctl` instead of a proprietary SteamOS binary).
+3.  **Clean Uninstallation**: Since we track every link and file in this hierarchy, running the `uninstall.sh` script restores your Arch Linux filesystem to its original state without leaving "orphan" scripts behind.
+
 ## 🔄 The Agnostic Boot Flow
 
 This diagram explains how the system moves from power-on to the UI:
