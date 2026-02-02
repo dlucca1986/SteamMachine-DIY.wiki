@@ -1,6 +1,6 @@
 # 🛠️ SteamMachine-DIY Control Center
 
-The **Control Center** (`control_center.py`) is the graphical heart of the project. Built with **PyQt6**, it acts as a professional command hub that orchestrates hardware configurations, manages per-game profiles, and provides deep system diagnostics.
+The **Control Center** (`steamos-diy-control`) is the graphical heart of the project. Built with **PyQt6**, it acts as a professional command hub that orchestrates hardware configurations, manages per-game profiles, and provides deep system diagnostics.
 
 ---
 
