@@ -1,9 +1,20 @@
-# 🛠️ Troubleshooting
-> [!CAUTION]
-> This page refers to **Version 3.0.0** Troubleshooting.
-> If you are using the new Systemd-native version (v3.1.0+), please refer to the **[Systemd: Steamos-Session-Launch](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Steamos-Session-Launch)** page.
+# 🛠️ Troubleshooting & Diagnostics
 
-This page helps you diagnose and fix common issues with the SteamMachine-DIY.
+> [!IMPORTANT]
+> ### 🚀 Using Version 3.1.0 or newer?
+> The troubleshooting logic has changed. In the new **Zero-DM architecture**, all diagnostic info is centralized in a single log.
+>
+> 👉 **[GO TO SYSTEMD DIAGNOSTICS](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Systemd:-Architecture)**
+> *(Learn how to use the Global Log and the 10-Second Watchdog)*
+
+---
+
+> [!CAUTION]
+> ### 🏛️ Legacy Systems (v3.0.0 and below)
+> The information below only applies to the **Old Manual Scripts** version using SDDM/GDM. 
+> If you are still using the legacy version, continue reading below.
+
+---
 
 **Before diving into the logs**, please ensure your system is fully updated. Since we rely on the latest Mesa features for AMD (RADV) and Intel (ANV), keeping your drivers current is the first step to stability.
 
