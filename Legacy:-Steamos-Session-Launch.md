@@ -1,3 +1,9 @@
+> [!CAUTION]
+> ### 🏛️ LEGACY DOCUMENTATION
+> This page refers to **Version 3.0.0 and below** (Manual scripts/SDDM).
+> If you are using the new **(v3.1.0+) version**, please refer to the **[Agnostic: Architecture](Agnostic-Architecture)** page.
+---
+
 # 🚀 Steamos-Session-Launch
 
 This document describes the technical logic, safety mechanisms, and configuration options of the `steamos-session-launch` script, which serves as the primary entry point for the **SteamMachine-DIY** gaming session.
