@@ -31,27 +31,26 @@ To enable the wrapper for any game in Steam:
 
 ## ⚙️ 3. Configuration Hierarchy & Logic
 
-The system uses a "Cascading" load order. If a setting in the game-specific file conflicts with a global setting, **the game file always has the last word (Override).**
+The system uses a **cascading load order**. This means sdy first reads your global rules and then applies specific game rules on top of them.
 
-| File | Scope | Analogy |
+| File | Role | If a conflict occurs... | 
 | :--- | :--- | :--- |
-| `global.conf` | **All Games** | The Safe Base (e.g., MangoHud everywhere). |
-| `<Your_Game>.conf` | **Specific Game** | The Custom Touch (e.g., specific engine fixes). |
+| `global.conf` | **The Foundation** | Provides the default "gear" for every game. |
+| `<Your_Game>.conf` | **The Override** | Wins the conflict. Specific settings always have the last word. |
 
 ### 🚂 The Execution Train Anatomy
-The final command is assembled in this exact spatial order:
+The final command is assembled following this exact spatial order:
 `[Global Pre] + [Game Pre]` + **🚂 GAME.exe** + `[Global Args] + [Game Args]`
 
 #### A. EXTRA TOOLS (`GAME_PRE_COMMAND`) - *The Equipment* 🎒
-External programs that "watch" or assist the game from the outside.
-* **Examples**: `mangohud` (FPS monitoring), `gamemoderun` (CPU optimization).
-* **Position**: Added to the **LEFT** of the executable.
+These tools are **CUMULATIVE** (they add up).
+* **Logic**: If `global.conf` has `mangohud` and your game file has `gamemoderun`, the train will have **both**.
+* **Analogy**: It’s like putting on a shirt (Global) and then a jacket (Game). You end up wearing both layers.
 
 #### B. GAME OPTIONS (`GAME_ARGS`) - *The Instructions* 📝
-Commands sent directly to the game engine itself.
-* **Examples**: `-novid` (skip intros), `-vulkan` (force Vulkan renderer).
-* **Position**: Added to the **RIGHT** of the executable.
-
+These options follow the **"Last Order"** rule.
+* **Logic**: If `global.conf` says `-vulkan` but your game file says `-opengl`, the game engine reads both but executes only the last one it hears (`-opengl`).
+* **Analogy**: If your wife tells you "Turn left" (Global) but then screams "Turn right!" (Game) at the last second, you turn right.
 > [!TIP]
 > **Auto-Generation**: You don't need to create files manually! The first time you launch a game with `sdy %command%`, the script will automatically generate a template ready for editing.
 
