@@ -1,67 +1,70 @@
 # 🛠️ SteamMachine-DIY Control Center
 
-> The **Control Center** (`steamos-diy-control`) is the graphical heart of the project.
+> The **Control Center** (`steamos-diy-control`) is the graphical heart of the project. 
 > Built with **PyQt6**, it acts as a professional command hub that orchestrates hardware configurations, manages per-game profiles, and provides deep system diagnostics.
 
 ---
 
 ## 🚀 1. Core Logic: The Master Bridge
 
-The Control Center is designed to be **Agnostic**. Upon startup, it parses the system master file at `/etc/default/steamos-diy` to identify all critical paths and synchronize the environment:
+The Control Center is designed to be **Agnostic**. It acts as a "Graphical Interface for Configuration Files," ensuring that what you see in the UI is exactly what is written in the system files.
 
-* **Configuration Directory**: `~/.config/steamos-diy`
-* **Game Profiles**: `~/.config/steamos-diy/games`
-* **Global Log**: `/var/log/steamos-diy.log`
-* **Steam Logs**: `console-linux.txt` (used for intelligent game synchronization).
+
+
+Upon startup, it parses the master file at `/etc/default/steamos-diy` to synchronize the environment:
+* **Config Sync**: Changes in the UI are written to `/etc/default/steamos-diy` and `~/.config/steamos-diy`.
+* **Real-time Awareness**: If you edit a file manually, the Control Center detects the change and updates the UI.
 
 ---
 
 ## ⚙️ 2. Key Modules & Tabs
 
 ### 📺 Gamescope (Main Configuration)
-This tab is the primary editor for your global compositor settings.
-* **SmartTextEdit with Autocomplete**: An intelligent editor that suggests parameters like `hdr-enabled`, `fsr`, `refresh`, and `fps-limit` as you type.
-* **ConfHighlighter**: Custom syntax highlighting that distinguishes between variables, numeric values, and comments for error-free editing.
-* **Safety Toggle**: An "Open Example" button allows you to view `config.example` for reference without overwriting your active setup.
+This is your **Global Cockpit**. It manages how your Steam Machine talks to your TV.
+* **Smart Editor**: Includes a custom **ConfHighlighter** and **Autocomplete** that suggests flags like `hdr-enabled`, `fsr`, or `fps-limit`.
+* **Pro-Toggles**: Dedicated switches to enable **HDR**, **VRR**, and the **MangoHud** overlay.
+* **Compatibility Injection**: Activating the "Enhanced Input" toggle automatically injects the `--xwayland-count 2` flag and the `STEAM_MULTIPLE_XWAYLANDS=1` variable for perfect Mouse/Keyboard support.
 
 ### 🎮 Sdy Config (Game Profiles)
 This module manages the individual configuration files created by the `sdy` wrapper.
-* **Target Last Game**: A powerful feature that parses the Steam log for the `SDY_REATTIVO_START` marker. It instantly identifies and opens the configuration for the last game you played.
-* **Profile Management**: Allows editing of per-game environment variables and launch arguments (e.g., MangoHud toggles or specific performance prefixes).
+* **Target Last Game**: A killer feature! It parses the Steam logs for the `SDY_REATTIVO_START` marker to instantly open the config file of the game you just closed.
+* **Equipment & Instructions**: Easily add "Equipment" (e.g., `gamemoderun`) or "Instructions" (e.g., `-novid`) to specific games.
 
-### 📊 System Info
-Provides a hardware and software "Snapshot" of your machine:
-* **Live Monitoring**: Tracks memory usage in real-time.
-* **Hardware Audit**: Uses `lspci` to report detailed information on the GPU, Audio, and Network controllers.
+### 📊 System Info & Hardware Audit
+A "Snapshot" of your machine’s health:
+* **Live Monitoring**: Real-time RAM and CPU usage tracking.
+* **Hardware Snapshot**: Uses `lspci` to report detailed info on your GPU and Audio controllers—perfect for verifying if your drivers are correctly loaded.
 
-### 📋 System Logs
-A dedicated diagnostic console that handles the **Global Log**:
-* **LogHighlighter**: Automatically colors log levels. `[ERROR]` and `[CRITICAL]` tags are highlighted in **red**, while `[LAUNCH]` and `gamescope` events are **blue**.
-* **Real-time Filter**: A search bar to instantly isolate issues by keyword (e.g., "failed", "init", or "driver").
-* **Ansi Strip**: Automatically cleans terminal escape codes (colors) from the raw log for clear reading.
-
----
-
-## 🖥️ 3. Desktop Integration
-
-To ensure the Control Center is easily accessible from the **KDE Plasma** desktop, a specialized `.desktop` entry is provided:
-
-* **Name**: `SteamOS-DIY Control`
-* **Command**: `/usr/local/bin/steamos-diy-control`
-* **Window Management**: Uses `StartupWMClass=SteamOS-DIY Control` to ensure KWin correctly manages window rules, resizing, and taskbar grouping.
+### 📋 System Logs (Diagnostic Console)
+Stop using `grep` in the terminal. The integrated log viewer handles everything:
+* **LogHighlighter**: Errors are **Red**, launches are **Blue**, and warnings are **Yellow**.
+* **Ansi Strip**: Automatically cleans messy terminal escape codes for a clean, readable output.
+* **Real-time Filter**: Isolate issues instantly by typing "failed" or "init" in the search bar.
 
 ---
 
-## 🔍 4. Technical Requirements
+## 🖥️ 3. Desktop & System Integration
 
-The Control Center relies on the following stack:
+The Control Center is fully integrated into the **KDE Plasma** and **SteamOS** ecosystem:
 
-* **Runtime**: Python 3.10+
-* **GUI Framework**: PyQt6
-* **System Dependencies**: `lspci` (pciutils), `free` (procps-ng).
+* **App Menu**: Found under "Settings" or "Games" via the `steamos-diy-control.desktop` entry.
+* **CLI Access**: Can be launched from any terminal using the `sdy-control` alias.
+* **Window Rules**: Optimized for Gamescope and KWin, ensuring the window always opens with the correct scale and focus.
 
-> [!NOTE]
-> These dependencies are automatically handled during the **[Systemd Installer](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Systemd:-Installer-Workflow-(v3.1.0))** phase of the setup.
+---
+
+## 🔍 4. Technical Stack
+
+To maintain a lightweight and fast footprint, the Control Center relies on:
+* **Framework**: Python 3.10+ & PyQt6.
+* **System Tools**: `lspci` (pciutils), `free` (procps-ng).
+* **Automated Setup**: All dependencies are handled by the **[Systemd Installer](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Systemd:-Installer-Workflow-(v3.1.0))**.
+
+---
+
+## ⚠️ The Golden Rule of SteamMachine-DIY
+> **Files and GUI are one.**
+> You have the freedom to choose: use the Control Center for comfort, or the terminal for precision. The system will stay in sync regardless of your choice.
 
 ---
 [⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
