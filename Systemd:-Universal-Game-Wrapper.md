@@ -40,7 +40,8 @@ The system uses a **cascading load order**. This means sdy first reads your glob
 
 ### 🚂 The Execution Train Anatomy
 The final command is assembled following this exact spatial order:
-`[Global Pre] + [Game Pre]` + **🚂 GAME.exe** + `[Global Args] + [Game Args]`
+
+* `[Global Pre] + [Game Pre]` + **🚂 GAME.exe** + `[Global Args] + [Game Args]`
 
 #### A. EXTRA TOOLS (`GAME_PRE_COMMAND`) - *The Equipment* 🎒
 These tools are **CUMULATIVE** (they add up).
@@ -50,9 +51,17 @@ These tools are **CUMULATIVE** (they add up).
 #### B. GAME OPTIONS (`GAME_ARGS`) - *The Instructions* 📝
 These options follow the **"Last Order"** rule.
 * **Logic**: If `global.conf` says `-vulkan` but your game file says `-opengl`, the game engine reads both but executes only the last one it hears (`-opengl`).
-* **Analogy**: If your wife tells you "Turn left" (Global) but then screams "Turn right!" (Game) at the last second, you turn right.
+* **Analogy**: If your wife tells you "Turn left" (**Global**) but then screams "Turn right!" (**Game**) at the last second, you turn right.
+
+> [!IMPORTANT] 
+> **Why this matters**:
+> This hierarchy allows you to set a "lazy" global configuration (like forcing Vulkan everywhere) and only fix the 1% of games that crash with it by simply adding -opengl in their specific .conf file.
+> You never have to touch the global file to fix a single game.
+
+
 > [!TIP]
 > **Auto-Generation**: You don't need to create files manually! The first time you launch a game with `sdy %command%`, the script will automatically generate a template ready for editing.
+
 
 ---
 
