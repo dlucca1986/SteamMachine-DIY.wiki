@@ -61,7 +61,7 @@ The Control Center relies on the following stack:
 * **System Dependencies**: `lspci` (pciutils), `free` (procps-ng).
 
 > [!NOTE]
-> These dependencies are automatically handled during the **[Systemd Installation]** phase of the setup.
+> These dependencies are automatically handled during the **[Systemd Installer](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Systemd:-Installer-Workflow-(v3.1.0))** phase of the setup.
 
 ---
 [⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
