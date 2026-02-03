@@ -50,8 +50,8 @@ These tools are **CUMULATIVE** (they add up).
 
 #### B. GAME OPTIONS (`GAME_ARGS`) - *The Instructions* 📝
 These options follow the **"Last Order"** rule.
-* **Logic**: If `global.conf` says `-vulkan` but your game file says `-opengl`, the game engine reads both but executes only the last one it hears (`-opengl`).
-* **Analogy**: If your wife tells you "Turn left" (**Global**) but then screams "Turn right!" (**Game**) at the last second, you turn right.
+* **Logic**: If `global.conf` says `-vulkan` but `Your_Game.conf` says `-opengl`, the game engine reads both but executes only the last one it hears (`-opengl`).
+* **Analogy**: If your **Mom** tells you "Turn left" (**Global**) but then screams "Turn right!" (**Game**) at the last second, you turn right.
 
 > [!IMPORTANT] 
 > **Why this matters**:
