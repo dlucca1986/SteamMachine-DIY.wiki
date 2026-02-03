@@ -93,41 +93,34 @@ export GAME_ARGS="-novid"
 
 ## ⚠️ Golden Rules to Avoid Errors
 
-* **No Spaces**: Never write VAR = VALUE. Always use VAR=VALUE.
-
-* **Use Quotes**: Always wrap your commands in double quotes "..." to prevent spaces from breaking the script.
-
-* **Export**: Always include the export keyword before the variable, or the game won't see it!
+> [!CAUTION]
+> 1. **No Spaces**: Never write `VAR = VALUE`. Always use `VAR=VALUE`.
+> 2. **Use Quotes**: Always wrap your commands in double quotes `"..."` to prevent spaces from breaking the script.
+> 3. **Export**: Always include the `export` keyword before the variable, or the game won't see it!
 
 ---
 
 ## 🛠️ 5. How to Edit: Files or GUI?
 
-SteamMachine-DIY is designed for both "Purists" and "Modern Users." You have two ways to manage your configurations, and they both work on the same files:
+`SteamMachine-DIY` offers full flexibility. Whether you are a "terminal warrior" or a "controller player," you can manage your settings using two perfectly synchronized methods:
 
-* **A**. The Expert Way (Manual Editing)
-* You can open your terminal or file manager and edit the configuration files directly.
+### A. The Expert Way (Manual Editing)
+Best for power users who want precise control via terminal or text editor.
+* **System Settings**: `/etc/default/steamos-diy` (Master display & safety).
+* **Global Game Tweaks**: `~/.config/steamos-diy/games/global.conf`.
+* **Per-Game Profiles**: `~/.config/steamos-diy/games/<Your_Game>.conf`.
 
-* **Global Settings**: `/etc/default/steamos-diy` (System) and `~/.config/steamos-diy/games/global.conf` (Games).
+### B. The Easy Way (Control Center GUI)
+Best for a seamless, console-like experience directly from the UI.
+* **Visual Toggles**: Enable **MangoHud**, **HDR**, or **VRR** with a single click.
+* **Game Profiler**: Manage your `%command%` injections without typing code.
+* **Real-time Sync**: The GUI reads and writes to the exact same `.conf` files mentioned above.
 
-* **Per-Game Profiles**: `~/.config/steamos-diy/games/<Your_Game>.conf.`
+> [!NOTE]
+> **Dynamic Integration**: The system stays in sync. You can tweak a file manually and see the change reflected in the Control Center instantly, and vice versa.
 
-* **B**. The Easy Way (Control Center GUI)
-* If you prefer a console-like experience, use the SteamMachine-DIY Control Center.
-
-Visual Toggles: Enable MangoHud, HDR, or VRR with a single click.
-
-Game Profiler: Manage your %command% injections without ever typing a line of code.
-
-Real-time Sync: The GUI reads and writes to the same .conf files mentioned above.
-
-> [!NOTE] 
-> Dynamic Integration: Whether you are a "terminal warrior" or a "controller player," the system stays in sync. You can tweak a file manually and see the change reflected in the Control Center instantly.
-
-SteamMachine-DIY is designed for both "Purists" and "Modern Users." You have two ways to manage your configurations, and they both work on the same files:
-
-👉 [Read the Control Center Guide here](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Systemd:-SteamMachine%E2%80%90DIY-Control-Center):
-
+👉 **[Read the Control Center Guide here](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Systemd:-SteamMachine%E2%80%90DIY-Control-Center)**
 
 ---
+
 [⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
