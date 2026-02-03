@@ -23,10 +23,15 @@ Every component of SteamMachine-DIY writes to `/var/log/steamos-diy.log`. In the
 
 ---
 
-## 💡 2. Pro Tip: Diagnostic Aliases (Terminal Power-User)
+## 💡 2. Diagnostic Aliases (Terminal Power-User)
 
 To make debugging easier, we recommend adding these aliases to your `.bashrc` or `.zshrc`. They allow you to monitor your system in real-time or pull specific error reports instantly.
 To enable these commands, you need to add them to your user configuration and reload it:
+
+> [!TIP]
+> **Workflow Synergy**: Once these aliases are set, you can use them directly inside the **Control Center**!.
+>
+> Go to **Tab 3 (Console)** and click **"Open External Terminal"**. The aliases will be active and ready to use in the native shell bridge.
 
 1. **Open your configuration file:**
 
@@ -103,11 +108,35 @@ source ~/.bashrc
 
 ## 🚀 3. Common Scenarios & "The GUI Fix"
 
-### A. Black Screen at Boot (Late KMS)
-If the system is running but the screen is black, the GPU driver likely loaded after the service attempted to start.
-* **GUI Diagnostic**: Check **Tab 3 (System Info)**. If the "GPU" field is empty or says "N/A", the driver isn't bound to the hardware yet.
-* **Terminal Fix**: Enable **Early KMS**. This ensures `amdgpu` or `i915` is loaded by the kernel before the services start.
-* **Reference**: Check the **[Zero-DM Setup](Zero-DM-Setup)** for instructions.
+### A. Black Screen at Boot (Late KMS Issue)
+If the system is running but the screen is black, the GPU driver likely loaded *after* the service attempted to claim the display.
+
+* **GUI Diagnostic**: Check **Tab 2 (System Info)**. If the "GPU" field says **"N/A"**, the driver is not bound to the hardware in time.
+* **The Meticulous Fix (Early KMS)**:
+    You must force the kernel to load video drivers during the initial RAM disk phase. The procedure depends on which initramfs generator your system uses (**mkinitcpio** or **dracut**).
+
+#### Option 1: Using Mkinitcpio (Standard on Arch)
+1. **Edit the configuration**: 
+   `sudo nano /etc/mkinitcpio.conf`
+2. **Locate the `MODULES=(...)` line** and add your driver:
+   * For AMD: `MODULES=(amdgpu)`
+   * For Intel: `MODULES=(i915)`
+3. **Regenerate the initramfs**:
+   `sudo mkinitcpio -P`
+4. **Reboot**.
+
+#### Option 2: Using Dracut (Alternative/Fedora-style)
+1. **Create a configuration file** for the driver:
+   `sudo nano /etc/dracut.conf.d/early-kms.conf`
+2. **Add the force-load instruction**:
+   * For AMD: `force_drivers+=" amdgpu "`
+   * For Intel: `force_drivers+=" i915 "`
+   *(Note: ensure there are spaces inside the quotes)*
+3. **Regenerate the initramfs**:
+   `sudo dracut --force`
+4. **Reboot**.
+
+This ensures the GPU is "awake" and the DRM nodes are ready before SteamMachine-DIY attempts to initialize the session.
 
 ### B. "Switch to Desktop" Missing or Non-Responsive
 If the Power Menu doesn't trigger the switch:
