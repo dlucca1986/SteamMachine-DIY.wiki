@@ -101,11 +101,12 @@ source ~/.bashrc
 
 ---
 
-## 🚀 3. Common Issues & Solutions
+## 🚀 3. Common Scenarios & "The GUI Fix"
 
-### A. Black Screen at Boot (The KMS Issue)
-If TTY1 stays black but the system is "running", the GPU driver loaded too late.
-* **The Fix**: Enable **Early KMS**. This ensures `amdgpu` or `i915` is loaded by the kernel before the services start.
+### A. Black Screen at Boot (Late KMS)
+If the system is running but the screen is black, the GPU driver likely loaded after the service attempted to start.
+* **GUI Diagnostic**: Check **Tab 3 (System Info)**. If the "GPU" field is empty or says "N/A", the driver isn't bound to the hardware yet.
+* **Terminal Fix**: Enable **Early KMS**. This ensures `amdgpu` or `i915` is loaded by the kernel before the services start.
 * **Reference**: Check the **[Zero-DM Setup](Zero-DM-Setup)** for instructions.
 
 ### B. "Switch to Desktop" Missing or Non-Responsive
@@ -127,7 +128,18 @@ If the Power Menu doesn't trigger the switch:
 ### C. Safe Mode Triggered
 If the system boots into a low resolution (720p) and everything feels slow:
 * **Reason**: The **10-Second Watchdog** detected a crash and forced Safe Mode.
-* **Action**: Run `sdy-errors` to see why the main launch failed (usually an unsupported resolution or a missing Vulkan driver).
+* **The Manual Fix**: Go to **Tab 1 (Gamescope)** in the Control Center. Click **"Open Example"** and compare your `width/height` settings with the defaults. Usually, an unsupported resolution is the culprit.
+* **The Log Fix**: Run `sdy-errors` or check the Red lines in **Tab 5**.
+
+### D. Game-Specific Crashes (Vulkan/Middleware)
+If only one game fails:
+* **Action**: Open the Control Center, go to **Tab 2 (Sdy Config)**.
+
+* **Step 1**: Click **"Target Last Game"** to find the profile.
+
+* **Step 2**: Click **"Open Example"** to see how to inject `ENABLE_VULKAN=1`.
+
+* **Step 3**: Save and relaunch.
 
 ---
 
