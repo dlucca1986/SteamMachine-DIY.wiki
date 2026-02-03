@@ -1,28 +1,29 @@
-# 🛠️ Systemd Troubleshooting (v3.1.0+)
+# 🛠️ Systemd Troubleshooting & Diagnostic Guide (v3.1.0+)
 
 > [!IMPORTANT]
 > This page is specifically for the **Systemd-native** version of SteamMachine-DIY.
->
+> If you are using the Control Center (GUI), you can find these diagnostics in the **System Logs** and **System Info** tabs.
 
 ---
 
-## 🔍 1. Understanding the Global Log
+## 🔍 1. Understanding the Global Log (The Source of Truth)
 
-Every component of SteamMachine-DIY (the Launcher, the `sdy` wrapper, and the Systemd units) now writes to a centralized log file. Logs are tagged so you can instantly identify where the boot or launch sequence failed.
+Every component of SteamMachine-DIY writes to `/var/log/steamos-diy.log`. In the **Control Center**, these are automatically color-coded for fast reading. If you are in a terminal, use the tags to filter the noise.
 
-**To view the log:** `cat /var/log/steamos-diy.log`
+| Tag | Phase | Color in GUI | Description |
+| :--- | :--- | :--- | :--- |
+| `[INIT]` | **Identity** | Blue | Environment detection (UID, User, Dirs). |
+| `[CONFIG]` | **Hardware** | White | DRM detection and resolution selection. |
+| `[LAUNCH]` | **Execution** | Blue | The exact command string sent to Gamescope/GPU. |
+| `[CRITICAL]`| **Recovery** | Red | Watchdog triggers and Safe Mode attempts. |
+| `[STEAM_ERR]`| **Internal** | Red/Yellow | Errors extracted from Steam's internal logs via `sdy`. |
 
-| Tag | Phase | Purpose |
-| :--- | :--- | :--- |
-| `[INIT]` | **Identity** | Detects UID, User, and environment variables. |
-| `[CONFIG]` | **Hardware** | Shows hardware mapping, DRM detection, and resolution choices. |
-| `[LAUNCH]` | **Execution** | The final Gamescope command line being sent to the GPU. |
-| `[CRITICAL]` | **Recovery** | Watchdog triggers and Safe Mode recovery attempts. |
-| `[STEAM_ERR]` | **Internal** | Automatic extraction of Steam's internal errors using the **SDY Marker**. |
+**Quick View (CLI):** `cat /var/log/steamos-diy.log`
+**Quick View (GUI):** Go to **Tab 5 (System Logs)**.
 
 ---
 
-## 💡 2. Pro Tip: Diagnostic Aliases
+## 💡 2. Pro Tip: Diagnostic Aliases (Terminal Power-User)
 
 To make debugging easier, we recommend adding these aliases to your `.bashrc` or `.zshrc`. They allow you to monitor your system in real-time or pull specific error reports instantly.
 To enable these commands, you need to add them to your user configuration and reload it:
