@@ -38,9 +38,7 @@ Yes! If you add a "Non-Steam Game" to your library, you can still use `sdy %comm
 
 ### 7. Do I need special drivers for my controllers?
 Most controllers (Xbox, DualSense, DualShock 4) work out-of-the-box because their drivers are already integrated into the Linux Kernel.
-* **Permissions**: If Steam doesn't recognize your controller's advanced features (gyro, touchpad), it is usually a permission issue.
-
-* **Solution**: We recommend checking if your distribution provides a package for controller udev rules (like `game-devices-udev` on AUR or `steam-devices `in standard repos). This project does not manage udev rules to stay hardware-agnostic.
+* **Note**: We recommend (and include in the installer) the `steam-device`s package to handle these permissions automatically.
 
 ---
 
