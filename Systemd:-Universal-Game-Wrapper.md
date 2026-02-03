@@ -100,4 +100,34 @@ export GAME_ARGS="-novid"
 * **Export**: Always include the export keyword before the variable, or the game won't see it!
 
 ---
+
+## 🛠️ 5. How to Edit: Files or GUI?
+
+SteamMachine-DIY is designed for both "Purists" and "Modern Users." You have two ways to manage your configurations, and they both work on the same files:
+
+* **A**. The Expert Way (Manual Editing)
+* You can open your terminal or file manager and edit the configuration files directly.
+
+* **Global Settings**: `/etc/default/steamos-diy` (System) and `~/.config/steamos-diy/games/global.conf` (Games).
+
+* **Per-Game Profiles**: `~/.config/steamos-diy/games/<Your_Game>.conf.`
+
+* **B**. The Easy Way (Control Center GUI)
+* If you prefer a console-like experience, use the SteamMachine-DIY Control Center.
+
+Visual Toggles: Enable MangoHud, HDR, or VRR with a single click.
+
+Game Profiler: Manage your %command% injections without ever typing a line of code.
+
+Real-time Sync: The GUI reads and writes to the same .conf files mentioned above.
+
+> [!NOTE] 
+> Dynamic Integration: Whether you are a "terminal warrior" or a "controller player," the system stays in sync. You can tweak a file manually and see the change reflected in the Control Center instantly.
+
+SteamMachine-DIY is designed for both "Purists" and "Modern Users." You have two ways to manage your configurations, and they both work on the same files:
+
+👉 [Read the Control Center Guide here](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Systemd:-SteamMachine%E2%80%90DIY-Control-Center):
+
+
+---
 [⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
