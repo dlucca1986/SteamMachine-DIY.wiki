@@ -90,3 +90,6 @@ export GAME_ARGS="-novid"
 * **Use Quotes**: Always wrap your commands in double quotes "..." to prevent spaces from breaking the script.
 
 * **Export**: Always include the export keyword before the variable, or the game won't see it!
+
+---
+[⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
