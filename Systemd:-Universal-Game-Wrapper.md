@@ -36,7 +36,7 @@ The system uses a "Cascading" load order. If a setting in the game-specific file
 | File | Scope | Analogy |
 | :--- | :--- | :--- |
 | `global.conf` | **All Games** | The Safe Base (e.g., MangoHud everywhere). |
-| `<Folder_Name>.conf` | **Specific Game** | The Custom Touch (e.g., specific engine fixes). |
+| `<Your_Game>.conf` | **Specific Game** | The Custom Touch (e.g., specific engine fixes). |
 
 ### 🚂 The Execution Train Anatomy
 The final command is assembled in this exact spatial order:
@@ -69,13 +69,24 @@ The `sdy` wrapper is the source of the `[STEAM_ERR]` tags in your global log.
 ## 📝 Practical Configuration Example
 
 This is how an auto-generated file looks after customization:
-**Path:** `~/.config/steamos-diy/games/Cyberpunk2077.conf`
+**Path:** `~/.config/steamos-diy/games/Your_Game.conf`
 
 ```bash
-# Custom settings for Cyberpunk 2077
+# Custom settings for Your_Game
 
 # 1. Equip the FPS monitor and optimize CPU (The Equipment)
 export GAME_PRE_COMMAND="mangohud gamemoderun"
 
 # 2. Tell the engine to skip the intro logos (The Instructions)
 export GAME_ARGS="-novid"
+```
+
+---
+
+## ⚠️ Golden Rules to Avoid Errors
+
+* **No Spaces**: Never write VAR = VALUE. Always use VAR=VALUE.
+
+* **Use Quotes**: Always wrap your commands in double quotes "..." to prevent spaces from breaking the script.
+
+* **Export**: Always include the export keyword before the variable, or the game won't see it!
