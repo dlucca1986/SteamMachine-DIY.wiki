@@ -1,77 +1,81 @@
-# 🎮 Universal Game Wrapper (sdy)
+# 🎮 Universal Game Wrapper (`sdy`)
 
-> The `sdy` script is an intelligent wrapper designed to sit between Steam and your games. It handles environment injection, per-game configurations, and advanced diagnostics without ever touching Steam's internal files.
-
----
-
-## 🚀 1. What does it do?
-
-When you launch a game through `sdy`, it performs three critical tasks:
-1. **Dynamic Profiling**: It identifies the game and looks for a specific configuration file in `~/.config/steamos-diy/games/`.
-
-2. **Command Injection**: It injects prefixes (like `mangohud` or `gamemoderun`) and extra arguments dynamically.
-
-3. **Diagnostic Sync**: It places a "Marker" in Steam's internal logs, allowing the system to extract specific game errors into the Global Log (`/var/log/steamos-diy.log`).
+> The `sdy` script is the "engine room" of the SteamMachine-DIY project.
+>
+> It is an intelligent wrapper designed to sit between Steam and your games, handling environment injection, per-game configurations, and advanced diagnostics without ever touching Steam's internal files.
 
 ---
 
-## 🛠️ 2. How to use it
+## 🚀 1. What exactly does it do?
 
-To enable the wrapper for a specific game in Steam:
+When you launch a game through `sdy`, the script performs three critical tasks:
 
-1. Right-click the game in your **Library** -> **Properties**.
-
-2. In the **Launch Options** field, enter:
-   ```bash
-   sdy %command%
-   ```
-That's it! From now on, sdy will manage that game's execution.
+1.  **Dynamic Profiling**: It identifies the game via its installation folder and loads the specific configuration file from `~/.config/steamos-diy/games/`.
+2.  **Command Injection**: It builds the final command line by adding "wagons" to the execution train (Prefixes and Arguments).
+3.  **Diagnostic Sync**: It places a "Marker" in Steam's internal logs, allowing the system to extract specific game errors into the Global Log (`/var/log/steamos-diy.log`).
 
 ---
 
-## ⚙️ 3. Configuration & Overrides
+## 🛠️ 2. How to use it (Activation)
 
-The wrapper uses a hierarchical configuration system. Settings are loaded from two places:
+To enable the wrapper for any game in Steam:
 
-| File | Scope | Purpose |
+1.  Right-click the game in your **Library** -> **Properties**.
+2.  In the **Launch Options** field, enter:
+    ```bash
+    sdy %command%
+    ```
+*That's it! From now on, `sdy` manages the entire lifecycle of that game.*
+
+---
+
+## ⚙️ 3. Configuration Hierarchy & Logic
+
+The system uses a "Cascading" load order. If a setting in the game-specific file conflicts with a global setting, **the game file always has the last word (Override).**
+
+| File | Scope | Analogy |
 | :--- | :--- | :--- |
-| `global.conf` | **All Games** | Global tweaks (e.g., always enable MangoHud). |
-| `<GameFolder>.conf` | **Specific Game** | Per-game fixes (e.g., FOV fixes, specific Proton versions). |
+| `global.conf` | **All Games** | The Safe Base (e.g., MangoHud everywhere). |
+| `<Folder_Name>.conf` | **Specific Game** | The Custom Touch (e.g., specific engine fixes). |
 
-### Configuration Variables
-Edit these files in `~/.config/steamos-diy/games/`:
+### 🚂 The Execution Train Anatomy
+The final command is assembled in this exact spatial order:
+`[Global Pre] + [Game Pre]` + **🚂 GAME.exe** + `[Global Args] + [Game Args]`
 
-* `GAME_PRE_COMMAND`: Commands to run **before** the game (e.g., `mangohud gamemoderun`).
-* `GAME_ARGS`: Arguments to append **after** the game executable (e.g., `-novid -high`).
+#### A. EXTRA TOOLS (`GAME_PRE_COMMAND`) - *The Equipment* 🎒
+External programs that "watch" or assist the game from the outside.
+* **Examples**: `mangohud` (FPS monitoring), `gamemoderun` (CPU optimization).
+* **Position**: Added to the **LEFT** of the executable.
+
+#### B. GAME OPTIONS (`GAME_ARGS`) - *The Instructions* 📝
+Commands sent directly to the game engine itself.
+* **Examples**: `-novid` (skip intros), `-vulkan` (force Vulkan renderer).
+* **Position**: Added to the **RIGHT** of the executable.
 
 > [!TIP]
-> **Auto-Generation**: You don't need to create these files manually! The first time you launch a game with `sdy %command%`, the wrapper will automatically create a template file named after the game folder.
+> **Auto-Generation**: You don't need to create files manually! The first time you launch a game with `sdy %command%`, the script will automatically generate a template ready for editing.
 
 ---
 
 ## 🔍 4. Diagnostic Integration
 The `sdy` wrapper is the source of the `[STEAM_ERR]` tags in your global log.
 
-It uses the **SDY Marker** logic:
-
-1. It marks the start of a session in `console-linux.txt`.
-
-2. If the game crashes, the system watchdog looks for that marker.
-
-3. Relevant errors are extracted and mirrored to `/var/log/steamos-diy.log` for easy debugging via the `sdy-steam` alias.
+1.  **SDY Marker**: The script writes `--- SDY_REATTIVO_START: [GameName] ---` into Steam's `console-linux.txt`.
+2.  **Watchdog**: If the game crashes, the system looks for that marker and mirrors everything that happened after it into the global log `/var/log/steamos-diy.log`.
+3.  **Real-time Debugging**: You can monitor logs instantly using the `sdy-log` alias in your terminal.
 
 ---
 
-## 📝 Example Configuration
+## 📝 Practical Configuration Example
 
-When a game is launched, a configuration file is generated. You can edit it to inject your custom logic:
-
-**File:** `~/.config/steamos-diy/games/YourGameFolderName.conf`
+This is how an auto-generated file looks after customization:
+**Path:** `~/.config/steamos-diy/games/Cyberpunk2077.conf`
 
 ```bash
-# Custom settings for this specific game folder
-export GAME_PRE_COMMAND="your_prefix_here"
-export GAME_ARGS="--your-arguments-here"
-```
+# Custom settings for Cyberpunk 2077
 
-[⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
+# 1. Equip the FPS monitor and optimize CPU (The Equipment)
+export GAME_PRE_COMMAND="mangohud gamemoderun"
+
+# 2. Tell the engine to skip the intro logos (The Instructions)
+export GAME_ARGS="-novid"
