@@ -1,6 +1,7 @@
 [![Version](https://img.shields.io/badge/Version-1.0.0-green.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Logic](https://img.shields.io/badge/Logic-SSOTH%20Driven-blue.svg)](#)
-[![Complexity](https://img.shields.io/badge/Complexity-KISS%20Design-orange.svg)](#)
+
 
 This page provides a practical guide to the SteamMachine-DIY configuration system. It explains how to use the Global Config for system-wide behavior and Per-Game Overrides to fine-tune your gaming experience.
 
@@ -230,3 +231,6 @@ Inside the Control Center, you don't need to remember the syntax. Every configur
 > All configuration templates and active files are centrally managed within the GUI. For a full walkthrough on how to use the editor and the dry-run feature, check out the:
 >
 > 🔍 **[SteamMachine-DIY Control Center Guide](https://github.com/dlucca1986/SteamMachine-DIY/wiki/SteamMachine%E2%80%90DIY-Control-Center)**
+
+---
+[⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
