@@ -62,5 +62,12 @@ This ensures that the **Dry Run** simulation is 100% accurate compared to what w
 
 ## 📊 Troubleshooting Workflow
 
+| Goal | Recommended Action |
+| :--- | :--- |
+| **Debug a Crash** | Open **Session Logs** and look for red `ERROR `tags. |
+| **Verify Resolution** | Use **Dry Run** in the Global Config tab and check the generated command. |
+| **Add a Game Profile** | Launch the game once, then use **Target Last Game** in the Overrides tab. |
+
+
 ---
 [⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
