@@ -1,8 +1,8 @@
 # 🚀 Steamos-Session-Launch (SSOTH Engine)
 
-[![Version](https://img.shields.io/badge/Version-1.0.0-blue.svg)](#)
-[![Logic](https://img.shields.io/badge/Logic-Atomic%20Switching-green.svg)](#)
-[![Environment](https://img.shields.io/badge/Environment-Zero--DM-orange.svg)](#)
+[![Version](https://img.shields.io/badge/Version-1.0.0-green.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Drivers](https://img.shields.io/badge/Drivers-Full%20Open--Source-orange.svg)](#)
 
 The `steamos-session-launch` is the intelligent supervisor of the entire system. It operates as a **Persistent Session Loop**, prioritizing the **Single Source of Truth (SSOTH)** architecture. It ensures seamless, flicker-free transitions in a **Zero-DM** (Display Manager-less) environment directly from TTY1.
 
