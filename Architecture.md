@@ -15,14 +15,14 @@ Everything is centralized. This file is the **Single Source of Truth**.
 * **KISS Design**: It uses standard shell exports, making it compatible with any script or binary in the project.
 
 ### 2. The Atomic Session Loop (SSOTH-Launcher)
-Robust shell-based **Session Manager**.
+A robust shell-based **Session Manager** that replaces complex service managers.
 * **The "While True" Loop**: A persistent launcher monitors the `next_session` state. When one session (Steam or Plasma) ends, it immediately evaluates the next target.
 * **Atomic Transitions**: Session switching uses the `tmp + mv` technique. This ensures that even a sudden power loss during a "Switch to Desktop" won't leave the system in an undefined state.
 * **Visual Handover**: The `ssoth_banner` function provides professional TTY1 feedback, clearing the screen and showing a clean ASCII UI between transitions.
 
 ### 3. FHS-Compliant "Shim" Layer
 We follow the **Filesystem Hierarchy Standard** to mimic the SteamOS structure using a clean symlink system.
-* **Steam Deception**: We map expected SteamOS paths (like `/usr/bin/jupiter-biosupdate`) to our agnostic helpers in `/usr/local/bin/`.
+* **Steam Deception**: We map expected SteamOS paths to our agnostic helpers in `/usr/local/bin/`.
 * **Zero Pollution**: The system remains "vanilla" Arch. Deleting the symlinks and the master config effectively removes the overlay.
 
 ---
@@ -47,24 +47,23 @@ Steam expects specific binaries to exist. We provide them via symlinks to our ag
 
 | Binary Path (Steam Expects) | Target (Our Agnostic Logic) | Purpose |
 | :--- | :--- | :--- |
-| `/usr/bin/steamos-session-select` | `/usr/local/bin/steamos-session-select` | Manages the transition between Steam and Plasma Desktop. |
-| `/usr/bin/steamos-update` | `/usr/local/bin/steamos-helpers/steamos-update` | Informs Steam that the system is up to date (handled via pacman). |
-| `/usr/bin/jupiter-biosupdate` | `/usr/local/bin/steamos-helpers/jupiter-biosupdate` | Handles update channel selection (Beta/Main/Stable). |
-| `/usr/bin/steamos-set-timezone` | `/usr/local/bin/steamos-helpers/steamos-set-timezone` | Silently exits to prevent BIOS update loops on DIY hardware. |
+| `/usr/bin/steamos-session-select` | `/usr/local/bin/steamos-session-select` | Manages the transition between Steam and Plasma. |
+| `/usr/bin/steamos-update` | `/usr/local/bin/steamos-helpers/steamos-update` | Informs Steam that the system is up to date. |
+| `/usr/bin/jupiter-biosupdate` | `/usr/local/bin/steamos-helpers/jupiter-biosupdate` | Prevents BIOS update errors on non-Valve hardware. |
+| `/usr/bin/steamos-set-timezone` | `/usr/local/bin/steamos-helpers/steamos-set-timezone` | Handles timezone synchronization with the UI. |
 
 ---
 
 ### 🛡️ Privileged Polkit Helpers
-Certain Steam UI functions expect specific scripts in the `steamos-polkit-helpers` subfolder to handle operations that require elevated privileges.
+Certain Steam UI functions expect specific scripts in the `steamos-polkit-helpers` subfolder.
 
-|Path in `/usr/bin/steamos-polkit-helpers/` | Logic Description |
+| Path in `/usr/bin/steamos-polkit-helpers/` | Logic Description |
 | :--- | :--- |
 | `steamos-set-timezone` | Maps UI timezone changes to the system `timedatectl`. |
 | `jupiter-biosupdate` | Proxy shim to prevent hardware-specific BIOS errors. |
 | `steamos-update` | Proxy shim to ensure the "System Update" button doesn't hang. |
 
-💡 Implementation Note
-This structure ensures that the Steam UI remains fully responsive. Without these shims, the "System" menu in the Steam Deck UI might display "Checking for updates..." infinitely or disable the timezone selection.
+> **💡 Implementation Note:** This structure ensures that the Steam UI remains fully responsive. Without these shims, the "System" menu might display "Checking for updates..." infinitely.
 
 ---
 
@@ -79,18 +78,53 @@ The launcher implements a sophisticated mapping engine:
 ### 🚀 The `sdy` Discovery Engine
 An intelligent proxy for Steam games that avoids "Hardcoded" paths.
 * **Recursive Search**: It climbs up to 3 directory levels to find a `.conf` file based on either the executable name or the parent folder name.
-* **Environment Injection**: It sources the configuration files directly into the execution shell, allowing for complex environment variable setups per-game.
+* **Environment Injection**: It sources the configuration files directly into the execution shell, allowing for complex per-game setups.
 
 ---
 
 ## 🔄 The SSOTH Boot Flow
 
-1. **Firmware (UEFI/BIOS) ➔ Bootloader (GRUB** or **systemd-boot**).
-2. **Kernel Init (Early KMS)** ➔ Graphics drivers (AMD/Intel/NVK) are loaded early in the initramfs to ensure a flicker-free transition.
-3. **TTY1 Autologin** ➔ `agetty` logs in the `CONSOLE_USER` automatically.
-4. **Profile Trigger** ➔ `~/.bash_profile` (or `~/.zprofile`) detects TTY1 and executes `steamos-session-launch`.
+1. **Firmware (UEFI/BIOS)** ➔ **Bootloader** (GRUB or systemd-boot).
+2. **Kernel Init (Early KMS)** ➔ Graphics drivers load early in the initramfs for a flicker-free transition.
+3. **TTY1 Autologin** ➔ `agetty` logs in the `CONSOLE_USER` automatically without a DM.
+4. **Profile Trigger** ➔ `~/.bash_profile` detects TTY1 and executes `steamos-session-launch`.
 5. **Master Config Load** ➔ Launcher sources `/etc/default/steamos-diy`.
-6. **Session Loop** ➔ Launcher reads `next_session` and starts the requested environment (Steam or Plasma).
+6. **Session Loop** ➔ Launcher reads `next_session` and starts Steam or Plasma.
+
+---
+
+## 💡 Tech Tip: Early KMS (Kernel Mode Setting)
+To achieve a professional "Console-like" experience and avoid monitor flickering, your graphics drivers should load as early as possible.
+
+#### **Method A: For Systems using `mkinitcpio` (Standard Arch)**
+Edit `/etc/mkinitcpio.conf`:
+
+```bash
+sudo nano /etc/mkinitcpio.conf
+```
+
+and add your driver to the `MODULES` array:
+
+* **AMD**: `MODULES=(amdgpu)` | **Intel**: `MODULES=(i915)` | **NVIDIA (NVK)**: `MODULES=(nouveau)`
+
+*Then run: `sudo mkinitcpio -P`*
+
+#### **Method B: For Systems using `dracut` (EndeavourOS Default)**
+Create `/etc/dracut.conf.d/kms.conf`:
+
+```bash
+sudo nano /etc/dracut.conf.d/kms.conf
+```
+and add:
+
+```bash
+#force_drivers+=" amdgpu "    # For AMD
+# force_drivers+=" i915 "     # For Intel
+# force_drivers+=" nouveau "  # For NVIDIA (NVK)
+```
+(Uncomment only the one relevant to your hardware)
+
+Then run: `sudo dracut-rebuild `(or `sudo reinstall-kernels` on EndeavourOS)
 
 ---
 
