@@ -69,16 +69,30 @@ Certain Steam UI functions expect specific scripts in the `steamos-polkit-helper
 
 ## 🛠️ The Core Logic Components
 
-### 🔄 Dynamic Gamescope Mapping
-The launcher implements a sophisticated mapping engine:
-1. It reads the user config via `grep '^GS_'`.
-2. It strips the `GS_` prefix and converts underscores to hyphens (e.g., `GS_MAX_SCALE` -> `--max-scale`).
-3. It builds the `gamescope` command string dynamically before execution.
+### 🔄 Dynamic Gamescope Mapping (DGM)
+The launcher implements a sophisticated mapping engine that bridges the gap between simple shell variables and complex compositor flags:
+1. **Extraction**: It parses the user config, isolating variables starting with `GS_`.
+2. **Translation**: It strips the prefix and converts underscores into hyphens (e.g., `GS_max_scale` ➔ `--max-scale`).
+3. **Execution**: It assembles the final `gamescope` command string dynamically.
+
+> [!TIP]
+> **Master the GS_ Prefix:** To learn how to customize your resolution, filters, and performance flags, check out the:
+>
+> 🔍 **[Dynamic Gamescope Mapping Guide](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Dynamic-Gamescope-Mapping)**
+
+---
 
 ### 🚀 The `sdy` Discovery Engine
-An intelligent proxy for Steam games that avoids "Hardcoded" paths.
+An intelligent proxy for Steam games that eliminates the need for hardcoded launch options through a recursive discovery logic.
 * **Recursive Search**: It climbs up to 3 directory levels to find a `.conf` file based on either the executable name or the parent folder name.
-* **Environment Injection**: It sources the configuration files directly into the execution shell, allowing for complex per-game setups.
+* **Environment Injection**: It sources game-specific profiles directly into the execution shell, allowing for tailored wrappers (MangoHud, GameMode, etc.).
+
+
+
+> [!TIP]
+> **Fine-tune your Games:** For detailed instructions on creating per-game overrides and using the discovery engine, see:
+>
+> 🔍 **[Universal Game Wrapper (sdy) Guide](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Universal-Game-Wrapper-(sdy))**
 
 ---
 
