@@ -40,18 +40,31 @@ We follow the **Filesystem Hierarchy Standard** to mimic the SteamOS structure u
 | `/usr/local/bin/sdy` | **Discovery** | The Universal Game Wrapper (Discovery Engine). |
 | `/usr/local/bin/steamos-diy-control` | **Control Center** | PyQt6 Dashboard for SteamOS-DIY. |
 
-
-
+---
 
 ### 🔗 Main Application Symlinks (The Compatibility Layer)
 Steam expects specific binaries to exist. We provide them via symlinks to our agnostic logic.
 
 | Binary Path (Steam Expects) | Target (Our Agnostic Logic) | Purpose |
 | :--- | :--- | :--- |
-| `/usr/bin/steamos-session-select` | `/usr/local/bin/steamos-session-select` |
-| `/usr/bin/steamos-update` | `/usr/local/bin/steamos-helpers/steamos-update` |
-| `/usr/bin/jupiter-biosupdate` | `/usr/local/bin/steamos-helpers/jupiter-biosupdate` |
-| `/usr/bin/steamos-set-timezone` | `/usr/local/bin/steamos-helpers/steamos-set-timezone` |
+| `/usr/bin/steamos-session-select` | `/usr/local/bin/steamos-session-select` | Manages the transition between Steam and Plasma Desktop. |
+| `/usr/bin/steamos-update` | `/usr/local/bin/steamos-helpers/steamos-update` | Informs Steam that the system is up to date (handled via pacman). |
+| `/usr/bin/jupiter-biosupdate` | `/usr/local/bin/steamos-helpers/jupiter-biosupdate` | Handles update channel selection (Beta/Main/Stable). |
+| `/usr/bin/steamos-set-timezone` | `/usr/local/bin/steamos-helpers/steamos-set-timezone` | Silently exits to prevent BIOS update loops on DIY hardware. |
+
+---
+
+### 🛡️ Privileged Polkit Helpers
+Certain Steam UI functions expect specific scripts in the `steamos-polkit-helpers` subfolder to handle operations that require elevated privileges.
+
+|Path in `/usr/bin/steamos-polkit-helpers/` | Logic Description |
+| :--- | :--- |
+| `steamos-set-timezone` | Maps UI timezone changes to the system `timedatectl`. |
+| `jupiter-biosupdate` | Proxy shim to prevent hardware-specific BIOS errors. |
+| `steamos-update` | Proxy shim to ensure the "System Update" button doesn't hang. |
+
+💡 Implementation Note
+This structure ensures that the Steam UI remains fully responsive. Without these shims, the "System" menu in the Steam Deck UI might display "Checking for updates..." infinitely or disable the timezone selection.
 
 ---
 
@@ -72,11 +85,12 @@ An intelligent proxy for Steam games that avoids "Hardcoded" paths.
 
 ## 🔄 The SSOTH Boot Flow
 
-1. **BIOS/UEFI** ➔ **GRUB/Arch Linux** (GPU drivers load via Early KMS).
-2. **TTY1 Autologin** ➔ `agetty` logs in the `CONSOLE_USER` automatically.
-3. **Profile Trigger** ➔ `~/.bash_profile` detects TTY1 and executes `steamos-session-launch`.
-4. **Master Config Load** ➔ Launcher sources `/etc/default/steamos-diy`.
-5. **Session Loop** ➔ Launcher reads `next_session` and starts the requested environment (Steam or Plasma).
+1. **Firmware (UEFI/BIOS) ➔ Bootloader (GRUB** or **systemd-boot**).
+2. **Kernel Init (Early KMS)** ➔ Graphics drivers (AMD/Intel/NVK) are loaded early in the initramfs to ensure a flicker-free transition.
+3. **TTY1 Autologin** ➔ `agetty` logs in the `CONSOLE_USER` automatically.
+4. **Profile Trigger** ➔ `~/.bash_profile` (or `~/.zprofile`) detects TTY1 and executes `steamos-session-launch`.
+5. **Master Config Load** ➔ Launcher sources `/etc/default/steamos-diy`.
+6. **Session Loop** ➔ Launcher reads `next_session` and starts the requested environment (Steam or Plasma).
 
 ---
 
