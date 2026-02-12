@@ -189,3 +189,44 @@ GAME_EXTRA_ARGS=""
 
 # --- END OF EXAMPLES ---
 ```
+
+---
+
+## 🚀 Future-Proof & Extensible Design
+
+The power of the **DGM (Dynamic Gamescope Mapping)** engine lies in its ability to adapt without changing a single line of script code. 
+
+### 📚 Based on `gamescope --help`
+Every single option available in the official `gamescope` binary is supported by SteamMachine-DIY. The launcher doesn't have a list of "allowed" flags; instead, it dynamically interprets anything you write in the config.
+
+### 🆕 How to add New/Future Options
+
+If a new version of Gamescope introduces a feature, you can implement it yourself instantly without waiting for a project update:
+
+1. **Check the Flag**: Run `gamescope --help` in a terminal to see the new flag name.
+2. **Map the Variable**: Create a new entry in your config using the `GS_` prefix and replacing any hyphens with underscores.
+    * **Example (Flag/Switch)**: If the flag is `--new-feature`, add `GS_new_feature=1` to your config.
+    * **Example (Value/Argument)**: If the flag is `--new-feature`, add `GS_new_feature="value"` to your config.
+3. **Automatic Recognition**: At the next boot, the launcher will automatically detect `GS_new_feature`, convert it back to `--new-feature`, and inject it into the session.
+
+> [!IMPORTANT]
+> This makes SteamMachine-DIY **indestructible** against Gamescope updates.
+> As long as you follow the `GS_` naming convention (replacing hyphens with underscores), any future parameter will work out-of-the-box.
+
+---
+
+## 🛠️ Management via Control Center
+
+Managing configuration files manually is supported, but the **SteamMachine-DIY Control Center** provides a much more intuitive experience.
+
+### 💡 The Template System (.example)
+Inside the Control Center, you don't need to remember the syntax. Every configuration tab includes a **Template View**:
+* **Dynamic Recovery**: You can view the original `.example` files directly next to your active configuration.
+* **One-Click Edit**: Modify your `GS_` variables and `sdy` overrides with real-time **Syntax Highlighting**.
+* **Dry Run**: Test your changes immediately to see how they translate into Gamescope flags before applying them.
+
+> [!TIP]
+> **Don't struggle with manual file paths!**
+> All configuration templates and active files are centrally managed within the GUI. For a full walkthrough on how to use the editor and the dry-run feature, check out the:
+>
+> 🔍 **[SteamMachine-DIY Control Center Guide](https://github.com/dlucca1986/SteamMachine-DIY/wiki/SteamMachine%E2%80%90DIY-Control-Center)**
