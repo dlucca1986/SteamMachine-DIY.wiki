@@ -34,12 +34,11 @@ ExecStart=-/sbin/agetty --skip-login --nonewline --noissue --autologin [USERNAME
 ---
 
 ## 🚀 2. The Bash Profile Trigger
-Once the user is logged in automatically, we need a way to start the Steam session. We use the `~/.bash_profile` as our Entry Point.
+Once the user is logged in automatically, we need a way to start the Steam session. We use the `~/.bash_profile` as our **Entry Point**.
 
-Logic implemented in ~/.bash_profile:
+**Logic implemented** in `~/.bash_profile`:
 
-```
-# Check if we are on TTY1 (and not in an SSH session or Terminal)
+```ini
 if [[ -z $DISPLAY && $(tty) == /dev/tty1 ]]; then
     # Source the Master Config (SSOTH)
     source /etc/default/steamos-diy
@@ -49,35 +48,35 @@ if [[ -z $DISPLAY && $(tty) == /dev/tty1 ]]; then
 fi
 ```
 
-Why this is superior to a Display Manager:
-Zero Resource Waste: No background X11/Wayland sessions are running before you start the game.
+**Why this is superior to a Display Manager**:
 
-Direct GPU Access: Gamescope gets exclusive control over the TTY, reducing input lag and potential crashes.
+* **Zero Resource Waste**: No background X11/Wayland sessions are running before you start the game.
 
-Immersive Experience: The user never sees a "Linux Desktop" unless they explicitly choose to switch to it.
+* **Direct GPU Access**: Gamescope gets exclusive control over the TTY, reducing input lag and potential crashes.
 
----
-
-🔄 3. The Handover Workflow
-Boot: The Linux kernel starts and loads drivers (Early KMS).
-
-Autologin: agetty logs you in on TTY1 without asking for credentials.
-
-Detection: Your shell profile sees you are on TTY1 and realizes you aren't in a GUI yet.
-
-Execution: The steamos-session-launch takes over and starts the Gamescope loop.
+* **Immersive Experience**: The user never sees a "Linux Desktop" unless they explicitly choose to switch to it.
 
 ---
 
-🛡️ Security Note
-Since this is a gaming console environment, Autologin is enabled for convenience. However:
+## 🔄 3. The Handover Workflow
+* **Boot**: The Linux kernel starts and loads drivers (Early KMS).
 
-The autologin is restricted to TTY1.
+* **Autologin**: `agetty` logs you in on TTY1 without asking for credentials.
 
-Physical access to the machine is required.
+* **Detection**: Your shell profile sees you are on TTY1 and realizes you aren't in a GUI yet.
 
-Remote access (SSH) still requires standard password/key authentication.
+* **Execution**: The `steamos-session-launch` takes over and starts the Gamescope loop.
+
+---
+
+## 🛡️ Security Note
+Since this is a gaming console environment, **Autologin** is enabled for convenience. However:
+
+* The autologin is **restricted to TTY1**.
+
+* Physical access to the machine is required.
+
+* Remote access (SSH) still requires standard password/key authentication.
 
 ---
 [⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
-
