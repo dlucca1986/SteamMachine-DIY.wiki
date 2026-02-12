@@ -1,0 +1,54 @@
+# 🛰️ sdy: The Universal Game Wrapper & Discovery Engine
+
+[![Version](https://img.shields.io/badge/Version-1.0.0-blue.svg)](#)
+[![Logic](https://img.shields.io/badge/Logic-Recursive%20Discovery-orange.svg)](#)
+[![Scope](https://img.shields.io/badge/Scope-Per--Game%20Profiling-green.svg)](#)
+
+The `sdy` binary is a sophisticated **proxy wrapper** designed to intercept game launches and inject custom environments dynamically. It eliminates the need for hardcoded launch options in Steam by automatically discovering configuration profiles based on the game's file structure and folder hierarchy.
+
+---
+
+## 🧠 Core Philosophy: "Zero-Touch" Configuration
+
+In a standard DIY Steam Machine, customizing launch options (like MangoHud, GameMode, or specific Proton flags) for hundreds of games is a maintenance nightmare. `sdy` solves this by implementing an **Ancestry-Based Discovery** logic. Instead of the user manually linking a config, `sdy` "climbs" the directory tree to identify the game and apply the correct profile.
+
+---
+
+## 🛠️ Technical Workflow
+
+
+
+### 1. The Discovery Loop (Climbing Logic)
+When a game is launched via Steam, `sdy` intercepts the call, identifies the executable's path, and starts an upward search (up to 3 directory levels). It looks for a `.conf` file in `${GAMES_CONF_DIR}` that matches:
+1.  **The Executable Name**: e.g., `Cyberpunk2077.conf`.
+2.  **The Parent Folder Name**: Crucial for games with generic launchers like `start.exe` or `run.sh`. It will resolve `TheWitcher3.conf` by looking at the directory name containing the binary.
+
+### 2. Intelligent Identification & Noise Filtering
+The engine is designed to ignore generic "noise" folders. If the search hits directories like `bin`, `x64`, `dist`, or `common`, it discards them and continues climbing until it finds a unique **Game ID**. This ensures that configurations are tied to the game title, not the technical subfolder.
+
+### 3. Hierarchical Override System
+`sdy` applies settings in a cascading priority (similar to CSS):
+* **Level 1: System Defaults**: Loads the SSOTH Master Config (`/etc/default/steamos-diy`).
+* **Level 2: Global User Defaults**: Loads `~/.config/steamOs/config` (e.g., globally enabling `gamemoderun`).
+* **Level 3: Game-Specific Profile**: If a specific `.conf` is found, it is sourced last, allowing per-game overrides of wrappers or arguments.
+
+---
+
+## 📂 Variable Mapping
+
+| Variable | Function | Example Usage |
+| :--- | :--- | :--- |
+| `GAME_WRAPPER` | Prefixes the execution command. | `gamemoderun mangohud` |
+| `GAME_EXTRA_ARGS`| Appends flags to the end of the command. | `-skipintro -vulkan` |
+| `GAME_ID` | The identified name of the game for logging. | `ELDEN RING` |
+
+---
+
+## 🔍 Code Logic Deep-Dive
+
+### **Atomic Argument Reconstruction**
+To ensure 100% compatibility with complex Steam/Proton arguments, `sdy` reconstructs the command line array using shell expansion:
+```bash
+# Separates the wrapper, the original arguments, and the extra SSOTH flags
+set -- "${@:1:$#-1}" "$REAL_PATH"
+exec $FINAL_PRE "$@" $
