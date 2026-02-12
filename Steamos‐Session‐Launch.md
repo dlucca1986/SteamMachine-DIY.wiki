@@ -1,41 +1,61 @@
-# 🚀 Steamos-Session-Launch
+# 🚀 Steamos-Session-Launch (SSOTH Engine)
 
-> The `steamos-session-launch` is the intelligent supervisor of the entire system.
->
-> It operates as a **Persistent Session Loop**, prioritizing the **Single Source of Truth (SSOTH)** architecture. It ensures seamless, flicker-free transitions in a **Zero-DM** (Display Manager-less) environment directly from TTY1.
+[![Version](https://img.shields.io/badge/Version-1.0.0-blue.svg)](#)
+[![Logic](https://img.shields.io/badge/Logic-Atomic%20Switching-green.svg)](#)
+[![Environment](https://img.shields.io/badge/Environment-Zero--DM-orange.svg)](#)
+
+The `steamos-session-launch` is the intelligent supervisor of the entire system. It operates as a **Persistent Session Loop**, prioritizing the **Single Source of Truth (SSOTH)** architecture. It ensures seamless, flicker-free transitions in a **Zero-DM** (Display Manager-less) environment directly from TTY1.
 
 ---
 
-## 🏗️ Technical Workflow
+## 🏗️ Deep Technical Architecture
 
-### 1. Master Initialization
-The launcher starts by sourcing the **Global Master** `Config at /etc/default/steamos-diy`. Instead of relying on hardcoded paths, it dynamically builds the environment based on the `CONSOLE_USER` and `USER_ID`. This allows the same script to run on any Arch installation while maintaining a centralized logging and configuration structure.
 
-### 2. Dynamic Gamescope Mapping (DGM)
-One of the core innovations in this version is the Reflective Parser. The launcher no longer requires manual editing of command-line arguments.
 
-* **Variable Detection**: It scans `~/.config/steamOs/config` for any variable starting with `GS_`.
+### 1. SSOTH Master Initialization
+The launcher relies on the **Single Source of Truth** (`/etc/default/steamos-diy`). Upon startup, it imports system-wide variables that define:
+* **Identity**: `CONSOLE_USER` and `USER_ID` (to handle permissions and paths without hardcoding).
+* **Environment**: Global log paths and session state file locations.
+* **Resilience**: The script will refuse to start if the master config is missing, preventing "undefined state" boots.
 
-* **Automatic Translation**: It converts shell variables into Gamescope flags (e.g., `GS_WINE_FULLSCREEN=1` becomes `--wine-fullscreen`).
+### 2. Dynamic Gamescope Mapping (DGM) Engine
+The script uses a **Reflective Variable Parser** to build the Gamescope command dynamically from `~/.config/steamOs/config`.
 
-* **Clean Logic**: This allows users to toggle HDR, FSR, or refresh rates globally just by editing a simple config file.
+#### **The Transformation Logic**
+The script iterates through every variable in the user config starting with `GS_` and applies the following rules:
+* **Lowercase Conversion**: All variable names are converted to lowercase.
+* **Underscore to Hyphen**: Underscores (`_`) are translated to hyphens (`-`) to match Gamescope's native argument syntax (e.g., `GS_MAX_SCALE` ➔ `--max-scale`).
+* **Type Handling**:
+    * **Booleans (`=1`)**: Translated to a standalone flag (e.g., `GS_WINE_FULLSCREEN=1` ➔ `--wine-fullscreen`).
+    * **Values**: Translated to a flag followed by its value (e.g., `GS_R=144` ➔ `-r 144`).
 
-### 3. Atomic State Switching
-To guarantee system integrity, the launcher manages the `next_session` state using **Atomic Writes**.
+> **Technical Note**: The use of `eval` for the final `LAUNCH_CMD` ensures that the dynamically constructed string of arguments is parsed correctly by the shell as individual parameters, preventing quote-nesting errors.
 
-* **Corruption Proof**: By writing to a `.tmp` file and using the `mv` command (an atomic operation in Linux), we ensure that even a sudden power loss exactly during a session switch will never result in a corrupted or empty state file.
+### 3. Atomic State Switching & Persistence
+The launcher uses a fail-safe mechanism to manage session state:
+* **The "Next Session" Logic**: It reads from `${NEXT_SESSION_FILE}`. If the file is missing or corrupted, it defaults to `steam`.
+* **Atomic Writes**: By using `echo ... > file.tmp && mv file.tmp file`, the script guarantees that the filesystem operation is atomic. This prevents file corruption if a power loss occurs during a session switch.
 
-### 4. The 5-Second Watchdog (Crash Recovery)
-To prevent "boot loops" or black screens, the launcher monitors the session duration:
+---
 
-* **The Threshold**: If Gamescope/Steam exits in **less than 5 seconds**.
+## 🔄 Session Lifecycle Logic
 
-* **Recovery**: It identifies a Critical Crash, logs the event, and triggers a visual recovery banner (`ssoth_banner "CRASH"`) before attempting a safe restart or fallback.
+The launcher manages what happens **after** a session ends, creating a controlled loop and handling **Session Persistence**:
+
+### **Gaming Mode (Steam)**
+1. Launches Steam via Gamescope using the DGM-assembled flags.
+2. Upon a clean exit of Steam, the launcher **updates the state to `desktop`** and restarts the loop.
+3. This creates the seamless "Exit to Desktop" flow as seen in SteamOS.
+
+### **Desktop Mode (Plasma)**
+1. Injects `PLASMA_ENV` variables and launches the Wayland session.
+2. The script remains "idle" (waiting) as long as the Desktop environment is active.
+3. **If you Logout**: The session ends normally, the script updates the state to `steam`, and the loop brings you back to Gaming Mode instantly.
+4. **If you Reboot/Shutdown**: The system terminates the processes before the script can update the state file. Consequently, upon the next boot, the system returns to the **last active session** (Sticky Session persistence).
 
 ---
 
 ## 📂 Configuration Mapping (DGM Examples)
-Settings defined in `~/.config/steamOs/config` are automatically mapped to Gamescope:
 
 | User Variable | Gamescope Flag | Description |
 | :--- | :--- | :--- |
@@ -46,17 +66,23 @@ Settings defined in `~/.config/steamOs/config` are automatically mapped to Games
 
 ---
 
-## 📊 Logging & Diagnostics
-All session activity is captured in `~/.config/steamOs/session.log.` The launcher provides detailed lifecycle tags:
-
-* `[LAUNCHER]`: General loop activity and identity sourcing.
-
-* `[CONFIG]`: Logs the outcome of the DGM parser and config sourcing.
-
-* `[EXECUTION]`: Displays the final assembled Gamescope command line.
-
-* `[CRASH DETECTED]`: Logs watchdog triggers when a session terminates prematurely.
+## 🛡️ The Watchdog & Crash Recovery
+The launcher acts as a **Process Supervisor**:
+* **Duration Monitoring**: It records the unix timestamp before launching a session.
+* **The 5-Second Rule**: If the session terminates in less than 5 seconds, it is flagged as a crash.
+* **Visual Feedback**: Instead of a blinking cursor, `ssoth_banner` is triggered with a `CRASH` status, giving the user clear visual feedback that the system is attempting recovery.
 
 ---
 
+## 📊 Logging & Diagnostics
+Both `stdout` and `stderr` are redirected to the centralized log: `~/.config/steamOs/session.log`.
+
+| Tag | Purpose |
+| :--- | :--- |
+| `[LAUNCHER]` | General loop activity and identity sourcing. |
+| `[CONFIG]` | Logs the outcome of the DGM parser. |
+| `[EXECUTION]` | Displays the final assembled Gamescope command line. |
+| `[CRASH DETECTED]` | Logs watchdog triggers for premature exits. |
+
+---
 ⬅️ [Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
