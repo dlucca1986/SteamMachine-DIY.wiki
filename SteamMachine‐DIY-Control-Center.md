@@ -23,7 +23,7 @@ The dashboard is designed to be a direct reflection of the **Single Source of Tr
 This tab manages the primary system-wide behavior located in `~/.config/steamOs/config`.
 * **Syntax Highlighting**: Features a custom-built highlighter that identifies `GS_` (Gamescope) variables in cyan and `GAME_` (Wrappers) in green.
 * **🔍 Dry Run (The Simulator)**: This is a critical debugging tool. It parses the current editor content and simulates the **DGM Engine** logic. It generates the final command line that *would* be executed and writes it to the logs, allowing you to verify flags (like HDR, Resolution, or Refresh Rates) safely.
-* **Template View**: Toggle between the active editor and the `.example` template to quickly recover default settings.
+* **Template View**: Toggle between the active editor and the `config.example` template to quickly read informations.
 
 ### 2. System Info & Maintenance
 Provides real-time hardware telemetry and critical system tools.
@@ -34,6 +34,7 @@ Provides real-time hardware telemetry and critical system tools.
 Direct management of the `sdy` discovery engine.
 * **🎯 Target Last Game**: This automation scans the system logs to identify the most recently launched game. If the game is unconfigured, it prompts the user to **auto-create** a new profile (`.conf`) based on a standardized template.
 * **Profile Editor**: Lists all identified game profiles in the `games/` directory for rapid editing and deployment of per-game wrappers (e.g., forcing MangoHud only for specific titles).
+Template View: Toggle between the active editor and the `game.example` template to quickly read informations.
 
 ### 4. Session Logs (Real-time Diagnostics)
 A built-in log viewer designed for rapid troubleshooting.
