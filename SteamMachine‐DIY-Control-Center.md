@@ -56,5 +56,11 @@ if key.startswith("GS_"):
     elif value != "0":
         dynamic_flags.append(f"{flag} {value}")
 ```
+This ensures that the **Dry Run** simulation is 100% accurate compared to what will actually happen at the next system boot.
+
+---
+
+## 📊 Troubleshooting Workflow
+
 ---
 [⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
