@@ -1,8 +1,8 @@
 # 📖 SteamMachine-DIY Control Center: User Manual
 
-[![Technology](https://img.shields.io/badge/UI-PyQt6-blue.svg)](#)
+[![Version](https://img.shields.io/badge/Version-1.0.0-green.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Function](https://img.shields.io/badge/Function-System%20Management-orange.svg)](#)
-[![Access](https://img.shields.io/badge/Access-Admin/User-green.svg)](#)
 
 This manual provides a meticulous breakdown of the **Control Center** (`steamos-diy-control`), a **PyQt6** tool,that provides a high-level interface to manage system configurations, hardware diagnostics, and game-specific profiles without ever needing to open a terminal.
 
