@@ -6,7 +6,7 @@ This page provides a practical guide to the SteamMachine-DIY configuration syste
 
 ---
 
-## 🌎 1. Global System Config
+## 🌎 Global System Config
 **Path:** `~/.config/steamOs/config`
 
 This is the heart of your customization. It uses the **GS_ (Gamescope)** prefix to inject parameters directly into the compositor.
@@ -22,7 +22,7 @@ The launcher automatically converts `GS_variable_name="value"` into `--variable-
 
 ---
 
-## 🎮 2. Universal Game Wrapper (sdy)
+## 🎮 Universal Game Wrapper (sdy)
 **Path:** `~/.config/steamOs/games/[GameName].conf`
 
 While the Global Config handles the "window", `sdy` handles the **execution**. If you want a specific game to use MangoHud or a different Proton argument, you create a file here.
