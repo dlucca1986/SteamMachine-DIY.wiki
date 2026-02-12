@@ -17,7 +17,7 @@ The installer performs a live audit of the PCI bus (`lspci`) to identify the GPU
 * **NVIDIA:** Detects if proprietary drivers are active (`lsmod | grep nvidia`) or suggests `vulkan-nouveau`.
 
 > [!IMPORTANT]
-> **Driver Protection Logic:** To prevent system corruption or "dependency hell," the installer **WILL NOT** install any open-source drivers if proprietary drivers (NVIDIA) or existing Vulkan implementations are already detected. It acts only as a fallback to ensure a working Gaming Mode.
+> **Driver Protection Logic:** To prevent system corruption or "dependency hell," the installer **WILL NOT** install any open-source drivers if proprietary drivers **(NVIDIA)** or existing Vulkan implementations are already detected. It acts only as a fallback to ensure a working Gaming Mode.
 
 ### 2. Dependency & Repository Management
 Ensures the system environment is "Gaming Ready" by installing the full stack:
@@ -48,7 +48,9 @@ A smart trigger is injected into your `~/.bash_profile`.
 The installer audits the system for active Display Managers (SDDM, GDM, LightDM, LXDM).
 
 > [!IMPORTANT]
-> **Compatibility Requirement:** You **MUST** disable your Display Manager to use SteamMachine-DIY. The Game Mode session relies on TTY1 autologin; if a Display Manager (like SDDM) is active, it will hijack the terminal, preventing Game Mode from launching.
+> **Compatibility Requirement:** You **MUST** disable your Display Manager to use SteamMachine-DIY.
+>
+> The Game Mode session relies on TTY1 autologin; if a Display Manager (like SDDM) is active, it will hijack the terminal, preventing Game Mode from launching.
 
 ### 7. TTY1 Autologin & Finalization
 Configures a systemd override for `getty@tty1` to enable **passwordless autologin** for your user. This allows the hardware to boot directly into the Steam Deck UI.
@@ -63,3 +65,6 @@ Configures a systemd override for `getty@tty1` to enable **passwordless autologi
 
 ## 🔄 Uninstallation
 The project includes a matching `uninstall.sh`. It uses **atomic block removal** to clean the `.bash_profile` (using the `BEGIN/END` tags) and restores the system to its original state.
+
+---
+[⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
