@@ -1,7 +1,6 @@
 [![Version](https://img.shields.io/badge/Version-1.0.0-green.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Drivers](https://img.shields.io/badge/Drivers-Full%20Open--Source-orange.svg)](#)
-
+[![Logic](https://img.shields.io/badge/Logic-Atomic%20State%20Control-green.svg)](#)
 ---
 
 ## 🧩 The Three Pillars of the SSOTH Architecture
