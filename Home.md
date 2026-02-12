@@ -18,9 +18,8 @@
 
 ### 🎮 Gaming & Compatibility
 * 🎮 **[Steamos-sesion-launch](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Steamos%E2%80%90Session%E2%80%90Launch)**: The core supervisor loop that orchestrates session transitions, dynamic Gamescope mapping, and atomic state persistence.
-* 🎮 **[Universal Game Wrapper (sdy)](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Universal-Game-Wrapper-(sdy))**: How the discovery engine works, climbing directory levels, and managing per-game `.conf` overrides.
-* 🚀 **[Compatibility Shims](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Compatibility-Shims)**: How we "trick" the Steam UI using `jupiter-biosupdate`, `steamos-update`, and `steamos-select-branch`.
 * ⚙️ **[Dynamic Gamescope Mapping](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Dynamic-Gamescope-Mapping)**: A guide on using the `GS_` prefix in your config to inject flags into the launcher.
+* 🎮 **[Universal Game Wrapper (sdy)](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Universal-Game-Wrapper-(sdy))**: How the discovery engine works, climbing directory levels, and managing per-game `.conf` overrides.
 
 ### 🛠️ Tools & Maintenance
 * 🛠️ **[SteamMachine-DIY Control Center](https://github.com/dlucca1986/SteamMachine-DIY/wiki/SteamMachine%E2%80%90DIY-Control-Center)**: Using the Python/PyQt6 companion app to manage settings and monitor real-time logs.
