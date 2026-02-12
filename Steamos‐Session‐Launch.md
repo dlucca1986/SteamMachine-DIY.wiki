@@ -1,16 +1,12 @@
-# 🚀 Steamos-Session-Launch (SSOTH Engine)
-
 [![Version](https://img.shields.io/badge/Version-1.0.0-green.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Drivers](https://img.shields.io/badge/Drivers-Full%20Open--Source-orange.svg)](#)
+[![Launcher](https://img.shields.io/badge/Launcher-Session%20Supervisor-blue.svg)](#)
 
-The `steamos-session-launch` is the intelligent supervisor of the entire system. It operates as a **Persistent Session Loop**, prioritizing the **Single Source of Truth (SSOTH)** architecture. It ensures seamless, flicker-free transitions in a **Zero-DM** (Display Manager-less) environment directly from TTY1.
+This page provides a detailed technical breakdown of the system supervisor.The `steamos-session-launch` is the intelligent heart of the project, operating as a **Persistent Session Loop** that ensures seamless, flicker-free transitions in a **Zero-DM** environment directly from TTY1.
 
 ---
 
 ## 🏗️ Deep Technical Architecture
-
-
 
 ### 1. SSOTH Master Initialization
 The launcher relies on the **Single Source of Truth** (`/etc/default/steamos-diy`). Upon startup, it imports system-wide variables that define:
