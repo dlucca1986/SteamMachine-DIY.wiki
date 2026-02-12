@@ -20,10 +20,10 @@ The script uses a **Reflective Variable Parser** to build the Gamescope command 
 #### **The Transformation Logic**
 The script iterates through every variable in the user config starting with `GS_` and applies the following rules:
 * **Lowercase Conversion**: All variable names are converted to lowercase.
-* **Underscore to Hyphen**: Underscores (`_`) are translated to hyphens (`-`) to match Gamescope's native argument syntax (e.g., `GS_MAX_SCALE` ➔ `--max-scale`).
+* **Underscore to Hyphen**: Underscores (`_`) are translated to hyphens (`-`) to match Gamescope's native argument syntax (e.g., `GS_max_scale` ➔ `--max-scale`).
 * **Type Handling**:
-    * **Booleans (`=1`)**: Translated to a standalone flag (e.g., `GS_WINE_FULLSCREEN=1` ➔ `--wine-fullscreen`).
-    * **Values**: Translated to a flag followed by its value (e.g., `GS_R=144` ➔ `-r 144`).
+    * **Booleans (`=1`)**: Translated to a standalone flag (e.g., `GS_wine_fullscreen=1` ➔ `--wine-fullscreen`).
+    * **Values**: Translated to a flag followed by its value (e.g., `GS_r=144` ➔ `-r 144`).
 
 > **Technical Note**: The use of `eval` for the final `LAUNCH_CMD` ensures that the dynamically constructed string of arguments is parsed correctly by the shell as individual parameters, preventing quote-nesting errors.
 
@@ -55,10 +55,15 @@ The launcher manages what happens **after** a session ends, creating a controlle
 
 | User Variable | Gamescope Flag | Description |
 | :--- | :--- | :--- |
-| `GS_UPSCALER=fsr` | `--upscaler fsr` | Enables AMD FidelityFX™ Super Resolution. |
-| `GS_FILTER_LINEAR=1` | `--filter-linear` | Forces linear filtering for the compositor. |
-| `GS_WINE_FULLSCREEN=1` | `--wine-fullscreen` | Optimizes window handling for Wine/Proton games. |
-| `GS_R="144"` | `-r 144` | Sets the target refresh rate for the display. |
+| `GS_upscaler=fsr` | `--upscaler fsr` | Enables AMD FidelityFX™ Super Resolution. |
+| `GS_filter_linear=1` | `--filter-linear` | Forces linear filtering for the compositor. |
+| `GS_wine_fullscreen=1` | `--wine-fullscreen` | Optimizes window handling for Wine/Proton games. |
+| `GS_r="144"` | `-r 144` | Sets the target refresh rate for the display. |
+
+> [!TIP]
+> **Master the GS_ Prefix:** To learn how to customize your resolution, filters, and performance flags, check out the:
+>
+> 🔍 **[Dynamic Gamescope Mapping Guide](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Dynamic-Gamescope-Mapping)**
 
 ---
 
