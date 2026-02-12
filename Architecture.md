@@ -1,8 +1,8 @@
 # 🏛️ Architecture
 
-> The core philosophy of **SteamMachine-DIY v1.0.0** is the **SSOTH (Single Source of Truth)**. 
->
-> It uses a centralized identity and an atomic session loop. This ensures the system remains lightweight, hardware-agnostic, and 100% manageable via simple shell environment variables.
+[![Version](https://img.shields.io/badge/Version-1.0.0-green.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Drivers](https://img.shields.io/badge/Drivers-Full%20Open--Source-orange.svg)](#)
 
 ---
 
@@ -33,18 +33,21 @@ We follow the **Filesystem Hierarchy Standard** to mimic the SteamOS structure u
 | Path | Type | Purpose |
 | :--- | :--- | :--- |
 | `/etc/default/steamos-diy` | **Master Config** | SSOTH: Identity, environment variables, and global paths. |
-| `/usr/local/bin/steamos-session-launch` | **Launcher** | The core loop manager and Gamescope orchestrator. |
-| `/usr/local/bin/sdy` | **Discovery** | The Universal Game Wrapper (Discovery Engine). |
 | `~/.config/steamOs/config` | **User Config** | Dynamic `GS_` mapping and user-specific overrides. |
 | `~/.config/steamOs/next_session` | **State File** | Stores the target for the next session (Atomic). |
+| `/usr/local/bin/steamos-session-launch` | **Launcher** | The core loop manager and Gamescope orchestrator. |
+| `/usr/local/bin/steamos-session-select` | **Dispatcher** | Trigger session switches between Steam and Desktop. |
+| `/usr/local/bin/sdy` | **Discovery** | The Universal Game Wrapper (Discovery Engine). |
+| `/usr/local/bin/steamos-diy-control` | **Control Center** | PyQt6 Dashboard for SteamOS-DIY. |
+
 
 
 
 ### 🔗 Main Application Symlinks (The Compatibility Layer)
 Steam expects specific binaries to exist. We provide them via symlinks to our agnostic logic.
 
-| Binary Path (Steam Expects) | Target (Our Agnostic Logic) |
-| :--- | :--- |
+| Binary Path (Steam Expects) | Target (Our Agnostic Logic) | Purpose |
+| :--- | :--- | :--- |
 | `/usr/bin/steamos-session-select` | `/usr/local/bin/steamos-session-select` |
 | `/usr/bin/steamos-update` | `/usr/local/bin/steamos-helpers/steamos-update` |
 | `/usr/bin/jupiter-biosupdate` | `/usr/local/bin/steamos-helpers/jupiter-biosupdate` |
