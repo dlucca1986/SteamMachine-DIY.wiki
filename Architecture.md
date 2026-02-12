@@ -34,7 +34,7 @@ We follow the **Filesystem Hierarchy Standard** to mimic the SteamOS structure u
 | :--- | :--- | :--- |
 | `/etc/default/steamos-diy` | **Master Config** | SSOTH: Identity, environment variables, and global paths. |
 | `~/.config/steamOs/config` | **User Config** | Dynamic `GS_` mapping and user-specific overrides. |
-| `~/.config/steamOs/backup` | **User Backup** | The default directory where backups are stored. |
+| `~/.config/steamOs/backups` | **User Backup** | The default directory where backups are stored. |
 | `~/.config/steamOs/next_session` | **State File** | Stores the target for the next session (Atomic). |
 | `/usr/local/bin/steamos-session-launch` | **Launcher** | The core loop manager and Gamescope orchestrator. |
 | `/usr/local/bin/steamos-session-select` | **Dispatcher** | Trigger session switches between Steam and Desktop. |
