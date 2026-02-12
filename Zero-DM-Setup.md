@@ -2,7 +2,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Performance](https://img.shields.io/badge/Performance-Zero%20Overhead-orange.svg)](#)
 
-> **This page explains how the system bypasses traditional Display Managers (like SDDM or GDM).** > By leveraging systemd overrides and shell profile triggers, we achieve a direct-to-GPU boot process that mimics the behavior of a dedicated gaming console.
+This page explains how the system bypasses traditional Display Managers (like SDDM or GDM). By leveraging systemd overrides and shell profile triggers, we achieve a direct-to-GPU boot process that mimics the behavior of a dedicated gaming console.
 
 ---
 
