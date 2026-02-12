@@ -1,0 +1,68 @@
+# 🏛️ Architecture (v1.0.0+)
+
+> The core philosophy of **SteamMachine-DIY v1.0.0** is the **SSOTH (Single Source of Truth)**. 
+>
+> It uses a centralized identity and an atomic session loop. This ensures the system remains lightweight, hardware-agnostic, and 100% manageable via simple shell environment variables.
+
+---
+
+## 🧩 The Three Pillars of the SSOTH Architecture
+
+### 1. The Master Global Config (`/etc/default/steamos-diy`)
+Everything is centralized. This file is the **Single Source of Truth**.
+* **Global Identity**: Defines the `CONSOLE_USER` and `USER_ID` that the entire system orbits around.
+* **Path Derivation**: All critical paths (Logs, Configs, Next-Session) are dynamically built from this file, ensuring the overlay works on any machine regardless of the username.
+* **KISS Design**: It uses standard shell exports, making it compatible with any script or binary in the project.
+
+### 2. The Atomic Session Loop (SSOTH-Launcher)
+We have replaced complex Systemd User Units with a robust, shell-based **Session Manager**.
+* **The "While True" Loop**: A persistent launcher monitors the `next_session` state. When one session (Steam or Plasma) ends, it immediately evaluates the next target.
+* **Atomic Transitions**: Session switching uses the `tmp + mv` technique. This ensures that even a sudden power loss during a "Switch to Desktop" won't leave the system in an undefined state.
+* **Visual Handover**: The `ssoth_banner` function provides professional TTY1 feedback, clearing the screen and showing a clean ASCII UI between transitions.
+
+### 3. FHS-Compliant "Shim" Layer
+We follow the **Filesystem Hierarchy Standard** to mimic the SteamOS structure using a clean symlink system.
+* **Steam Deception**: We map expected SteamOS paths (like `/usr/bin/jupiter-biosupdate`) to our agnostic helpers in `/usr/local/bin/`.
+* **Zero Pollution**: The system remains "vanilla" Arch. Deleting the symlinks and the master config effectively removes the overlay.
+
+---
+
+## 📂 File System Hierarchy & Logic
+
+### 📂 Core System Files
+| Path | Type | Purpose |
+| :--- | :--- | :--- |
+| `/etc/default/steamos-diy` | **Master Config** | SSOTH: Identity, environment variables, and global paths. |
+| `/usr/local/bin/steamos-session-launch` | **Launcher** | The core loop manager and Gamescope orchestrator. |
+| `/usr/local/bin/sdy` | **Discovery** | The Universal Game Wrapper (Discovery Engine). |
+| `~/.config/steamOs/config` | **User Config** | Dynamic `GS_` mapping and user-specific overrides. |
+| `~/.config/steamOs/next_session` | **State File** | Stores the target for the next session (Atomic). |
+
+
+
+### 🔗 Main Application Symlinks (The Compatibility Layer)
+Steam expects specific binaries to exist. We provide them via symlinks to our agnostic logic.
+
+| Binary Path (Steam Expects) | Target (Our Agnostic Logic) |
+| :--- | :--- |
+| `/usr/bin/steamos-session-select` | `/usr/local/bin/steamos-session-select` |
+| `/usr/bin/steamos-update` | `/usr/local/bin/steamos-helpers/steamos-update` |
+| `/usr/bin/jupiter-biosupdate` | `/usr/local/bin/steamos-helpers/jupiter-biosupdate` |
+| `/usr/bin/steamos-set-timezone` | `/usr/local/bin/steamos-helpers/steamos-set-timezone` |
+
+---
+
+## 🛠️ The Core Logic Components
+
+### 🔄 Dynamic Gamescope Mapping
+The launcher implements a sophisticated mapping engine:
+1. It reads the user config via `grep '^GS_'`.
+2. It strips the `GS_` prefix and converts underscores to hyphens (e.g., `GS_MAX_SCALE` -> `--max-scale`).
+3. It builds the `gamescope` command string dynamically before execution.
+
+### 🚀 The `sdy` Discovery Engine
+An intelligent proxy for Steam games that avoids "Hardcoded" paths.
+* **Recursive Search**: It climbs up to 3 directory levels to find a `.conf` file based on either the executable name or the parent folder name.
+* **Environment Injection**: It sources the configuration files directly into the execution shell, allowing for complex environment variable setups per-game.
+
+---
