@@ -1,8 +1,8 @@
-# 📖 User Guide (v1.0.0+)
+# 📖 User Guide
 
-> Welcome to the new era of **SteamMachine-DIY**.
->
-> Version 1.0.0 introduces the **SSOTH (Single Source of Truth)** architecture: a lean, hardware-agnostic, and atomic system designed for maximum stability on Arch Linux.
+[![Version](https://img.shields.io/badge/Version-1.0.0-green.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Drivers](https://img.shields.io/badge/Drivers-Full%20Open--Source-orange.svg)](#)
 
 ---
 
