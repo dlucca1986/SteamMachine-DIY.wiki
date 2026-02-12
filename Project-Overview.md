@@ -1,9 +1,10 @@
 # 📖 Project Overview
 
-
 [![Version](https://img.shields.io/badge/Version-1.0.0-green.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Drivers](https://img.shields.io/badge/Drivers-Full%20Open--Source-orange.svg)](#)
+
+> **SteamMachine-DIY** is a system overlay for Arch Linux based on the **SSOTH** (Single Source of Truth) architecture. The goal is to replicate the SteamOS console experience while keeping the system clean, hardware-agnostic, and high-performing.
 
 ---
 
@@ -14,80 +15,72 @@
     * **AMD**: RADV (Mesa)
     * **Intel**: ANV (Mesa)
     * **NVIDIA**: NVK (via `vulkan-nouveau` / Mesa)
-* **Display Manager**: **NONE** (Zero-DM). The system handles the GPU handover directly via TTY1.
+* **Display Manager**: **NONE** (Zero-DM). The system handles the GPU handover directly via TTY1 Autologin.
 * **Desktop Environment**: **KDE Plasma 6.x** (Wayland).
 
 ---
 
-### 🚀 What’s New in the SSOTH Edition?
+### 🚀 SSOTH Architecture Features
 
 #### 1. Zero-DM & TTY1 Handover
-Forget the overhead of SDDM or GDM. The system uses a clean **TTY1 Autologin** to launch the session manager.
-* **Direct Access**: Gamescope gains exclusive "DRM Master" access to your GPU, ensuring the lowest possible input lag and preventing display manager conflicts.
-* **Professional Feedback**: Integrated TTY banners provide visual feedback during transitions, hiding console clutter.
+We eliminate the overhead of SDDM or GDM. The system logs in automatically on TTY1 and starts the session loop.
+* **Direct GPU Access**: Gamescope gains exclusive "DRM Master" access, significantly reducing input lag.
+* **Visual Banners**: The `ssoth_banner` function provides professional visual feedback during session switches, hiding raw terminal output.
 
 #### 2. Atomic Session Switching
-We've implemented a "Safety First" logic for session transitions to protect your system's integrity:
-* **Corruption Proof**: Switching between Steam and Desktop uses **Atomic Writes**. Even a power failure or a hard reset during a switch won't corrupt your configuration or session files.
-* **Reliable Trigger**: The `steamos-session-select` command acts as a professional dispatcher, ensuring one environment is gracefully closed before the next one starts.
+Filesystem safety is a top priority. Transitions between Gaming Mode and Desktop are handled atomically:
+* **Corruption Proof**: The `next_session` file is updated using a temporary file and a move operation (`mv`), preventing corruption during unexpected power-offs.
+* **Smart Loop**: The launcher constantly monitors the session state, handling Steam crashes by either restarting the session or returning to the desktop safely.
 
 #### 3. Dynamic Gamescope Mapping
-The launcher is now "Smart". Any variable starting with the `GS_` prefix in your user config is automatically translated into a Gamescope argument on the fly.
-* **Example**: Setting `GS_WINE_FULLSCREEN=1` in your config tells the launcher to append `--wine-fullscreen` to the command line dynamically. No more editing the launcher script!
+The launcher is "intelligent," removing the need for manual script editing.
+* **Automatic Mapping**: Any variable starting with `GS_` in the configuration file is automatically converted into a Gamescope argument (e.g., `GS_UPSCALER=fsr` becomes `--upscaler fsr`).
 
 #### 4. The `sdy` Discovery Engine
-The **Universal Game Wrapper** has been upgraded with a recursive search logic:
-* **Deep Search**: It climbs up to 3 directory levels to find a game's specific `.conf` file (perfect for games with deep `bin/x64` structures).
-* **Smart Identification**: If a game uses a generic executable name (like `start.sh`), `sdy` uses the parent folder name to correctly identify the game and apply your custom tweaks.
+The universal `sdy` wrapper optimizes every game launched from Steam:
+* **Recursive Discovery**: It searches for specific configuration files (`.conf`) by climbing up to 3 directory levels.
+* **Smart Identification**: If a game uses a generic executable name (e.g., `start.sh`), `sdy` uses the parent folder name to apply the correct tweaks.
 
 ---
 
-### ⚙️ Centralized Configuration (SSOTH)
+### ⚙️ Centralized Configuration
 
-Your system is managed by two main configuration files:
+The system is built on two fundamental pillars:
 
-1.  **System Master** (`/etc/default/steamos-diy`): Defines system-wide paths, user IDs, and core identities. This is the **Single Source of Truth** for the entire overlay.
-2.  **User Config** (`~/.config/steamos-diy/config`): Your personal playground for global game tweaks and Gamescope flags.
+1.  **System Master** (`/etc/default/steamos-diy`): Contains the system identity (`CONSOLE_USER`, `USER_ID`) and global paths.
+2.  **User Config** (`~/.config/steamOs/config`): Where the user defines Gamescope parameters and global environment variables.
 
-| Variable | Effect |
-| :--- | :--- |
-| `GS_UPSCALER=fsr` | Enables AMD FidelityFX™ Super Resolution (FSR). |
-| `GS_FILTER_LINEAR=1` | Forces linear filtering in Gamescope. |
-| `GAME_WRAPPER` | Global prefix for all games (e.g., `gamemoderun` or `mangohud`). |
-| `PLASMA_ENV` | Environment variables specific to your KDE Plasma session. |
-
----
-
-### 🎮 How to use the `sdy` Wrapper
-The wrapper sits between Steam and your games, allowing for seamless optimization:
-* **Global Overrides**: Edit `~/.config/steamos-diy/config` for settings that affect every title.
-* **Per-Game Overrides**: Simply create a file named `[GameName].conf` or `[ExecutableName].conf` in your games config folder. `sdy` will find it and prioritize it.
+#### 📁 Directory Structure
+* **Main Config**: `~/.config/steamOs/config`
+* **Game Overrides**: `~/.config/steamOs/games/`
+* **Session Logs**: `~/.config/steamOs/session.log`
+* **Next Session Trigger**: `~/.config/steamOs/next_session`
 
 ---
 
 ### 📦 Essential Core Packages
-* 🚀 [Gamescope](https://github.com/ValveSoftware/gamescope): The micro-compositor that powers the SteamOS experience.
-* 🎮 [Steam](https://github.com/ValveSoftware/steam-runtime): Running in `-gamepadui` for the full console feel.
-* 📊 [MangoHud](https://github.com/flightlessmango/MangoHud): Professional Vulkan/OpenGL overlay for monitoring.
-* ⚡ [GameMode](https://github.com/FeralInteractive/gamemode): On-the-fly system optimization daemon.
-* 🖥️ [PyQt6](https://www.riverbankcomputing.com/software/pyqt/): Powers our native **Control Center** UI.
-* 🧩 [qdbus6](https://archlinux.org/packages/extra/x86_64/qt6-connectivity/): Required for clean KDE Plasma 6 session termination.
+* 🚀 **Gamescope**: Valve's micro-compositor.
+* 🎮 **Steam**: Running in `-gamepadui` for the full console feel.
+* 📊 **MangoHud**: Performance monitoring overlay.
+* ⚡ **GameMode**: Real-time system optimization daemon.
+* 🖥️ **PyQt6**: Powers the graphical **Control Center**.
+* 🧩 **qdbus6**: Essential for clean KDE Plasma 6 session termination.
 
 ---
 
 ### ➕ Optional Packages
 
-* [Goverlay](https://github.com/benjamimgois/goverlay): Graphical interface to configure MangoHud, vkBasalt, and OptiScaler.
-* [LACT](https://github.com/ilya-zlobintsev/LACT): Control your AMD, Nvidia, or Intel GPU on Linux.
-* [Bottles](https://github.com/bottlesdevs/Bottles): Run Windows software and games on Linux.
-* [ProtonUp-Qt](https://davidotek.github.io/protonup-qt/): Install and manage Proton-GE and Wine-GE.
-* [Lutris](https://lutris.net/): Central interface to launch all your games and emulators.
+* [Goverlay](https://github.com/benjamimgois/goverlay): Graphical interface for MangoHud and vkBasalt.
+* [LACT](https://github.com/ilya-zlobintsev/LACT): Control your AMD, Nvidia, or Intel GPU.
+* [Bottles](https://github.com/bottlesdevs/Bottles): Run Windows software and games.
+* [ProtonUp-Qt](https://davidotek.github.io/protonup-qt/): Manage Proton-GE and Wine-GE versions.
+* [Lutris](https://lutris.net/): Central interface for all your game libraries.
 
 ---
 
 ### 🗑️ Uninstallation
-We believe in total reversibility. If you wish to revert, the provided `uninstall.sh` will:
-1. Remove all compatibility shims and symbolic links.
+We believe in total reversibility. The provided `uninstall.sh` will:
+1. Remove all compatibility shims and symbolic links from `/usr/bin/`.
 2. Clean up TTY1 autologin overrides.
 3. Completely remove the SSOTH master configuration and all scripts.
 Your Arch Linux will return to its original state, guaranteed.
