@@ -1,6 +1,8 @@
-# 🚀 SteamMachine-DIY Master Installer Documentation
+[![Version](https://img.shields.io/badge/Version-1.0.0-green.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Drivers](https://img.shields.io/badge/Drivers-Full%20Open--Source-orange.svg)](#)
 
-The **SteamMachine-DIY Installer** is a streamlined tool designed to transform a standard Arch Linux installation into a console-like experience. Following the **KISS** (Keep It Simple, Stupid) philosophy, it automates hardware auditing, dependency management, and system integration.
+This page provides a detailed overview of the **SteamMachine-DIY Installer**, a streamlined tool designed to transform a standard Arch Linux installation into a console-like experience. Following the **KISS** (Keep It Simple, Stupid) philosophy, it automates hardware auditing, dependency management, and system integration.
 
 ---
 
