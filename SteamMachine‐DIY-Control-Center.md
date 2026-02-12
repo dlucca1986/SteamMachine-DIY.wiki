@@ -34,7 +34,7 @@ Provides real-time hardware telemetry and critical system tools.
 Direct management of the `sdy` discovery engine.
 * **🎯 Target Last Game**: This automation scans the system logs to identify the most recently launched game. If the game is unconfigured, it prompts the user to **auto-create** a new profile (`.conf`) based on a standardized template.
 * **Profile Editor**: Lists all identified game profiles in the `games/` directory for rapid editing and deployment of per-game wrappers (e.g., forcing MangoHud only for specific titles).
-Template View: Toggle between the active editor and the `game.example` template to quickly read informations.
+* **Template View**: Toggle between the active editor and the `game.example` template to quickly read informations.
 
 ### 4. Session Logs (Real-time Diagnostics)
 A built-in log viewer designed for rapid troubleshooting.
