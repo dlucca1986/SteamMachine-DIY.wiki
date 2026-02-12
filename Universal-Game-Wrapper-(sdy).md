@@ -1,11 +1,8 @@
-# 🛰️ sdy: The Universal Game Wrapper & Discovery Engine
-
 [![Version](https://img.shields.io/badge/Version-1.0.0-green.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Drivers](https://img.shields.io/badge/Drivers-Full%20Open--Source-orange.svg)](#)
 [![Scope](https://img.shields.io/badge/Scope-Per--Game%20Profiling-green.svg)](#)
 
-The `sdy` binary is a sophisticated **proxy wrapper** designed to intercept game launches and inject custom environments dynamically. It eliminates the need for hardcoded launch options in Steam by automatically discovering configuration profiles based on the game's file structure and folder hierarchy.
+This page provides a detailed overview of the **intelligent game discovery system**. The `sdy` binary is a sophisticated **proxy wrapper** designed to intercept game launches and inject custom environments dynamically, eliminating the need for manual launch options in Steam.
 
 ---
 
