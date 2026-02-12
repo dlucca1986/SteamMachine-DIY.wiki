@@ -3,7 +3,7 @@
 [![Logic](https://img.shields.io/badge/Logic-SSOTH%20Driven-blue.svg)](#)
 
 
-This page provides a practical guide to the SteamMachine-DIY configuration system. It explains how to use the Global Config for system-wide behavior and Per-Game Overrides to fine-tune your gaming experience.
+This page provides a practical guide to the **SteamMachine-DIY** configuration system. It explains how to use the Global `config` for system-wide behavior and "`Your_game.conf`" to fine-tune your gaming experience.
 
 ---
 
