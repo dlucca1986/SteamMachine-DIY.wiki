@@ -14,7 +14,7 @@ Everything is centralized. This file is the **Single Source of Truth**.
 * **Path Derivation**: All critical paths (Logs, Configs, Next-Session) are dynamically built from this file, ensuring the overlay works on any machine regardless of the username.
 * **KISS Design**: It uses standard shell exports, making it compatible with any script or binary in the project.
 
-### 2. The Atomic Session Loop (SSOTH-Launcher)
+### 2. The Atomic Session Loop (steamos-session-launcher)
 A robust shell-based **Session Manager** that replaces complex service managers.
 * **The "While True" Loop**: A persistent launcher monitors the `next_session` state. When one session (Steam or Plasma) ends, it immediately evaluates the next target.
 * **Atomic Transitions**: Session switching uses the `tmp + mv` technique. This ensures that even a sudden power loss during a "Switch to Desktop" won't leave the system in an undefined state.
