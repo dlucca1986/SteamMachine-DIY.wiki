@@ -12,9 +12,9 @@
 
 ### 🏗️ Core Architecture & Setup
 * 📖 **[Project Overview](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Project-Overview)**: General project overview, hardware requirements, and a first look at dynamic mapping and core features.
+* 🚀 **[Installer Workflow](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Installer-Workflow)**: Explanation of the `install.sh` logic, dynamic user detection, and system linking.
 * 🏗️ **[Architecture](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Architecture)**: How we prevent file corruption using atomic writes and loop-based session transitions.
 * ⚡ **[Zero-DM Boot & TTY1](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Zero-DM-Setup)**: Technical details on bypassing SDDM/GDM for direct Gamescope GPU access via TTY1.
-* 🚀 **[Installer Workflow](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Installer-Workflow)**: Explanation of the `install.sh` logic, dynamic user detection, and system linking.
 
 ### 🎮 Gaming & Compatibility
 * 🎮 **[Steamos-sesion-launch](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Steamos%E2%80%90Session%E2%80%90Launch)**: The core supervisor loop that orchestrates session transitions, dynamic Gamescope mapping, and atomic state persistence.
