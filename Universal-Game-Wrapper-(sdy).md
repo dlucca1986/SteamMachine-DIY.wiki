@@ -64,3 +64,4 @@ Every launch event is recorded in the centralized log: `~/.config/steamOs/sessio
 **Example Entry**: `[2026-02-12 14:30:01] [SDY] START: Cyberpunk2077 | Conf: Cyberpunk2077.conf`
 
 ---
+[⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
