@@ -1,7 +1,8 @@
 # 🛰️ sdy: The Universal Game Wrapper & Discovery Engine
 
-[![Version](https://img.shields.io/badge/Version-1.0.0-blue.svg)](#)
-[![Logic](https://img.shields.io/badge/Logic-Recursive%20Discovery-orange.svg)](#)
+[![Version](https://img.shields.io/badge/Version-1.0.0-green.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Drivers](https://img.shields.io/badge/Drivers-Full%20Open--Source-orange.svg)](#)
 [![Scope](https://img.shields.io/badge/Scope-Per--Game%20Profiling-green.svg)](#)
 
 The `sdy` binary is a sophisticated **proxy wrapper** designed to intercept game launches and inject custom environments dynamically. It eliminates the need for hardcoded launch options in Steam by automatically discovering configuration profiles based on the game's file structure and folder hierarchy.
@@ -52,3 +53,17 @@ To ensure 100% compatibility with complex Steam/Proton arguments, `sdy` reconstr
 # Separates the wrapper, the original arguments, and the extra SSOTH flags
 set -- "${@:1:$#-1}" "$REAL_PATH"
 exec $FINAL_PRE "$@" $
+```
+This logic ensures that the wrapper is placed at the beginning and the extra arguments at the end, without breaking the original path referencing required by the game engine.
+
+**Syntax Safety Net**
+Before sourcing any configuration file, sdy performs a dry-run syntax check: `bash -n "${SPECIFIC_CONF}"` If a user makes a typo in a game-specific `.conf`, the engine logs a warning and falls back to global defaults instead of crashing the game launch.
+
+---
+
+## 📊 Logging & Audit Trail
+Every launch event is recorded in the centralized log: `~/.config/steamOs/session.log`.
+
+**Example Entry**: `[2026-02-12 14:30:01] [SDY] START: Cyberpunk2077 | Conf: Cyberpunk2077.conf`
+
+---
