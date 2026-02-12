@@ -1,80 +1,62 @@
-# 📖 SteamMachine-DIY Control Center: The Definitive User Manual
+# 📖 SteamMachine-DIY Control Center: User Manual
 
-This manual provides a meticulous breakdown of the **Control Center** (`steamos-diy-control`), a PyQt6-based orchestration tool designed to manage the SteamMachine-DIY ecosystem. 
+[![Technology](https://img.shields.io/badge/UI-PyQt6-blue.svg)](#)
+[![Function](https://img.shields.io/badge/Function-System%20Management-orange.svg)](#)
+[![Access](https://img.shields.io/badge/Access-Admin/User-green.svg)](#)
 
----
-
-## 📺 Tab 1: Gamescope (Global Compositor Settings)
-**Purpose**: Manages the master environment variables and Gamescope arguments that dictate how the session renders on your display.
-
-* **Editor Logic**: This tab directly modifies `/etc/default/steamos-diy`. 
-* **Smart Features**:
-    * **Syntax Highlighting**: Variables (keys) are **Bold/Accent**, numbers are **Bold**, and comments (`#`) are *Italicized Gray*. This helps prevent syntax errors like missing `=` signs.
-    * **Autocomplete**: Pressing keys triggers a suggestion list for common Gamescope flags (e.g., `fsr`, `sharpness`, `fps-limit`).
-* **Safety Operations**:
-    * **Open Example**: If you've corrupted your config, click this. It loads a **Read-Only** view of `config.example`. You can use this to reference the default "Safe Mode" settings.
-    * **Back to Config**: Reverts the view to your active editable configuration.
-* **Save Action**: Clicking **"Save Main Config"** requires write permissions to the config directory. Once saved, these settings are loaded by the system during the next Gamescope initialization.
+This manual provides a meticulous breakdown of the **Control Center** (`steamos-diy-control`), a **PyQt6** tool,that provides a high-level interface to manage system configurations, hardware diagnostics, and game-specific profiles without ever needing to open a terminal.
 
 ---
 
-## 🎮 Tab 2: Sdy Config (Per-Game Tuning)
-**Purpose**: Handles the "Injection Logic" for individual games using the `sdy` wrapper.
+## 🏗️ SSoT-Native Architecture
 
-1.  **Game Selection**:
-    * **Sidebar List**: Displays all `.conf` files found in `~/.config/steamos-diy/games/`.
-    * **Target Last Game**: This is a precision tool. It parses `console-linux.txt` for the `SDY_REATTIVO_START` tag to identify exactly which game Steam just attempted to run, saving you from scrolling through hundreds of IDs.
-2.  **Editing Interface**:
-    * **Open Example**: Loads `sdy.example`. Essential for learning how to structure `GAME_PRE_COMMAND` (for tools like Gamemode/MangoHud) and `GAME_ARGS` (for engine-specific flags like `-vulkan`).
-3.  **Persistence**: 
-    * **Save Game Config**: Writes the buffer to the specific `[AppID].conf`. The changes are instantaneous for the next launch of that specific game.
+The dashboard is designed to be a direct reflection of the **Single Source of Truth**. Instead of using hardcoded paths, it dynamically queries the master configuration:
+
+1.  **Identity Bootstrap**: Upon startup, it reads `/etc/default/steamos-diy` to resolve the `CONSOLE_USER` and environment paths.
+2.  **Dynamic Bridge**: It translates user-friendly GUI actions into shell-compatible configuration changes, ensuring perfect synchronization between the Dashboard and the `steamos-session-launch` script.
 
 ---
 
-## 📊 Tab 3: System Info (Hardware Audit & Audit)
-**Purpose**: Provides a real-time diagnostic snapshot of the underlying hardware and software stack.
+## 📂 Deep Dive: Tab Functionality
 
-* **Software Column**:
-    * **OS/Kernel**: Displays the exact distribution and kernel version.
-    * **Session**: Crucial for debugging—it confirms if you are actually running in a **Wayland** session (required for Gamescope).
-* **Hardware Column**:
-    * **CPU/GPU**: Identifies the silicon currently in use.
-    * **Memory Usage**: Updates every **3 seconds** (via `QTimer`). It shows `Used / Total` RAM, helping you spot if a background process is choking the system.
-* **Detailed PCI Devices**: A raw dump of `lspci -vnn`. It specifically filters for **VGA, Audio, and Network** controllers. Use this to verify if the correct kernel drivers (e.g., `amdgpu`) are bound to your hardware.
 
----
 
-## ⌨️ Tab 4: Console (Agnostic Shell Bridge)
-**Purpose**: A native terminal emulator embedded in the GUI to allow system maintenance without switching to Desktop Mode.
+### 1. Global Config (The Engine Room)
+This tab manages the primary system-wide behavior located in `~/.config/steamOs/config`.
+* **Syntax Highlighting**: Features a custom-built highlighter that identifies `GS_` (Gamescope) variables in cyan and `GAME_` (Wrappers) in green.
+* **🔍 Dry Run (The Simulator)**: This is a critical debugging tool. It parses the current editor content and simulates the **DGM Engine** logic. It generates the final command line that *would* be executed and writes it to the logs, allowing you to verify flags (like HDR, Resolution, or Refresh Rates) safely.
+* **Template View**: Toggle between the active editor and the `.example` template to quickly recover default settings.
 
-* **Interactive Input**: The input field supports any standard Bash/Zsh command.
-* **Visual Feedback**:
-    * Shows a native-style prompt: `user@hostname:~$`.
-    * **Ansi Stripping**: The output automatically removes messy terminal color codes to ensure the log remains readable within the UI.
-* **Bridge Feature**:
-    * **Open External Terminal**: If you need advanced features like Tab-completion or nano/vim, this button searches for and launches the system's native terminal (Konsole, GNOME Terminal, etc.).
+### 2. System Info & Maintenance
+Provides real-time hardware telemetry and critical system tools.
+* **Hardware Specs**: Dynamically extracts Kernel version, CPU model, GPU device, and Memory usage using system calls (`glxinfo`, `uname`, `free`).
+* **Backup & Restore**: Provides a one-click interface for system maintenance. The "Restore" function intelligently launches a separate terminal (`konsole`) with `sudo` privileges to handle sensitive filesystem operations safely.
 
----
+### 3. Game Overrides (SDY Integration)
+Direct management of the `sdy` discovery engine.
+* **🎯 Target Last Game**: This automation scans the system logs to identify the most recently launched game. If the game is unconfigured, it prompts the user to **auto-create** a new profile (`.conf`) based on a standardized template.
+* **Profile Editor**: Lists all identified game profiles in the `games/` directory for rapid editing and deployment of per-game wrappers (e.g., forcing MangoHud only for specific titles).
 
-## 📋 Tab 5: System Logs (The Diagnostic Console)
-**Purpose**: Centralized viewer for the project's global log file (`/var/log/steamos-diy.log`).
-
-* **Log Highlighting (The Detective)**:
-    * 🔴 **Red**: `[ERROR]`, `CRITICAL`, or `FAILED`. If you see this, something broke.
-    * 🟡 **Yellow**: `[Warn]` or `WARNING`. Performance might be degraded or a fallback was used.
-    * 🔵 **Blue**: `[LAUNCH]`, `gamescope`, or `wlserver`. Indicates successful process initialization.
-    * ⚪ **Gray**: Timestamps for chronological tracking.
-* **Tools**:
-    * **Filter**: A real-time search bar. Type a game ID or a keyword like "driver" to filter thousands of lines instantly.
-    * **Copy All**: Copies the entire filtered log to the clipboard for easy sharing on GitHub or Discord.
-    * **Clear Log**: Truncates the log file to 0 bytes—perfect for starting a "clean" test run.
+### 4. Session Logs (Real-time Diagnostics)
+A built-in log viewer designed for rapid troubleshooting.
+* **ANSI Filtering**: Automatically strips complex shell escape codes for clean reading.
+* **Semantic Highlighting**: Uses a regex-based engine to color-code `ERROR` and `CRITICAL` events in red, and engine tags like `[LAUNCHER]` or `[SDY]` in blue.
+* **Maintenance**: Includes tools to copy logs to the clipboard or wipe the log file for a fresh debugging session.
 
 ---
 
-## 💡 Pro-Tips for Power Users
-* **The Watchdog**: If Gamescope fails to start, check Tab 5. The log will usually show exactly which "Expert Argument" caused the crash.
-* **Path Synchronization**: The Control Center is "Agnostic." It reads `/etc/default/steamos-diy` on startup to find out where your logs and configs are stored. If you move your folders, update the Master Config first.
-* **Keyboard Shortcuts**: In any editor tab, the standard `Ctrl+C`, `Ctrl+V`, and `Ctrl+Z` are fully supported for rapid configuration.
+## 🛠️ Internal Transformation Logic
 
+The Control Center replicates the **Dynamic Gamescope Mapping (DGM)** logic used in the Bash launcher:
+
+```python
+# Pseudo-logic of the DGM Parser in the Control Center
+if key.startswith("GS_"):
+    flag = key.replace("GS_", "--").replace("_", "-")
+    if value == "1":
+        dynamic_flags.append(flag)
+    elif value != "0":
+        dynamic_flags.append(f"{flag} {value}")
+```
 ---
 [⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
