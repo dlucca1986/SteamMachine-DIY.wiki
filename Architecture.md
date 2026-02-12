@@ -15,7 +15,7 @@ Everything is centralized. This file is the **Single Source of Truth**.
 * **KISS Design**: It uses standard shell exports, making it compatible with any script or binary in the project.
 
 ### 2. The Atomic Session Loop (SSOTH-Launcher)
-We have replaced complex Systemd User Units with a robust, shell-based **Session Manager**.
+Robust shell-based **Session Manager**.
 * **The "While True" Loop**: A persistent launcher monitors the `next_session` state. When one session (Steam or Plasma) ends, it immediately evaluates the next target.
 * **Atomic Transitions**: Session switching uses the `tmp + mv` technique. This ensures that even a sudden power loss during a "Switch to Desktop" won't leave the system in an undefined state.
 * **Visual Handover**: The `ssoth_banner` function provides professional TTY1 feedback, clearing the screen and showing a clean ASCII UI between transitions.
