@@ -11,7 +11,7 @@
 *This documentation covers the **v1.0.0** architecture, featuring the Single Source of Truth logic, Atomic State management, and Full Open-Source driver integration.*
 
 ### 🏗️ Core Architecture & Setup
-* 📖 **[User Guide](https://github.com/dlucca1986/SteamMachine-DIY/wiki/User-Guide-(v1.0.0-))**: General project overview, hardware requirements, and a first look at dynamic mapping and core features.
+* 📖 **[Project Overview](https://github.com/dlucca1986/SteamMachine-DIY/wiki/User-Guide-(v1.0.0-))**: General project overview, hardware requirements, and a first look at dynamic mapping and core features.
 * 🏗️ **[Atomic Session Management](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Atomic-Session-Management)**: How we prevent file corruption using atomic writes and loop-based session transitions.
 * ⚡ **[Zero-DM Boot & TTY1](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Zero-DM-Setup)**: Technical details on bypassing SDDM/GDM for direct Gamescope GPU access via TTY1.
 * 🚀 **[Installer Workflow](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Installer-Workflow)**: Explanation of the `install.sh` logic, dynamic user detection, and system linking.
