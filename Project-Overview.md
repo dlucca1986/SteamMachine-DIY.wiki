@@ -64,7 +64,6 @@ The system is built on two fundamental pillars:
 * 📊 **MangoHud**: Performance monitoring overlay.
 * ⚡ **GameMode**: Real-time system optimization daemon.
 * 🖥️ **PyQt6**: Powers the graphical **Control Center**.
-* 🧩 **qdbus6**: Essential for clean KDE Plasma 6 session termination.
 
 ---
 
