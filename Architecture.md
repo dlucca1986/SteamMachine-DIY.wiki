@@ -1,4 +1,4 @@
-# 🏛️ Architecture (v1.0.0+)
+# 🏛️ Architecture
 
 > The core philosophy of **SteamMachine-DIY v1.0.0** is the **SSOTH (Single Source of Truth)**. 
 >
@@ -66,3 +66,20 @@ An intelligent proxy for Steam games that avoids "Hardcoded" paths.
 * **Environment Injection**: It sources the configuration files directly into the execution shell, allowing for complex environment variable setups per-game.
 
 ---
+
+## 🔄 The SSOTH Boot Flow
+
+1. **BIOS/UEFI** ➔ **GRUB/Arch Linux** (GPU drivers load via Early KMS).
+2. **TTY1 Autologin** ➔ `agetty` logs in the `CONSOLE_USER` automatically.
+3. **Profile Trigger** ➔ `~/.bash_profile` detects TTY1 and executes `steamos-session-launch`.
+4. **Master Config Load** ➔ Launcher sources `/etc/default/steamos-diy`.
+5. **Session Loop** ➔ Launcher reads `next_session` and starts the requested environment (Steam or Plasma).
+
+---
+
+## 🛡️ Safety & Reversibility
+* **Zero Display Manager**: By bypassing SDDM/GDM, we eliminate a huge layer of complexity and potential Wayland crashes.
+* **The Uninstaller**: Restores your Arch system to its original state by removing the SSOTH Master config and deleting the `/usr/bin/` symlinks.
+
+---
+[⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
