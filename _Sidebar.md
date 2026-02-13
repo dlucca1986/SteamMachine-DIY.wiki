@@ -17,12 +17,12 @@
 ---
 ### 🔗 Resources
 * [[Useful Links & Resources]]
-* [Main Repository](../../
+* [🏠 Main Repository](https://github.com/dlucca1986/SteamMachine-DIY)
 
 ---
 ### 🤝 Join the Project
-* **[Become a Contributor](https://github.com/dlucca1986/SteamMachine-DIY/blob/main/CONTRIBUTING.md)**
-* [Open an Issue](../../issues)
-* [Submit a Feature Request](../../issues)
+* 🚀 [Want to Contribute?](https://github.com/dlucca1986/SteamMachine-DIY/issues)
+* 💡 [Feature Request](https://github.com/dlucca1986/SteamMachine-DIY/issues)
+* 🐛 [Report a Bug](https://github.com/dlucca1986/SteamMachine-DIY/issues)
 
 *If you love this project, feel free to join and help us make it better!*
