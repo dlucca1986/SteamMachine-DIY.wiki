@@ -94,7 +94,7 @@ Both `stdout` and `stderr` are redirected to the centralized log: `~/.config/ste
 | `[CRASH DETECTED]` | `steamos-session-launch` | Indicates that the session lasted less than 5 seconds, triggering the Watchdog recovery. |
 
 ### 🛠️ Need Help Interpreting Logs?
-If you see a `[CRASH DETECTED]` tag or the `[EXECUTION]` string looks incorrect, use these resources:
+If you see a `[CRASH DETECTED]` tag or for better understanding use these resources:
 
 * 🆘 **[Troubleshooting Guide](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Troubleshooting)**
 * 💡 **[Diagnostic Aliases](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Troubleshooting#2-diagnostic-aliases)**
