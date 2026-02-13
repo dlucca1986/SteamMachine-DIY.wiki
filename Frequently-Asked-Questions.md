@@ -12,36 +12,40 @@ Traditional Display Managers (DMs) can conflict with Gamescope's need to claim t
 * **Clean State**: Eliminates background X11/DM processes that can interfere with Wayland performance.
 
 ### 2. Can I use this on NVIDIA GPUs?
-Yes, NVIDIA GPUs are now supported using the **open-source kernel drivers** (`nvidia-open`). 
+Yes, NVIDIA GPUs are now supported via the **vulkan-nouveau** (NVK) driver stack.
 
 > [!IMPORTANT]
 > While NVIDIA support is active, the experience may not be as polished as on AMD/Intel (Mesa) hardware.
 > Users might encounter minor stability issues or limitations with specific Gamescope features like HDR or advanced frame-pacing.
 > For the best experience, we still recommend AMD hardware.
 
-### 3. How do I access the terminal if the UI is frozen?
+### 3. What happens if I already have GPU drivers installed?
+The installer includes a **Hardware & Driver Audit** phase to ensure it doesn't break your existing setup:
+* **NVIDIA Users**: If proprietary drivers are detected, the installer will **automatically skip** the open-source driver installation to avoid conflicts.
+* **AMD/Intel Users**: If any Vulkan drivers (`vulkan-radeon`, `vulkan-intel`) are already present, the script will skip the driver step entirely. This ensures that custom choices (like `git` drivers or alternative versions) are respected.
+* **Fresh Install**: If no drivers are found, it will suggest and install the best open-source stack for your hardware (using **vulkan-nouveau** for NVIDIA).
+* **Safe Updates**: By using `pacman -S --needed`, the installer ensures that existing packages are never downgraded or unnecessarily reinstalled.
+
+In short: the installer is safe to run on already configured systems as it prioritizes your existing driver choices.
+
+### 4. How do I access the terminal if the UI is frozen?
 Since we don't have a Desktop Environment running behind Steam, use the Linux Virtual Terminals:
 * Press `Ctrl + Alt + F2` to switch to **TTY2**.
 * Login with your username and password.
-* Use the system diagnostic tools to debug.
 
 ---
 
 ## 🎮 Gaming & Steam Mode
 
-### 4. Steam says "Update Error" or "BIOS Update Failed".
+### 5. Steam says "Update Error" or "BIOS Update Failed".
 This is normal on DIY hardware. We include **SteamOS Compatibility Shims** (`jupiter-biosupdate`, `steamos-update`) that trick the UI. These scripts do nothing but return a "Success" code to keep the Steam UI happy.
-
-### 5. Why is my resolution stuck at 720p?
-You are likely in **Safe Mode**. This happens if the Watchdog detected a boot failure. 
-* **Fix**: Check your global config at `/etc/default/steamos-diy` and ensure your monitor supports the target resolution.
 
 ### 6. Does `sdy` work with non-Steam games?
 Yes! If you add a "Non-Steam Game" to your library, you can still use `sdy %command%` in the launch options to apply per-game prefixes or arguments.
 
 ---
 
-## 🖥️ Dashboard & Remote Logic (New in v1.1.0)
+## 🖥️ Dashboard & Remote Logic
 
 ### 7. What is the "Atomic Write" technique?
 To ensure system reliability, the Control Center uses **Atomic File Operations**. When you save a configuration or change the next boot session, the data is first written to a temporary file (`.tmp`) and then moved to the final destination. This prevents file corruption if the system loses power exactly during a write operation.
@@ -50,10 +54,11 @@ To ensure system reliability, the Control Center uses **Atomic File Operations**
 In the Global Config tab, the **Dry Run** button parses your current settings and generates the exact `gamescope` command line that would be executed at boot. It writes this to the logs without restarting the session, allowing you to debug your variables (like `GS_W` or `GS_FPS`) safely before applying them.
 
 ### 9. How do I switch to Desktop Mode?
-You have three ways:
-1. Use the **"Switch to Desktop"** button within the Steam UI.
-2. Use the **Control Center Dashboard** (Desktop Mode tab).
-3. Use the CLI: `steamos-session-select desktop`.
+The system is designed to make switching between modes seamless:
+1. **From Steam (Gaming Mode)**: Use the standard "Switch to Desktop" button within the Steam Power menu.
+2. **From the Desktop**: Use the **"Return to Gaming Mode"** icon located on your desktop to instantly reboot into the Steam UI.
+
+This ensures a console-like experience without needing to manually use the command line.
 
 ---
 
@@ -70,12 +75,17 @@ Yes, it uses the standard `systemd-suspend` logic. Success depends on your hardw
 ## 🛠️ System & Updates
 
 ### 12. Will a system update (e.g., pacman -Syu) break the DIY setup?
-Since we use standard **Systemd Units** and **Agnostic Paths**, updates are generally safe. The only thing to watch for is Kernel updates; make sure to rebuild your **Early KMS** if you change kernels.
+Since we use a transparent approach based on **Standard Bash Logic** and **Agnostic Paths**, updates are generally safe. The project doesn't lock system files, so a standard update won't overwrite your session settings. 
 
-### 13. Where is the main configuration file?
-Everything is centralized in one place:
-`sudo nano /etc/default/steamos-diy`
-Or you can use the **Global Config** tab in the Control Center for a GUI experience with syntax highlighting.
+The only thing to watch for is **Kernel updates**: if you change or update your kernel, make sure to rebuild your **Early KMS** (initramfs) to ensure Gamescope continues to claim the GPU correctly at boot.
+
+### 13. Where are the configuration files?
+The project uses a two-layer configuration system to keep the system stable:
+
+1. **System Master Config (SSoT)**: Located at `/etc/default/steamos-diy`. This file defines system-level paths and user identities. **We recommend not touching this file manually** unless you are an advanced user, as it is the "Source of Truth" for the entire project.
+2. **User Config**: Located at `~/.config/steamOs/config`. This is where you customize your experience (Gamescope variables, performance tweaks, etc.). 
+
+For your convenience, the **User Config** is fully editable via the **Global Config** tab in the Control Center Dashboard, complete with syntax highlighting and safe saving.
 
 ---
 [⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
