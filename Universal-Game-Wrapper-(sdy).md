@@ -58,10 +58,17 @@ Before sourcing any configuration file, sdy performs a dry-run syntax check: `ba
 
 ---
 
-## 📊 Logging & Audit Trail
-Every launch event is recorded in the centralized log: `~/.config/steamOs/session.log`.
+## 📊 Logging Output
+To verify if `sdy` has correctly identified your game and applied the right config, check the centralized log.
 
-**Example Entry**: `[2026-02-12 14:30:01] [SDY] START: Cyberpunk2077 | Conf: Cyberpunk2077.conf`
+**Real-world Log Example:**
+`[2026-02-13 10:45:12] [SDY] START: Cyberpunk2077 | Conf: Cyberpunk2077.conf`
+
+| Log Component | Description |
+| :--- | :--- |
+| `[SDY] START` | The official tag for game launch events. |
+| `GAME_ID` | The identified name of the game (Executable or Folder). |
+| `Conf` | The specific `.conf` file loaded (shows `NONE` if using globals only). |
 
 ---
 [⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
