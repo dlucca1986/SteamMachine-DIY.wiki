@@ -22,7 +22,7 @@
 * 🎮 **[Universal Game Wrapper (sdy)](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Universal-Game-Wrapper-(sdy))**: How the discovery engine works, climbing directory levels, and managing per-game `.conf` overrides.
 
 ### 🛠️ Tools & Maintenance
-* 🛠️ **[SteamMachine-DIY Control Center](https://github.com/dlucca1986/SteamMachine-DIY/wiki/SteamMachine%E2%80%90DIY-Control-Center)**: Using the Python/PyQt6 companion app to manage settings and monitor real-time logs.
+* 🛠️ **[SteamMachine-DIY Control Center](https://github.com/dlucca1986/SteamMachine-DIY/wiki/SteamMachine-DIY-Control-Center)**: Using the Python/PyQt6 companion app to manage settings and monitor real-time logs.
 * 🔍 **[Troubleshooting & Logs](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Troubleshooting)**: Decoding the session logs, solving GPU DRI locks, and handling TTY handovers.
 * ❓ **[Frequently Asked Questions](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Frequently-Asked-Questions)**: Quick answers for the SSOTH version.
 
