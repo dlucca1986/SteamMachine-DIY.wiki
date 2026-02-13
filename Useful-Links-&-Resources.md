@@ -26,14 +26,14 @@ A curated list of tools, guides, and communities to help you get the most out of
 * **[Arch Wiki - AMDGPU](https://wiki.archlinux.org/title/AMDGPU)**: Official documentation for the AMD open-source driver.
 * **[Arch Wiki - Intel Graphics](https://wiki.archlinux.org/title/Intel_graphics)**: Official documentation for Intel's open source driver stack.
 * **[Arch Wiki - NVIDIA Graphics](https://wiki.archlinux.org/title/NVIDIA)**: This article covers the official NVIDIA graphics card drivers.
-* **[](https://wiki.archlinux.org/title/Nouveau)**: This article covers the reverse-engineered NOUVEAU driver for NVIDIA graphics cards.
+* **[Arch Wiki -Nouveau](https://wiki.archlinux.org/title/Nouveau)**: This article covers the reverse-engineered NOUVEAU driver for NVIDIA graphics cards.
 * **[Arch Wiki - Improving Performance](https://wiki.archlinux.org/title/Improving_performance)**: A must-read for system-wide optimizations.
 * **[Arch Wiki - Vulkan](https://wiki.archlinux.org/title/Vulkan)**: Vulkan is a low-overhead, cross-platform 3D graphics and compute API. First released in 2016, it is a successor to OpenGL.
 * **[Arch Wiki - Wayland](https://wiki.archlinux.org/title/Wayland)**: Wayland is a display server protocol. It has been widely established as the successor of the X Window System.
 * **[EndeavourOS Gaming 101](https://discovery.endeavouros.com/gaming/gaming-101/2022/01/)**: An excellent, user-friendly entry point for new users.
 * **[Mesa 3D](https://docs.mesa3d.org/envvars.html)**: The complete list of variables to tweak performance and debug the Mesa/RADV driver stack.
 * **[Command line options](https://developer.valvesoftware.com/wiki/Command_line_options)**: Command line options (also referred as command line
-arguments, command line parameters or launch options on [Steam](https://developer.valvesoftware.com/wiki/Steam).
+arguments, command line parameters or launch options on **[Steam](https://developer.valvesoftware.com/wiki/Steam)**.
 
 ---
 
