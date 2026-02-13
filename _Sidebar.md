@@ -17,4 +17,12 @@
 ---
 ### 🔗 Resources
 * [[Useful Links & Resources]]
-* [Main Repository](../../)
+* [Main Repository](../../
+
+---
+### 🤝 Join the Project
+* **[Become a Contributor](https://github.com/dlucca1986/SteamMachine-DIY/blob/main/CONTRIBUTING.md)**
+* [Open an Issue](../../issues)
+* [Submit a Feature Request](../../issues)
+
+*If you love this project, feel free to join and help us make it better!*
