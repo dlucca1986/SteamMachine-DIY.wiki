@@ -34,20 +34,22 @@ The launcher uses a fail-safe mechanism to manage session state:
 
 ---
 
-## 🔄 Session Lifecycle Logic
+## 🔄 Session Lifecycle & Persistence
 
-The launcher manages what happens **after** a session ends, creating a controlled loop and handling **Session Persistence**:
+The supervisor manages transitions based on how a session ends. Understanding this logic is key to mastering the **Zero-DM** flow.
 
-### **Gaming Mode (Steam)**
-1. Launches Steam via Gamescope using the DGM-assembled flags.
-2. Upon a clean exit of Steam, the launcher **updates the state to `desktop`** and restarts the loop.
-3. This creates the seamless "Exit to Desktop" flow as seen in SteamOS.
+### **1. Gaming Mode (Steam) ➔ Desktop**
+* **Exit Flow**: When you select "Switch to Desktop" in Steam, the `steamos-session-select` trigger is called. It writes `desktop` to the state file and terminates the current processes.
+* **Transition**: The launcher loop detects the exit, reads the `desktop` intent, and immediately starts the Plasma session.
 
-### **Desktop Mode (Plasma)**
-1. Injects `PLASMA_ENV` variables and launches the Wayland session.
-2. The script remains "idle" (waiting) as long as the Desktop environment is active.
-3. **If you Logout**: The session ends normally, the script updates the state to `steam`, and the loop brings you back to Gaming Mode instantly.
-4. **If you Reboot/Shutdown**: The system terminates the processes before the script can update the state file. Consequently, upon the next boot, the system returns to the **last active session** (Sticky Session persistence).
+### **2. Desktop Mode (Plasma) ➔ Steam**
+* **The Logout Flow**: A clean logout from the Plasma menu terminates the `startplasma-wayland` process. Your script is designed to catch this exit and automatically reset the state:
+  `echo "steam" > next_session`
+* **Result**: A standard **Logout** will always return you to **Gaming Mode** instantly.
+
+### **3. Sticky Session (The Reboot Logic)**
+* **The Persistence Flow**: If you select **Reboot** or **Shutdown** while in Desktop mode, the system kills the launcher script before it can reach the line that resets the state to `steam`.
+* **Result**: Upon the next boot, the launcher reads the last saved state (`desktop`) and returns you to the Desktop. This "Sticky" behavior ensures your environment persists across power cycles.
 
 ---
 
@@ -67,23 +69,29 @@ The launcher manages what happens **after** a session ends, creating a controlle
 
 ---
 
-## 🛡️ The Watchdog & Crash Recovery
-The launcher acts as a **Process Supervisor**:
-* **Duration Monitoring**: It records the unix timestamp before launching a session.
-* **The 5-Second Rule**: If the session terminates in less than 5 seconds, it is flagged as a crash.
-* **Visual Feedback**: Instead of a blinking cursor, `ssoth_banner` is triggered with a `CRASH` status, giving the user clear visual feedback that the system is attempting recovery.
+## 🛡️ Watchdog & Crash Recovery (5-Second Rule)
+The supervisor acts as a fail-safe process manager. If any session terminates in **less than 5 seconds**, it is flagged as a crash to prevent infinite boot-loops.
+
+* **Code Logic**: `if [ $DURATION -lt 5 ]; then ...`
+* **Recovery Procedure**: 
+    * The launcher triggers the `ssoth_banner` with a `CRASH` status (Red TTY output).
+    * The system pauses for 2 seconds to allow logs to be written.
+    * The loop restarts the session attempt.
+
+> [!IMPORTANT]
+> If you are stuck in a crash loop, check `~/.config/steamOs/session.log` for the `[CRASH DETECTED]` tag to identify if the issue is in the Gamescope arguments or a missing driver.
 
 ---
 
 ## 📊 Logging & Diagnostics
 Both `stdout` and `stderr` are redirected to the centralized log: `~/.config/steamOs/session.log`.
 
-| Tag | Purpose |
-| :--- | :--- |
-| `[LAUNCHER]` | General loop activity and identity sourcing. |
-| `[CONFIG]` | Logs the outcome of the DGM parser. |
-| `[EXECUTION]` | Displays the final assembled Gamescope command line. |
-| `[CRASH DETECTED]` | Logs watchdog triggers for premature exits. |
+| Tag | Source Script | Purpose |
+| :--- | :--- | :--- |
+| `[LAUNCHER]` | `steamos-session-launch` | Handles the main loop, SSoT loading, and the dynamic assembly of the Gamescope command. |
+| `[TRIGGER]` | `steamos-session-select` | Records when a user (or the Dashboard) manually requests a session switch. |
+| `[SDY]` | `sdy`(Wrapper) | Confirms game identification and which specific `.conf` override was loaded.
+| `[CRASH DETECTED]` | `steamos-session-launch` | Indicates that the session lasted less than 5 seconds, triggering the Watchdog recovery. |
 
 ### 🛠️ Need Help Interpreting Logs?
 If you see a `[CRASH DETECTED]` tag or the `[EXECUTION]` string looks incorrect, use these resources:
