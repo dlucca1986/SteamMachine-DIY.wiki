@@ -43,17 +43,23 @@ This is normal on DIY hardware. We include **SteamOS Compatibility Shims** (`jup
 ### 6. Does `sdy` work with non-Steam games?
 Yes! If you add a "Non-Steam Game" to your library, you can still use `sdy %command%` in the launch options to apply per-game prefixes or arguments.
 
+### 7. How do I actually apply my custom game overrides?
+To make Steam use your custom configurations created in the Dashboard, you must use the **Universal Game Wrapper**. 
+* Go to your game's **Properties** in Steam.
+* In the **Launch Options**, type: `sdy %command%`.
+This tells the system to check for a matching `.conf` file in `~/.config/steamOs/games/` before launching the game.
+
 ---
 
 ## 🖥️ Dashboard & Remote Logic
 
-### 7. What is the "Atomic Write" technique?
+### 8. What is the "Atomic Write" technique?
 To ensure system reliability, the Control Center uses **Atomic File Operations**. When you save a configuration or change the next boot session, the data is first written to a temporary file (`.tmp`) and then moved to the final destination. This prevents file corruption if the system loses power exactly during a write operation.
 
-### 8. What is the "Dry Run" feature for?
+### 9. What is the "Dry Run" feature for?
 In the Global Config tab, the **Dry Run** button parses your current settings and generates the exact `gamescope` command line that would be executed at boot. It writes this to the logs without restarting the session, allowing you to debug your variables (like `GS_W` or `GS_FPS`) safely before applying them.
 
-### 9. How do I switch to Desktop Mode?
+### 10. How do I switch to Desktop Mode?
 The system is designed to make switching between modes seamless:
 1. **From Steam (Gaming Mode)**: Use the standard "Switch to Desktop" button within the Steam Power menu.
 2. **From the Desktop**: Use the **"Return to Gaming Mode"** icon located on your desktop to instantly reboot into the Steam UI.
@@ -64,28 +70,34 @@ This ensures a console-like experience without needing to manually use the comma
 
 ## 🔊 Audio & Peripherals
 
-### 10. Why is there no sound in Gaming Mode?
+### 11. Why is there no sound in Gaming Mode?
 This project is designed to work with **Pipewire**. Ensure that `pipewire-alsa`, `pipewire-pulse`, and `wireplumber` are correctly installed. Gamescope requires a functional Pipewire stack to route audio correctly.
 
-### 11. Does Sleep/Wake work like the Steam Deck?
+### 12. Does Sleep/Wake work like the Steam Deck?
 Yes, it uses the standard `systemd-suspend` logic. Success depends on your hardware's S3 or S0ix (Modern Standby) support. Some third-party USB-C docks may require manual re-connection after wake-up.
 
 ---
 
 ## 🛠️ System & Updates
 
-### 12. Will a system update (e.g., pacman -Syu) break the DIY setup?
+### 13. Will a system update (e.g., pacman -Syu) break the DIY setup?
 Since we use a transparent approach based on **Standard Bash Logic** and **Agnostic Paths**, updates are generally safe. The project doesn't lock system files, so a standard update won't overwrite your session settings. 
 
 The only thing to watch for is **Kernel updates**: if you change or update your kernel, make sure to rebuild your **Early KMS** (initramfs) to ensure Gamescope continues to claim the GPU correctly at boot.
 
-### 13. Where are the configuration files?
+### 14. Where are the configuration files?
 The project uses a two-layer configuration system to keep the system stable:
 
 1. **System Master Config (SSoT)**: Located at `/etc/default/steamos-diy`. This file defines system-level paths and user identities. **We recommend not touching this file manually** unless you are an advanced user, as it is the "Source of Truth" for the entire project.
 2. **User Config**: Located at `~/.config/steamOs/config`. This is where you customize your experience (Gamescope variables, performance tweaks, etc.). 
 
 For your convenience, the **User Config** is fully editable via the **Global Config** tab in the Control Center Dashboard, complete with syntax highlighting and safe saving.
+
+### 15. Something is not working. Where can I find the logs?
+Diagnostic is built-in. You can check the logs in two ways:
+1. **Via Dashboard**: Open the "Session Logs" tab in the Control Center to see the output from Gamescope and the session launcher.
+2. **Via Filesystem**: The log file is physically located at the path defined in your Master Config (usually `~/.config/steamOs/session.log`).
+If you ask for help on GitHub, please always attach the output of these logs.
 
 ---
 [⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
