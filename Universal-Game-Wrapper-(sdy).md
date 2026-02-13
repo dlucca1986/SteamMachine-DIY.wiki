@@ -58,6 +58,15 @@ Before sourcing any configuration file, sdy performs a dry-run syntax check: `ba
 
 ---
 
+## 🛠️ Usage in Steam
+To enable the wrapper for any game:
+1. Right-click the game in Steam ➔ **Properties**.
+2. In **Launch Options**, paste:
+   ```bash
+   sdy %command%
+   ```
+---
+
 ## 📊 Logging Output
 To verify if `sdy` has correctly identified your game and applied the right config, check the centralized log.
 
