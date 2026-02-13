@@ -33,8 +33,12 @@
 
 ---
 
-### 🌟 Project Goals
-This project was born from a simple desire: **The seamless experience of SteamOS, with the absolute freedom of Arch Linux and the transparency of Full Open-Source drivers.**
+### 🤝 Join the Project
+I'm always looking for passionate people to join the project! Whether it's coding, testing, or improving the documentation, your help is more than welcome.
+
+* 🚀 **[Become a Contributor](https://github.com/dlucca1986/SteamMachine-DIY/blob/main/CONTRIBUTING.md)**
+* 💬 **[Join the Discussion](https://github.com/dlucca1986/SteamMachine-DIY/discussions)**
+* 📁 **[Main Repository](https://github.com/dlucca1986/SteamMachine-DIY)**
 
 ---
-*Found a bug or have a suggestion? Feel free to open an Issue on the [Main Repository](../../).*
+*Found a bug or have a suggestion? Feel free to [Open an Issue](https://github.com/dlucca1986/SteamMachine-DIY/issues).*
