@@ -8,12 +8,12 @@
 With the **Zero-DM** architecture, everything is captured in a single, user-accessible log file.
 Both `stdout` and `stderr` are redirected to the centralized log: `~/.config/steamOs/session.log`.
 
-| Tag | Purpose |
-| :--- | :--- |
-| `[LAUNCHER]` | General loop activity and identity sourcing. |
-| `[CONFIG]` | Logs the outcome of the DGM parser. |
-| `[EXECUTION]` | Displays the final assembled Gamescope command line. |
-| `[CRASH DETECTED]` | Logs watchdog triggers for premature exits. |
+| Tag | Source Script | Purpose |
+| :--- | :--- | :--- |
+| `[LAUNCHER]` | `steamos-session-launch` | Handles the main loop, SSoT loading, and the dynamic assembly of the Gamescope command. |
+| `[TRIGGER]` | `steamos-session-select` | Records when a user (or the Dashboard) manually requests a session switch. |
+| `[SDY]` | `sdy`(Wrapper) | Confirms game identification and which specific `.conf` override was loaded.
+| `[CRASH DETECTED]` | `steamos-session-launch` | Indicates that the session lasted less than 5 seconds, triggering the Watchdog recovery. |
 
 > [!TIP]
 > You can see these logs without a terminal by visiting the **Session Logs** tab in the Control Center Dashboard.
