@@ -85,5 +85,11 @@ Both `stdout` and `stderr` are redirected to the centralized log: `~/.config/ste
 | `[EXECUTION]` | Displays the final assembled Gamescope command line. |
 | `[CRASH DETECTED]` | Logs watchdog triggers for premature exits. |
 
+### 🛠️ Need Help Interpreting Logs?
+If you see a `[CRASH DETECTED]` tag or the `[EXECUTION]` string looks incorrect, use these resources:
+
+* 🆘 **[Troubleshooting Guide](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Troubleshooting)**
+* 💡 **[Diagnostic Aliases](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Troubleshooting#2-diagnostic-aliases)**
+
 ---
 ⬅️ [Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
