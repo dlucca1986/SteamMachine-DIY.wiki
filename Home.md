@@ -33,7 +33,6 @@
 
 ---
 
----
 ### 🤝 Join the Project
 This project is open to everyone! If you are a developer, a Linux enthusiast, or a gamer who wants to help, I would be happy to have you on board.
 
