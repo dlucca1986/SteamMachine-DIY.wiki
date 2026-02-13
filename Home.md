@@ -33,12 +33,13 @@
 
 ---
 
+---
 ### 🤝 Join the Project
-I'm always looking for passionate people to join the project! Whether it's coding, testing, or improving the documentation, your help is more than welcome.
+This project is open to everyone! If you are a developer, a Linux enthusiast, or a gamer who wants to help, I would be happy to have you on board.
 
-* 🚀 **[Become a Contributor](https://github.com/dlucca1986/SteamMachine-DIY/blob/main/CONTRIBUTING.md)**
-* 💬 **[Join the Discussion](https://github.com/dlucca1986/SteamMachine-DIY/discussions)**
-* 📁 **[Main Repository](https://github.com/dlucca1986/SteamMachine-DIY)**
+* 💡 **Have an idea?** [Open a Feature Request](https://github.com/dlucca1986/SteamMachine-DIY/issues)
+* 🐛 **Found a bug?** [Report it here](https://github.com/dlucca1986/SteamMachine-DIY/issues)
+* 🚀 **Want to contribute?** Feel free to fork the repository and submit a Pull Request!
 
 ---
-*Found a bug or have a suggestion? Feel free to [Open an Issue](https://github.com/dlucca1986/SteamMachine-DIY/issues).*
+*Maintained by **Daniele Lucca** | [Back to Repository](https://github.com/dlucca1986/SteamMachine-DIY)*
