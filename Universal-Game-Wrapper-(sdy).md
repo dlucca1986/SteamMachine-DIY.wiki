@@ -15,7 +15,6 @@ In a standard DIY Steam Machine, customizing launch options (like MangoHud, Game
 ## 🛠️ Technical Workflow
 
 
-
 ### 1. The Discovery Loop (Climbing Logic)
 When a game is launched via Steam, `sdy` intercepts the call, identifies the executable's path, and starts an upward search (up to 3 directory levels). It looks for a `.conf` file in `${GAMES_CONF_DIR}` that matches:
 1.  **The Executable Name**: e.g., `Cyberpunk2077.conf`.
@@ -45,11 +44,12 @@ The engine is designed to ignore generic "noise" folders. If the search hits dir
 ## 🔍 Code Logic Deep-Dive
 
 ### **Atomic Argument Reconstruction**
-To ensure 100% compatibility with complex Steam/Proton arguments, `sdy` reconstructs the command line array using shell expansion:
+To ensure 100% compatibility with complex Steam/Proton arguments, `sdy` reconstructs the command line array. This ensures that the wrapper is placed at the beginning and the extra arguments at the end, without breaking the original path referencing:
+
 ```bash
-# Separates the wrapper, the original arguments, and the extra SSOTH flags
+# Separates the wrapper, original arguments, and extra flags
 set -- "${@:1:$#-1}" "$REAL_PATH"
-exec $FINAL_PRE "$@" $
+exec $FINAL_PRE "$@" $FINAL_ARGS
 ```
 This logic ensures that the wrapper is placed at the beginning and the extra arguments at the end, without breaking the original path referencing required by the game engine.
 
@@ -81,6 +81,9 @@ To verify if `sdy` has correctly identified your game and applied the right conf
 | `[SDY] START` | The official tag for game launch events. |
 | `GAME_ID` | The identified name of the game (Executable or Folder). |
 | `Conf` | The specific `.conf` file loaded (shows `NONE` if using globals only). |
+
+> [!TIP]
+> If the log shows `Conf: NONE`, it means the discovery engine reached the 3-level limit without finding a match. 
 
 ---
 [⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
