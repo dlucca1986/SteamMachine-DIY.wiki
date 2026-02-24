@@ -8,8 +8,6 @@
 
 Everything is captured by the **systemd-journald** service. The Python logic uses a hierarchical logging system (`qlog`) that injects specific tags into the journal.
 
-**Path:** `~/.config/steamos_diy/session.log`
-
 | Tag | Source Script | Purpose |
 | :--- | :--- | :--- |
 | `[CORE]` | `session_launch.py` | Initialization, SSOT loading, and YAML parsing status. |
