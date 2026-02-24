@@ -3,6 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Drivers](https://img.shields.io/badge/Drivers-Full%20Open--Source-orange.svg)](#)
 
+This page provides a technical summary of **SteamMachine-DIY**, an open-source framework designed to transform any standard Linux distribution into a high-performance, console-like gaming environment.
 
 ### 📍 System Requirements
 
