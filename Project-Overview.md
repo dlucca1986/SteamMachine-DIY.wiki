@@ -5,8 +5,6 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Drivers](https://img.shields.io/badge/Drivers-Full%20Open--Source-orange.svg)](#)
 
-> **SteamMachine-DIY** is a script-driven system overlay for Arch Linux centered on a SSOT (Single Source of Truth) architecture. It bridges generic hardware with the SteamOS ecosystem, maintaining a lean system footprint through automated session management.
-
 ---
 
 ### 📍 System Requirements
