@@ -65,14 +65,15 @@ flags:
 
 ### Game Profile Template (`game.example.yaml`)
 ```yaml
-# Example: games.d/Cyberpunk2077.yaml
+# Identification (Used by sdy.py to match the game automatically)
+SDY_ID: 1091500
 
 "GAME_WRAPPER": "mangohud gamemoderun"
 "GAME_EXTRA_ARGS": "--skip-intro"
 
 env_vars:
-  "DXVK_HUD": "fps"
-  "MANGOHUD_CONFIG": "cpu_temp,gpu_temp,fps"
+  "DXVK_HUD": ""
+  "MANGOHUD_CONFIG": ""
 ```
 
 ## 🚀 Future-Proof Design: DGM Engine
