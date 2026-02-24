@@ -34,29 +34,34 @@ Everything is captured by the **systemd-journald** service. The Python logic use
 Add these to your `~/.bashrc` to control the architecture. These commands interact directly with the **Journal** and the **Next Session logic**.
 
 ```
-# --- 📝 JOURNAL MONITORING ---
-# Monitor all project activity in real-time
-alias sdy-logs='journalctl -f -n 100 | grep -E "CORE:|STEAM:|SYSTEM:|ERROR:"'
+# =============================================================================
+# SteamMachine-DIY - Diagnostic Aliases
+# =============================================================================
 
-# View only critical errors from the last 24 hours
-alias sdy-errors='journalctl --since "24h" | grep "ERROR:"'
+# --- 📝 JOURNAL MONITORING ---
+# Monitor project activity in real-time (logs from steamos_diy.service)
+alias sdy-logs='journalctl -u steamos_diy.service -f -n 100'
+
+# Display only critical errors recorded by the service
+alias sdy-errors='journalctl -u steamos_diy.service --priority=3'
 
 # --- 🚀 SESSION MANAGEMENT ---
-# Force a clean switch to Desktop (KDE)
+# Switch session using the official dispatcher (handles KDE logout & Steam shutdown)
 alias sdy-mode-desktop='python3 /usr/local/lib/steamos_diy/session_select.py desktop'
-
-# Force a clean switch to Steam (Game Mode)
 alias sdy-mode-game='python3 /usr/local/lib/steamos_diy/session_select.py steam'
 
 # --- 🛠️ EMERGENCY & RESET ---
-# Check if Gamescope is actually locking the GPU
-alias sdy-status='pgrep -l gamescope || echo "Gamescope is not running"'
+# Check if Gamescope or Steam processes are currently active
+alias sdy-status='pgrep -a gamescope || pgrep -a steam || echo "No gaming session active."'
 
-# Kill current session (The Launcher Watchdog will try to recover)
+# Force terminate the session (session_launch.py watchdog will attempt recovery)
 alias sdy-kill='pkill -9 gamescope && pkill -9 steam'
 
-# Force-release the GPU if the screen is frozen
+# Hardware GPU Reset (use if the screen is frozen or black)
 alias sdy-gpu-fix='sudo fuser -k /dev/dri/card*'
+
+# Restart the entire systemd service unit
+alias sdy-restart='sudo systemctl restart steamos_diy.service'
 ```
 
 ---
