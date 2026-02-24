@@ -7,7 +7,7 @@
 
 ---
 
-## 🧭 Project Navigation (SSOTH Architecture)
+## 🧭 Project Navigation
 
 *This documentation covers the **v1.0.0** architecture, featuring the Single Source of Truth logic, Atomic State management, and Full Open-Source driver integration.*
 
