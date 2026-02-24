@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Drivers](https://img.shields.io/badge/Drivers-Full%20Open--Source-orange.svg)](#)
 
-The **SteamMachine-DIY Installer** is a specialized automation tool that deploys the SSOT architecture. Following the **KISS** philosophy, it performs deep system integration by replacing the standard login flow with a dedicated systemd service architecture.
+This page provides a technical overview of the **SteamMachine-DIY Installer**, a specialized automation tool designed to deploy the SSOT (Single Source of Truth) architecture. Following the **KISS** philosophy, it performs deep system integration by replacing the standard login flow with a dedicated systemd service architecture.
 
 ---
 
