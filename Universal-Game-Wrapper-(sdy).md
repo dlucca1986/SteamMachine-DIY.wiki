@@ -4,32 +4,37 @@
 [![Drivers](https://img.shields.io/badge/Drivers-Full%20Open--Source-orange.svg)](#)
 [![Scope](https://img.shields.io/badge/Scope-Per--Game%20Profiling-green.svg)](#)
 
-This page provides a detailed overview of the **intelligent game discovery system**. The `sdy` binary is a sophisticated **proxy wrapper** designed to intercept game launches and inject custom environments dynamically, eliminating the need for manual launch options in Steam.
+This page provides a technical breakdown of the Game Discovery Engine (sdy.py). This Python-based proxy wrapper intercepts game launches to inject custom environments and configurations dynamically, removing the need for manual launch options within the Steam UI.
 
 ---
 
-## 🧠 Core Philosophy: "Zero-Touch" Configuration
+## 🧠 Game Discovery Engine (`sdy`)
 
-In a standard DIY Steam Machine, customizing launch options (like MangoHud, GameMode, or specific Proton flags) for hundreds of games is a maintenance nightmare. `sdy` solves this by implementing an **Ancestry-Based Discovery** logic. Instead of the user manually linking a config, `sdy` "climbs" the directory tree to identify the game and apply the correct profile.
+In a DIY Steam Machine, customizing launch options (like MangoHud, GameMode, or specific Proton flags) for every game is inefficient. `sdy` solves this by implementing **Identity & Ancestry-Based Discovery**. Instead of the user linking a config manually, `sdy` identifies the game by its **Steam AppID** or by "climbing" the directory tree to find the correct profile.
 
 ---
 
-## 🛠️ Technical Workflow
+### 1. Primary Identification: Steam AppID
+When a game is launched via Steam, `sdy` first checks the `SteamAppId` environment variable. It performs a rapid scan of the `games.d/` directory for any YAML file containing a matching:
 
+* `STEAM_APPID: [ID]`
+* `SDY_ID: [ID]`
 
-### 1. The Discovery Loop (Climbing Logic)
-When a game is launched via Steam, `sdy` intercepts the call, identifies the executable's path, and starts an upward search (up to 3 directory levels). It looks for a `.conf` file in `${GAMES_CONF_DIR}` that matches:
-1.  **The Executable Name**: e.g., `Cyberpunk2077.conf`.
-2.  **The Parent Folder Name**: Crucial for games with generic launchers like `start.exe` or `run.sh`. It will resolve `TheWitcher3.conf` by looking at the directory name containing the binary.
+### 2. The Discovery Loop (Climbing Logic)
+If no AppID is matched, the engine identifies the executable's path and initiates an upward search (up to 3 directory levels). It searches for a `.yaml` file in `games.d/` matching:
 
-### 2. Intelligent Identification & Noise Filtering
-The engine is designed to ignore generic "noise" folders. If the search hits directories like `bin`, `x64`, `dist`, or `common`, it discards them and continues climbing until it finds a unique **Game ID**. This ensures that configurations are tied to the game title, not the technical subfolder.
+* **The Executable Name**: e.g., `Cyberpunk2077.yaml`.
+* **The Parent Folder Name**: Crucial for games with generic launchers like `start.exe`. It will resolve `TheWitcher3.yaml` by inspecting the name of the directory containing the binary.
 
-### 3. Hierarchical Override System
+### 3. Noise Filtering
+The engine is designed to ignore generic "noise" folders. If the search hits directories like `bin`, `x64`, `dist`, or `common`, it discards them and continues climbing until it finds a unique game title.
+
+### 4. Hierarchical Override System
 `sdy` applies settings in a cascading priority (similar to CSS):
-* **Level 1: System Defaults**: Loads the SSOTH Master Config (`/etc/default/steamos-diy`).
-* **Level 2: Global User Defaults**: Loads `~/.config/steamOs/config` (e.g., globally enabling `gamemoderun`).
-* **Level 3: Game-Specific Profile**: If a specific `.conf` is found, it is sourced last, allowing per-game overrides of wrappers or arguments.
+
+* **Level 1: System Defaults (SSoT)**: Loads `/etc/default/steamos_diy.conf`.
+* **Level 2: Global User Defaults**: Loads `~/.config/steamos_diy/config.yaml`.
+* **Level 3: Game-Specific Profile**: Loads the specific `.yaml` from `games.d/`. This layer has the highest priority.
 
 ---
 
@@ -39,24 +44,27 @@ The engine is designed to ignore generic "noise" folders. If the search hits dir
 | :--- | :--- | :--- |
 | `GAME_WRAPPER` | Prefixes the execution command. | `gamemoderun mangohud` |
 | `GAME_EXTRA_ARGS`| Appends flags to the end of the command. | `-skipintro -vulkan` |
-| `GAME_ID` | The identified name of the game for logging. | `ELDEN RING` |
+| `env_vars` | A dictionary of environment variables. | `PROTON_NO_ESYNC: 1` |
 
 ---
 
-## 🔍 Code Logic Deep-Dive
-
 ### **Atomic Argument Reconstruction**
-To ensure 100% compatibility with complex Steam/Proton arguments, `sdy` reconstructs the command line array. This ensures that the wrapper is placed at the beginning and the extra arguments at the end, without breaking the original path referencing:
+To ensure 100% compatibility with complex Steam/Proton arguments, `sdy` utilizes Python's `shlex` and `os.execvpe` to reconstruct the command line array. This ensures that the wrapper is placed at the beginning and the extra arguments at the end, without breaking the original path referencing required by the game engine:
 
-```bash
-# Separates the wrapper, original arguments, and extra flags
-set -- "${@:1:$#-1}" "$REAL_PATH"
-exec $FINAL_PRE "$@" $FINAL_ARGS
+```python
+# The engine builds the final command as a clean list
+full_cmd = shlex.split(str(wrapper)) if wrapper else []
+full_cmd.extend(raw_args)
+if extra:
+    full_cmd.extend(shlex.split(str(extra)))
+
+# Atomic execution handing over the process to the OS
+os.execvpe(executable, full_cmd, os.environ)
 ```
-This logic ensures that the wrapper is placed at the beginning and the extra arguments at the end, without breaking the original path referencing required by the game engine.
 
-**Syntax Safety Net**
-Before sourcing any configuration file, sdy performs a dry-run syntax check: `bash -n "${SPECIFIC_CONF}"` If a user makes a typo in a game-specific `.conf`, the engine logs a warning and falls back to global defaults instead of crashing the game launch.
+**YAML Resilience & Safety**
+
+The engine implements a **Resilient YAML Loader** to ensure system stability. Before applying any configuration, `sdy` performs a safe parse: if a user makes a typo or a syntax error in a game-specific `.yaml` file, the `load_yaml_safe` function catches the exception, logs a `YAML_PARSE_ERR` warning, and automatically falls back to global defaults. This prevents the game launch from crashing even in the presence of corrupted or malformed configuration files.
 
 ---
 
@@ -73,19 +81,19 @@ To enable the wrapper for any game:
 ---
 
 ## 📊 Logging Output
-To verify if `sdy` has correctly identified your game and applied the right config, check the centralized log.
+
+To verify if `sdy` has correctly identified your game and applied the right config, check the centralized log via the **Control Center** or the system journal.
 
 **Real-world Log Example:**
-`[2026-02-13 10:45:12] [SDY] START: Cyberpunk2077 | Conf: Cyberpunk2077.conf`
+`STEAM: Profile via AppID [1091500] -> cyberpunk.yaml`
+`STEAM: EXEC: mangohud gamemoderun Cyberpunk2077...`
 
 | Log Component | Description |
 | :--- | :--- |
-| `[SDY] START` | The official tag for game launch events. |
-| `GAME_ID` | The identified name of the game (Executable or Folder). |
-| `Conf` | The specific `.conf` file loaded (shows `NONE` if using globals only). |
+| `STEAM` | The primary tag for game discovery and launch events. |
+| `Profile via AppID` | Indicates a successful match using the Steam AppID. |
+| `Profile Loaded by Name`| Indicates a match found via Executable or Folder name climbing. |
+| `EXEC` | Shows the final command being executed, including wrappers and extra arguments. |
 
 > [!TIP]
-> If the log shows `Conf: NONE`, it means the discovery engine reached the 3-level limit without finding a match. 
-
----
-[⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
+> If a profile is not found after the 3-level directory climb, the script will skip the "Profile Loaded" message and proceed using only the global environment variables defined in `config.yaml`.
