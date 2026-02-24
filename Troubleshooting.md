@@ -4,10 +4,9 @@
 
 ---
 
-## 🔍 1. Understanding the Session Log
+## 🔍 1. Understanding the System Journal
 
-With the **Zero-DM** architecture, every event is captured in a centralized, user-accessible log file. 
-Under the Python engine, logs are more granular and follow a strict tagging system.
+Everything is captured by the **systemd-journald** service. The Python logic uses a hierarchical logging system (`qlog`) that injects specific tags into the journal.
 
 **Path:** `~/.config/steamos_diy/session.log`
 
