@@ -1,63 +1,109 @@
+# 🎛️ Control Center (Dashboard)
+
 [![Version](https://img.shields.io/badge/Version-1.0.0-green.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Function](https://img.shields.io/badge/Function-System%20Management-orange.svg)](#)
 
-This manual provides a meticulous breakdown of the **Control Center** (`steamos-diy-control`), a **PyQt6** tool,that provides a high-level interface to manage system configurations, hardware diagnostics, and game-specific profiles without ever needing to open a terminal.
+This manual provides a technical breakdown of the **Control Center** (`steamos-diy-control`), a **PyQt6** dashboard that provides a high-level interface to manage system configurations, hardware diagnostics, and game-specific profiles without ever needing to open a terminal.
 
 ---
 
 ## 🏗️ SSoT-Native Architecture
 
-The dashboard is designed to be a direct reflection of the **Single Source of Truth**. Instead of using hardcoded paths, it dynamically queries the master configuration:
+The dashboard is a direct GUI reflection of the **Single Source of Truth**. Instead of using hardcoded paths, it dynamically queries the master configuration:
 
-1.  **Identity Bootstrap**: Upon startup, it reads `/etc/default/steamos-diy` to resolve the `CONSOLE_USER` and environment paths.
-2.  **Dynamic Bridge**: It translates user-friendly GUI actions into shell-compatible configuration changes, ensuring perfect synchronization between the Dashboard and the `steamos-session-launch` script.
+1.  **Identity Bootstrap**: Upon startup, it reads `/etc/default/steamos_diy.conf` to resolve paths for YAML configs, game overrides, and binary handlers.
+2.  **YAML Intelligence**: Unlike standard parsers, the Control Center uses a **Round-Trip YAML engine** (`ruamel.yaml`). This ensures that when you save changes via the GUI, your manual comments, indentation, and formatting in the config files are **preserved**.
 
 ---
 
 ## 📂 Deep Dive: Tab Functionality
 
+### 1. Global Options (Primary System Config)
+This tab acts as the centralized editor for the main `config.yaml` file. It utilizes the **Round-Trip YAML** engine to ensure that user comments and specific document formatting are preserved during the save process.
 
-
-### 1. Global Config (The Engine Room)
-This tab manages the primary system-wide behavior located in `~/.config/steamOs/config`.
-* **Syntax Highlighting**: Features a custom-built highlighter that identifies `GS_` (Gamescope) variables in cyan and `GAME_` (Wrappers) in green.
-* **🔍 Dry Run (The Simulator)**: This is a critical debugging tool. It parses the current editor content and simulates the **DGM Engine** logic. It generates the final command line that *would* be executed and writes it to the logs, allowing you to verify flags (like HDR, Resolution, or Refresh Rates) safely.
-* **Template View**: Toggle between the active editor and the `config.example` template to quickly read informations.
-
-### 2. System Info & Maintenance
-Provides real-time hardware telemetry and critical system tools.
-* **Hardware Specs**: Dynamically extracts Kernel version, CPU model, GPU device, and Memory usage using system calls (`glxinfo`, `uname`, `free`).
-* **Backup & Restore**: Provides a one-click interface for system maintenance. The "Restore" function intelligently launches a separate terminal (`konsole`) with `sudo` privileges to handle sensitive filesystem operations safely.
-
-### 3. Game Overrides (SDY Integration)
-Direct management of the `sdy` discovery engine.
-* **🎯 Target Last Game**: This automation scans the system logs to identify the most recently launched game. If the game is unconfigured, it prompts the user to **auto-create** a new profile (`.conf`) based on a standardized template.
-* **Profile Editor**: Lists all identified game profiles in the `games/` directory for rapid editing and deployment of per-game wrappers (e.g., forcing MangoHud only for specific titles).
-* **Template View**: Toggle between the active editor and the `game.example` template to quickly read informations.
-
-### 4. Session Logs (Real-time Diagnostics)
-A built-in log viewer designed for rapid troubleshooting.
-* **ANSI Filtering**: Automatically strips complex shell escape codes for clean reading.
-* **Semantic Highlighting**: Uses a regex-based engine to color-code `ERROR` and `CRITICAL` events in red, and engine tags like `[LAUNCHER]` or `[SDY]` in blue.
-* **Maintenance**: Includes tools to copy logs to the clipboard or wipe the log file for a fresh debugging session.
+* **Round-Trip YAML Logic**: Powered by `ruamel.yaml`, this system allows the GUI to modify specific keys while respecting the original file's structure and manual annotations.
+* **Visual Syntax Guard**: Employs a `YAMLHighlighter` for real-time feedback. If the YAML structure is broken, the `_highlight_error_line` method paints the background of the offending line in **Red** and the immediate scope in **Orange**.
+* **Action Buttons**:
+    * **Save Configuration**: Triggers `save_config()`. It validates the syntax; if correct, it performs an atomic write to disk.
+    * **Load Template**: Triggers `load_template()`. It fetches the factory-default template from `/etc/default/steamos_diy.conf` to overwrite or recover settings.
+    * **Refresh**: Triggers `load_config()`. Discards unsaved GUI changes and reloads the current state from the filesystem.
+    * **Open Wiki**: Triggers `open_wiki()`. Uses `QDesktopServices` to open the GitHub documentation URL in the system's default browser.
 
 ---
 
-## 🛠️ Internal Transformation Logic
+### 2. Game Overrides (Per-AppID Tuning)
+This tab targets individual game configurations stored in the `games.d` directory. It allows users to create bespoke environments for specific Steam titles without affecting global settings.
 
-The Control Center replicates the **Dynamic Gamescope Mapping (DGM)** logic used in the Bash launcher:
+* **Dynamic Discovery**: A `QComboBox` (Dropdown) scours the configuration directory for both `.yaml` and legacy `.conf` files. 
+* **Action Buttons**:
+    * **Load Profile**: Triggers `load_game_config()`. It joins the selected filename with the system path and populates the editor with the game-specific YAML.
+    * **Save Override**: Triggers `save_game_config()`. It commits the editor’s content to the specific file corresponding to the selected game profile.
+
+---
+
+### 3. Maintenance (System Stats & Recovery)
+This tab provides a read-only telemetry dashboard and handles high-risk filesystem operations through asynchronous workers.
+
+* **Hardware Telemetry**: A `QTimer` refreshes the `update_telemetry()` method every 3 seconds to display:
+    * **Kernel**: Current running version via `uname -r`.
+    * **CPU**: Model name extracted from `/proc/cpuinfo`.
+    * **GPU**: Active vendor and device model parsed via `glxinfo`.
+    * **Memory**: Real-time Total vs. Used RAM in MB.
+* **Asynchronous Workers**: To prevent the interface from freezing, backup and restore tasks are executed in separate daemon threads.
+* **Action Buttons**:
+    * **Create Backup**: Triggers `run_backup()`. It executes a `tar -czf` command in the background to archive the configuration ecosystem into a `.tar.gz` file.
+    * **Restore from Archive**: Triggers `run_restore()`. It opens a file browser and uses `pkexec` (elevated privileges) to run the `restore.py` worker script for re-aligning system shims.
+
+---
+
+### 4. Diagnostics (Journal Analysis & Search)
+The final tab is a post-mortem troubleshooting tool. It provides a static snapshot of the system logs for deep inspection.
+
+* **Snapshot Loading**: Triggers `load_logs()` whenever the tab is selected. It executes `journalctl -u steamos_diy.service` to pull the most recent session history.
+* **Advanced Regex Search**: Features a dedicated search bar and a "Match Case" toggle. The `search_logs()` method uses `QRegularExpression` to highlight every match within the log buffer instantly.
+* **Semantic Color Palette**:
+    * **Red**: Identifies `ERROR:` and `CRITICAL:` tags.
+    * **Orange**: Flags `WARNING:` and `DEBUG:` tags.
+    * **Cyan**: Highlights project metadata like `CORE:`, `STEAM:`, and `SYSTEM:`.
+* **Action Buttons**:
+    * **Refresh Logs**: Re-executes the journal query to update the view with the latest system events.
+    * **Clear View**: Purges the text buffer using `log_display.clear()` to start a fresh analysis.
+
+---
+
+## 🛠️ Method & Button Mapping Table
+
+| Tab Index | Button Label | Connected Method | Technical Result |
+| :--- | :--- | :--- | :--- |
+| **0** | **Save Configuration** | `save_config` | YAML Validation + Atomic Save |
+| **0** | **Load Template** | `load_template` | Template String Injection |
+| **0** | **Refresh** | `load_config` | File Re-read |
+| **0** | **Open Wiki** | `open_wiki` | External URL Launch |
+| **1** | **Load Profile** | `load_game_config` | Targeted File Loading |
+| **1** | **Save Override** | `save_game_config` | Per-Game Profile Write |
+| **2** | **Create Backup** | `run_backup` | Threaded Tar Compression |
+| **2** | **Restore from Archive** | `run_restore` | Privileged `pkexec` Restore |
+| **3** | **Refresh Logs** | `load_logs` | Systemd Journal Snapshot |
+| **3** | **Clear View** | `clear_logs` | Buffer Purge |
+
+---
+
+## 🛠️ Internal Logic: The Round-Trip Engine
+
+The Control Center implements a sophisticated saving logic to ensure the user's manual edits aren't lost:
 
 ```python
-# Pseudo-logic of the DGM Parser in the Control Center
-if key.startswith("GS_"):
-    flag = key.replace("GS_", "--").replace("_", "-")
-    if value == "1":
-        dynamic_flags.append(flag)
-    elif value != "0":
-        dynamic_flags.append(f"{flag} {value}")
+# The dashboard uses Round-Trip parsing to respect user comments
+yaml_parser = YAML()
+yaml_parser.preserve_quotes = True
+yaml_parser.indent(mapping=2, sequence=4, offset=2)
+
+# Logic: Load -> Modify specific keys -> Dump back to file
+data = yaml_parser.load(current_text)
+# ... modifications ...
+yaml_parser.dump(data, file_stream)
 ```
-This ensures that the **Dry Run** simulation is 100% accurate compared to what will actually happen at the next system boot.
 
 ---
 
@@ -65,9 +111,11 @@ This ensures that the **Dry Run** simulation is 100% accurate compared to what w
 
 | Goal | Recommended Action |
 | :--- | :--- |
-| **Debug a Crash** | Open **Session Logs** and look for red `ERROR `tags. |
-| **Verify Resolution** | Use **Dry Run** in the Global Config tab and check the generated command. |
-| **Add a Game Profile** | Launch the game once, then use **Target Last Game** in the Overrides tab. |
+| **Debug a Crash** | Open the **Diagnostics** tab and search for `ERROR:` or `CORE:` tags to identify where the session failed. |
+| **Verify Configuration** | Use the **Global Options** tab; the editor will highlight syntax errors in red and orange if the YAML is invalid. |
+| **Real-time Monitoring** | Run `journalctl -u steamos_diy.service -f` in a terminal to watch the Live Session Manager output. |
+| **System Recovery** | If binary shims or links are broken, use the **Restore from Archive** tool in the Maintenance tab. |
+| **Game Specific Profile** | Use the **Game Overrides** tab to create or edit `.yaml` profiles for specific Steam AppIDs. |
 
 
 ---
