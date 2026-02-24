@@ -1,58 +1,61 @@
-[![Version](https://img.shields.io/badge/Version-1.0.0-green.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
+[![Version](https://img.shields.io/badge/Version-1.0.0-blue.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Drivers](https://img.shields.io/badge/Drivers-Full%20Open--Source-orange.svg)](#)
 
 ---
 
-## 🔍 1. Understanding the Session Log (The Source of Truth)
+## 🔍 1. Understanding the Session Log
 
-With the **Zero-DM** architecture, everything is captured in a single, user-accessible log file.
-Both `stdout` and `stderr` are redirected to the centralized log: `~/.config/steamOs/session.log`.
+With the **Zero-DM** architecture, every event is captured in a centralized, user-accessible log file. 
+Under the Python engine, logs are more granular and follow a strict tagging system.
+
+**Path:** `~/.config/steamos_diy/session.log`
 
 | Tag | Source Script | Purpose |
 | :--- | :--- | :--- |
-| `[LAUNCHER]` | `steamos-session-launch` | Handles the main loop, SSoT loading, and the dynamic assembly of the Gamescope command. |
-| `[TRIGGER]` | `steamos-session-select` | Records when a user (or the Dashboard) manually requests a session switch. |
-| `[SDY]` | `sdy`(Wrapper) | Confirms game identification and which specific `.conf` override was loaded.
-| `[CRASH DETECTED]` | `steamos-session-launch` | Indicates that the session lasted less than 5 seconds, triggering the Watchdog recovery. |
+| `[CORE]` | `session_launch.py` | Initialization, SSOT loading, and YAML parsing status. |
+| `[STEAM]` | `session_launch.py` | Shows the final assembled Gamescope command and Steam UI status. |
+| `[STEAM]` | `sdy.py` | Records game identification (AppID) and applied YAML overrides. |
+| `[SYSTEM]` | `session_launch.py` | Termination signals (SIGTERM/SIGINT) and cleanup operations. |
+| `[ERROR]` | Multiple | Critical failures, YAML syntax errors, or binary missing (e.g., Gamescope not found). |
 
 > [!TIP]
-> You can see these logs without a terminal by visiting the **Session Logs** tab in the Control Center Dashboard.
+> **Real-time Monitoring**: You can view these logs directly within the **Control Center Dashboard** under the "Session Logs" tab with automatic scrolling.
 
 ---
 
 ## 💡 2. Diagnostic Aliases (Terminal Power-User)
-Copy these into your ~/.bashrc to have full control over the Zero-DM architecture from any terminal (including the one in the Control Center).
 
-```ini
+Add these to your `~/.bashrc` to control the Python architecture from any terminal. These aliases are pre-configured to work with the new file structure.
+
+```bash
+# --- 📝 LOG MONITORING ---
 # Monitor the session log in real-time
-alias sdy-logs='tail -f ~/.config/steamOs/session.log'
+alias sdy-logs='tail -f ~/.config/steamos_diy/session.log'
 
-# Monitor ONLY Steam errors (via sdy)
-alias sdy-steam='tail -f ~/.config/steamOs/session.log | grep "\[STEAM_ERR\]"'
-
-# Show last 50 critical errors
-alias sdy-errors='grep -E "\[CRITICAL\]|\[STEAM_ERR\]" ~/.config/steamOs/session.log | tail -n 50'
+# Filter only for errors and warnings
+alias sdy-errors='grep -E "\[ERROR\]|\[WARN\]" ~/.config/steamos_diy/session.log | tail -n 50'
 
 # --- 🚀 SESSION MANAGEMENT ---
-# Check if Gamescope is actually running
-alias sdy-status='pgrep -l gamescope || echo "Steam Mode is NOT running"'
+# Check if Gamescope or Plasma is currently running
+alias sdy-status='pgrep -l gamescope || pgrep -l plasma || echo "No session active"'
 
-# Kill the current session (Watchdog will try to restart it)
+# Kill the current session (Watchdog will trigger recovery)
 alias sdy-kill='pkill -9 gamescope && pkill -9 steam'
 
 # --- 🛠️ EMERGENCY & RESET ---
-# Force-release the GPU (if the screen is stuck)
+# Force-release the GPU if the screen is frozen
 alias sdy-gpu-fix='sudo fuser -k /dev/dri/card*'
 
 # Clean up stale Wayland sockets
 alias sdy-clean-wayland='rm -f /run/user/$(id -u)/wayland-0*'
 
-# --- 🔄 QUICK SWITCH ---
-# Set next boot to Steam and restart session
-alias sdy-mode-game='steamos-session-select steam && sdy-kill'
+# --- 🔄 QUICK SWITCH (Python Logic) ---
+# Set next boot to Steam and restart
+alias sdy-mode-game='echo "steam" > ~/.config/steamos_diy/next_session && sdy-kill'
 
-# Set next boot to Desktop and restart session
-alias sdy-mode-desktop='steamos-session-select desktop && sdy-kill'
+# Set next boot to Desktop and restart
+alias sdy-mode-desktop='echo "desktop" > ~/.config/steamos_diy/next_session && sdy-kill'
 ```
 
 ---
@@ -64,7 +67,7 @@ alias sdy-mode-desktop='steamos-session-select desktop && sdy-kill'
 | `sudo fuser -v /dev/dri/card*` | Identify which process is currently locking the GPU. |
 | `cat /sys/class/drm/*/modes` | List all resolutions natively detected by the Kernel (DRM). |
 | `vulkaninfo --summary` | Verify that the Vulkan stack (Mesa/NVK) is operational. |
-| `cat /tmp/game_launcher.sh` | See the last command generated by the `sdy` wrapper. |
+| `python3 -m py_compile script.py` | Check for syntax errors in the core logic after a manual edit. |
 
 ---
 ⬅️ [Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
