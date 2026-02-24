@@ -1,17 +1,17 @@
 # 📖 Project Overview
 
-[![Version](https://img.shields.io/badge/Version-1.0.0-green.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
+[![Version](https://img.shields.io/badge/Version-1.0.0-blue.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
+[![Code Style: PEP8](https://img.shields.io/badge/Code%20Style-PEP8-brightgreen.svg)](https://www.python.org/dev/peps/pep-0008/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Drivers](https://img.shields.io/badge/Drivers-Full%20Open--Source-orange.svg)](#)
-[![Code Style: PEP8](https://img.shields.io/badge/Code%20Style-PEP8-brightgreen.svg)](https://www.python.org/dev/peps/pep-0008/)
 
-> **SteamMachine-DIY** is a high-performance system overlay for Arch Linux based on the **SSOT** (Single Source of Truth) architecture. It is designed to replicate the SteamOS console experience while keeping the host system clean, hardware-agnostic, and lean.
+> **SteamMachine-DIY** is a script-driven system overlay for Arch Linux centered on a SSOT (Single Source of Truth) architecture. It bridges generic hardware with the SteamOS ecosystem, maintaining a lean system footprint through automated session management.
 
 ---
 
 ### 📍 System Requirements
 
-* **Distribution**: Arch Linux (or any Arch-based rolling release).
+* **Distribution**: Arch Linux / EndeavourOS (or any Arch-based rolling release).
 * **Graphics Stack**: **100% Open Source Drivers** (Mesa).
     * **AMD**: RADV (Mesa)
     * **Intel**: ANV (Mesa)
@@ -24,39 +24,39 @@
 ### 🚀 SSOT Architecture Features
 
 #### 1. Zero-DM & Service-Based Boot
-We eliminate the overhead and potential conflicts of SDDM or GDM. 
-* **Direct DRM Access**: The system launches the session manager as a high-priority service. Gamescope gains exclusive "DRM Master" access, significantly reducing input lag and stutter.
-* **Visual Handover**: The `notify` engine provides clean visual feedback on the TTY during transitions, hiding raw console output for a seamless experience.
+SteamMachine-DIY eliminates the overhead and conflicts of display managers like SDDM or GDM.
+* **Direct DRM Access**: The session manager runs as a high-priority systemd service. Gamescope gains exclusive "DRM Master" access, reducing input lag and stuttering.
+* **Visual Handover**: The integrated `notify` engine provides clean visual banners during transitions, hiding raw TTY output for a seamless experience.
 
 #### 2. Atomic Session Management
-Filesystem integrity is a core principle. Transitions between Gaming Mode and Desktop are handled using **Atomic Write Operations**:
-* **Corruption Proof**: The state file is updated using a temporary buffer and an atomic replace (`os.replace`), ensuring the system never reads a corrupted or partial session state after an unexpected power-off.
-* **Emergency Recovery**: The launcher features active monitoring. If a session fails to stabilize, it automatically triggers a rollback to the Desktop environment.
+Transitions between Gaming Mode and Desktop are handled using **Atomic Write Operations**:
+* **Corruption Proof**: The state file is updated using a temporary buffer and an atomic replace (`os.replace`), ensuring the system never reads a partial state even after an unexpected power-off.
+* **Emergency Recovery**: The launcher features active monitoring. If a session fails to stabilize, it automatically triggers a rollback to the Desktop environment to prevent soft-locks.
 
 #### 3. Dynamic Parameter Mapping
-The launcher acts as a dynamic bridge between your preferences and the GPU.
-* **YAML Manifesto**: All Gamescope flags and variables are defined in `config.yaml`.
-* **Automatic Translation**: The engine parses these entries and maps them into optimized command-line arguments on the fly, allowing for deep tuning without modifying core scripts.
+The launcher removes the need for manual script editing by acting as a dynamic bridge:
+* **YAML Translation**: The engine parses the `config.yaml` manifesto and automatically maps flags and variables into optimized command-line arguments (FSR, HDR, etc.) on the fly.
+* **Zero-Coding Tuning**: Users can modify GPU behavior by editing a simple text file, without touching the Python source code.
 
 #### 4. The `sdy` Discovery Engine
-The `sdy` wrapper is the universal entry point for all games:
-* **Recursive Profile Search**: It climbs up the directory tree to find specific `.yaml` configuration files.
-* **Smart Identity**: Uses `SteamAppId` or folder names to apply per-game tweaks, environment variables, or custom wrappers (like MangoHud or GameMode).
+The universal `sdy` wrapper optimizes game execution:
+* **Recursive Profile Search**: It climbs the directory tree to find specific `.yaml` configurations.
+* **Smart Identity**: Uses `SteamAppId` or directory names to apply per-game tweaks, environment variables, or custom wrappers (MangoHud, GameMode).
 
 ---
 
 ### ⚙️ Centralized Configuration
 
-The system architecture relies on a clear separation between system logic and user preferences:
+The architecture relies on a strict separation between system-wide logic and user-specific preferences:
 
-1. **System Master** (`/etc/default/steamos_diy.conf`): Defines the system identity, user context, and binary paths.
-2. **User Manifesto** (`~/.config/steamos_diy/config.yaml`): Where you define Gamescope parameters and global environment variables.
+1.  **System Master (SSOT)** (`/etc/default/steamos_diy.conf`): Defines core system identity, user context, global binary paths, and log levels.
+2.  **User Manifesto** (`~/.config/steamos_diy/config.yaml`): The primary interface for users to define Gamescope parameters and global environment variables.
 
 #### 📁 Directory Structure
-* **Core Scripts**: `/usr/local/lib/steamos_diy/`
-* **Main Config**: `~/.config/steamos_diy/config.yaml`
-* **Game Profiles**: `~/.config/steamos_diy/games.d/`
-* **State Management**: `/var/lib/steamos_diy/next_session`
+* **Core Logic**: `/usr/local/lib/steamos_diy/` (Binaries and session scripts)
+* **User Config**: `~/.config/steamos_diy/config.yaml` (The "User Manifesto")
+* **Game Profiles**: `~/.config/steamos_diy/games.d/` (Per-game overrides)
+* **State Control**: `/var/lib/steamos_diy/next_session` (Atomic session tracker)
 
 ---
 
@@ -80,11 +80,11 @@ The system architecture relies on a clear separation between system logic and us
 ---
 
 ### 🗑️ Uninstallation
-We believe in total reversibility. The provided `uninstall.sh` will:
-1. Remove all compatibility shims and symbolic links from `/usr/bin/`.
-2. Clean up TTY1 autologin overrides.
-3. Completely remove the SSOTH master configuration and all scripts.
-Your Arch Linux will return to its original state, guaranteed.
+The provided `uninstall.sh` ensures total reversibility:
+1. Removes all compatibility shims and symbolic links.
+2. Restores the original systemd target and login flow.
+3. Completely removes the SSOT configuration and all project-specific scripts.
+4. **Your Arch Linux installation will return to its original state.**
 
 ---
 ⬅️ [Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
