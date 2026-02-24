@@ -30,16 +30,16 @@ In YAML, parameters and values must be enclosed in the **same set of quotes** to
 ---
 
 ## 🎮 Per-Game Overrides (`sdy`)
-**Path:** `~/.config/steamos_diy/games.d/[GameName].yaml`
+**Path:** `~/.config/steamos_diy/games.d/[AnyName].yaml`
 
-While the Global Config handles the "window" (Gamescope), `sdy.py` handles the **individual game execution**. If a specific game needs unique environment variables or a different wrapper, create a profile here.
+While the Global Config handles the "window" (Gamescope), `sdy.py` handles the **individual game execution**. The system identifies the correct profile by scanning the **content** of the files for a matching ID, ensuring that logic remains consistent even if files are renamed.
 
 
+### 🛠️ Key Features
 
-### Configuration Hierarchy
-1.  **Inherit**: If a key is missing or commented out (`#`), the game uses the global value from `config.yaml`.
-2.  **Override**: If defined here, it has higher priority and replaces the global setting for this specific game.
-3.  **Disable**: Set a value to empty quotes `""` to turn off a global feature for this game only.
+* **Identification**: Profiles are linked to games via `SDY_ID:` or `STEAM_APPID:` inside the YAML. This means you can name the file whatever you like (e.g., `cyberpunk_modded.yaml`) and the engine will still find it.
+* **Smart Fallback**: If no ID matches, `sdy` intelligently searches for a profile named after the game's executable, its parent directory, or the provided `eff_name`.
+* **Environment Merging**: Any variable defined in the `env_vars` section here will overwrite the global settings from `config.yaml` for this specific game only.
 
 ---
 
