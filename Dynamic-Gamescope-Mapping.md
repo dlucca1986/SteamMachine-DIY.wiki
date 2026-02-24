@@ -95,7 +95,7 @@ The launcher does not have a hardcoded list of allowed flags. It reads the `flag
 > **Don't struggle with manual file paths!**
 > All configuration templates and active files are centrally managed within the GUI. For a full walkthrough on how to use the editor and the dry-run feature, check out the:
 >
-> 🔍 **[SteamMachine-DIY Control Center Guide]https://github.com/dlucca1986/SteamMachine-DIY/wiki/SteamMachine-DIY-Control-Center**
+> 🔍 **[SteamMachine-DIY Control Center Guide](https://github.com/dlucca1986/SteamMachine-DIY/wiki/SteamMachine-DIY-Control-Center)**
 
 ---
 [⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
