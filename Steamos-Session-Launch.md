@@ -1,103 +1,74 @@
-[![Version](https://img.shields.io/badge/Version-1.0.0-green.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
+# 🚀 Launcher & Session Supervisor
+
+[![Version](https://img.shields.io/badge/Version-1.5.0-green.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Launcher](https://img.shields.io/badge/Launcher-Session%20Supervisor-blue.svg)](#)
 
-This page provides a detailed technical breakdown of the system supervisor.The `steamos-session-launch` is the intelligent heart of the project, operating as a **Persistent Session Loop** that ensures seamless, flicker-free transitions in a **Zero-DM** environment directly from TTY1.
+This page provides a detailed technical breakdown of the system supervisor. The `steamos-session-launch` is the intelligent heart of the project, operating as a **Python-driven Session Manager** that ensures seamless transitions in a **Zero-DM** environment directly from the systemd service.
 
 ---
 
 ## 🏗️ Deep Technical Architecture
 
-### 1. SSOTH Master Initialization
-The launcher relies on the **Single Source of Truth** (`/etc/default/steamos-diy`). Upon startup, it imports system-wide variables that define:
-* **Identity**: `CONSOLE_USER` and `USER_ID` (to handle permissions and paths without hardcoding).
-* **Environment**: Global log paths and session state file locations.
-* **Resilience**: The script will refuse to start if the master config is missing, preventing "undefined state" boots.
+### 1. SSoT Master Initialization
+The launcher relies on the **Single Source of Truth** (`/etc/default/steamos_diy.conf`). Upon startup, it injects system-wide variables directly into the environment:
+* **Path Derivation**: Defines the location of the next session state, user YAML configs, and binary handlers (Steam, Gamescope, Plasma).
+* **Environmental Integrity**: The supervisor validates the SSoT before execution; if the config is missing, it halts to prevent undefined system states.
 
-### 2. Dynamic Gamescope Mapping (DGM) Engine
-The script uses a **Reflective Variable Parser** to build the Gamescope command dynamically from `~/.config/steamOs/config`.
+### 2. Dynamic Gamescope Mapping (DGM)
+The Python-based engine replaces fragile shell parsers with a structured **YAML Manifesto** reader.
 
 #### **The Transformation Logic**
-The script iterates through every variable in the user config starting with `GS_` and applies the following rules:
-* **Lowercase Conversion**: All variable names are converted to lowercase.
-* **Underscore to Hyphen**: Underscores (`_`) are translated to hyphens (`-`) to match Gamescope's native argument syntax (e.g., `GS_max_scale` ➔ `--max-scale`).
-* **Type Handling**:
-    * **Booleans (`=1`)**: Translated to a standalone flag (e.g., `GS_wine_fullscreen=1` ➔ `--wine-fullscreen`).
-    * **Values**: Translated to a flag followed by its value (e.g., `GS_r=144` ➔ `-r 144`).
+The script reads the configuration defined in the SSoT (usually `~/.config/steamos_diy/config.yaml`) and builds the execution string:
+* **Flag Injection**: It parses the `flags` list from the YAML file and appends them to the `gamescope` command.
+* **Environment Overrides**: Custom variables defined in `env_vars` are injected into the session's environment (e.g., MangoHud or resolution overrides).
+* **Safe Execution**: Uses the `subprocess` module with argument arrays, eliminating shell injection risks.
 
-> **Technical Note**: The use of `eval` for the final `LAUNCH_CMD` ensures that the dynamically constructed string of arguments is parsed correctly by the shell as individual parameters, preventing quote-nesting errors.
-
-### 3. Atomic State Switching & Persistence
-The launcher uses a fail-safe mechanism to manage session state:
-* **The "Next Session" Logic**: It reads from `${NEXT_SESSION_FILE}`. If the file is missing or corrupted, it defaults to `steam`.
-* **Atomic Writes**: By using `echo ... > file.tmp && mv file.tmp file`, the script guarantees that the filesystem operation is atomic. This prevents file corruption if a power loss occurs during a session switch.
+### 3. Atomic State Management
+To prevent filesystem corruption during power loss, the supervisor uses **Atomic Writes**:
+* **Hardware Sync**: The supervisor writes the target state to a temporary file, flushes it to the hardware buffer using `os.fsync()`, and then performs an atomic `replace()`.
+* **State Persistence**: The target for the next boot is always read from `/var/lib/steamos_diy/next_session`.
 
 ---
 
-## 🔄 Session Lifecycle & Persistence
-
-The supervisor manages transitions based on how a session ends. Understanding this logic is key to mastering the **Zero-DM** flow.
+## 🔄 Session Lifecycle & Transitions
 
 ### **1. Gaming Mode (Steam) ➔ Desktop**
-* **Exit Flow**: When you select "Switch to Desktop" in Steam, the `steamos-session-select` trigger is called. It writes `desktop` to the state file and terminates the current processes.
-* **Transition**: The launcher loop detects the exit, reads the `desktop` intent, and immediately starts the Plasma session.
+* **Trigger**: When "Switch to Desktop" is selected, `session_select.py` performs an atomic update to the state file and sends a `-shutdown` signal to the Steam client.
+* **Handover**: The supervisor detects the clean exit, identifies the new `desktop` intent, and launches the Wayland compositor.
 
 ### **2. Desktop Mode (Plasma) ➔ Steam**
-* **The Logout Flow**: A clean logout from the Plasma menu terminates the `startplasma-wayland` process. Your script is designed to catch this exit and automatically reset the state:
-  `echo "steam" > next_session`
-* **Result**: A standard **Logout** will always return you to **Gaming Mode** instantly.
+* **The Logout Flow**: A standard logout from Plasma triggers a DBus shutdown signal (`org.kde.Shutdown`).
+* **Automatic Return**: Once the process terminates, the supervisor loop checks the state file. If the intent is `steam`, it returns to Gaming Mode.
 
-### **3. Sticky Session (The Reboot Logic)**
-* **The Persistence Flow**: If you select **Reboot** or **Shutdown** while in Desktop mode, the system kills the launcher script before it can reach the line that resets the state to `steam`.
-* **Result**: Upon the next boot, the launcher reads the last saved state (`desktop`) and returns you to the Desktop. This "Sticky" behavior ensures your environment persists across power cycles.
-
----
-
-## 📂 Configuration Mapping (DGM Examples)
-
-| User Variable | Gamescope Flag | Description |
-| :--- | :--- | :--- |
-| `GS_upscaler=fsr` | `--upscaler fsr` | Enables AMD FidelityFX™ Super Resolution. |
-| `GS_filter_linear=1` | `--filter-linear` | Forces linear filtering for the compositor. |
-| `GS_wine_fullscreen=1` | `--wine-fullscreen` | Optimizes window handling for Wine/Proton games. |
-| `GS_r="144"` | `-r 144` | Sets the target refresh rate for the display. |
-
-> [!TIP]
-> **Master the GS_ Prefix:** To learn how to customize your resolution, filters, and performance flags, check out the:
->
-> 🔍 **[Dynamic Gamescope Mapping Guide](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Dynamic-Gamescope-Mapping)**
+### **3. "Sticky" Sessions (Persistence)**
+* **Persistence Logic**: If the system is rebooted while in Desktop mode, the state file remains set to `desktop`.
+* **Result**: Upon the next power cycle, the launcher reads the last saved state and returns you to the Desktop.
 
 ---
 
-## 🛡️ Watchdog & Crash Recovery (5-Second Rule)
-The supervisor acts as a fail-safe process manager. If any session terminates in **less than 5 seconds**, it is flagged as a crash to prevent infinite boot-loops.
+## 🛡️ Watchdog & Crash Recovery (The 5-Second Rule)
+The supervisor acts as a fail-safe manager to prevent infinite boot-loops.
 
-* **Code Logic**: `if [ $DURATION -lt 5 ]; then ...`
-* **Recovery Procedure**: 
-    * The launcher triggers the `ssoth_banner` with a `CRASH` status (Red TTY output).
-    * The system pauses for 2 seconds to allow logs to be written.
-    * The loop restarts the session attempt.
-
-> [!IMPORTANT]
-> If you are stuck in a crash loop, check `~/.config/steamOs/session.log` for the `[CRASH DETECTED]` tag to identify if the issue is in the Gamescope arguments or a missing driver.
+* **Validation Window**: Every session must persist for at least **5 seconds** (configurable via `VALIDATION_TIMEOUT`) to be considered "Stable".
+* **Emergency Recovery**:
+    * If a session crashes under the timeout, the supervisor flags a `CRASH_DETECTION`.
+    * It automatically forces the next session to **Desktop Mode** as a safe-mode fallback.
 
 ---
 
 ## 📊 Logging & Diagnostics
-Both `stdout` and `stderr` are redirected to the centralized log: `~/.config/steamOs/session.log`.
+The system utilizes a hierarchical logging system controlled by `LOG_LEVEL`.
 
-| Tag | Source Script | Purpose |
+| Tag | Source | Purpose |
 | :--- | :--- | :--- |
-| `[LAUNCHER]` | `steamos-session-launch` | Handles the main loop, SSoT loading, and the dynamic assembly of the Gamescope command. |
-| `[TRIGGER]` | `steamos-session-select` | Records when a user (or the Dashboard) manually requests a session switch. |
-| `[SDY]` | `sdy`(Wrapper) | Confirms game identification and which specific `.conf` override was loaded.
-| `[CRASH DETECTED]` | `steamos-session-launch` | Indicates that the session lasted less than 5 seconds, triggering the Watchdog recovery. |
+| `[CORE]` | `session_launch.py` | Handles loop management, atomic writes, and crash recovery. |
+| `[STEAM]` | `session_launch.py` | Logs Gamescope arguments and Steam client events. |
+| `[SYSTEM]` | `session_select.py` | Records session switch requests (signals to Steam/Plasma). |
 
-### 🛠️ Need Help Interpreting Logs?
-If you see a `[CRASH DETECTED]` tag or for better understanding use these resources:
+### 🛠️ Need Help?
+Check the journal for logs: `journalctl -u steamos_diy.service -f`
 
 * 🆘 **[Troubleshooting Guide](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Troubleshooting)**
-* 💡 **[Diagnostic Aliases](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Troubleshooting#2-diagnostic-aliases)**
-
 ---
-⬅️ [Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
+[⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
