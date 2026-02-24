@@ -53,8 +53,8 @@ These are the fundamental components of the SSOT architecture.
 
 ---
 
-## 🔗 Compatibility Symlinks (SteamOS Shims)
-The installer creates **14 symbolic links** to maintain Steam UI responsiveness and provide a unified CLI experience. This layer "tricks" the Steam Client into thinking it is running on a native Steam Deck.
+## 🔗 Compatibility Symlinks & Architecture Links
+The installer creates **15 symbolic links** to maintain Steam UI responsiveness and ensure the SSOT (Single Source of Truth) architecture is correctly locked into the system.
 
 ### 🛡️ SteamOS UI Shims (Compatibility Layer)
 These shims are essential for the Game Mode interface to handle updates, timezones, and power management without errors.
@@ -70,10 +70,10 @@ These shims are essential for the Game Mode interface to handle updates, timezon
 | `/usr/bin/steamos-update` | `helpers/steamos-update.py` | System-wide compatibility alias. |
 | `/usr/bin/steamos-select-branch` | `helpers/steamos-select-branch.py` | Dummy shim for update channels. |
 
-### 🎮 DIY Command Aliases & Management
-Direct CLI access to the SteamMachine-DIY engine and maintenance utilities for the user.
+### 🎮 DIY Command Aliases & System Integration
+Direct CLI access for the user and core systemd architecture locking.
 
-| Command Alias | Target (Internal Path) | Purpose |
+| Command / System Path | Target (Source Path) | Purpose |
 | :--- | :--- | :--- |
 | `/usr/bin/sdy` | `sdy.py` | Universal Game Discovery Engine. |
 | `/usr/local/bin/sdy` | `sdy.py` | Discovery Engine (High-priority PATH alias). |
@@ -81,8 +81,9 @@ Direct CLI access to the SteamMachine-DIY engine and maintenance utilities for t
 | `/usr/local/bin/sdy-control-center` | `control_center.py` | Launches the PyQt6 Graphical Dashboard. |
 | `/usr/bin/sdy-backup` | `backup_tool.py` | Maintenance: System backup utility. |
 | `/usr/bin/sdy-restore` | `restore.py` | Maintenance: System restore utility. |
+| `/etc/systemd/system/graphical.target.wants/steamos_diy.service` | `/etc/systemd/system/steamos_diy.service` | **Architecture Lock:** Ensures the service starts on boot. |
 
-> **Architecture Note:** All targets reside in `/usr/local/lib/steamos_diy/`. The installer uses `ln -sf` to ensure these links are atomically updated during every installation or repair.
+> **Note:** All script targets reside in `/usr/local/lib/steamos_diy/`. The installer uses `ln -sf` to ensure these 15 links are atomically updated during every installation or repair.
 
 ---
 
