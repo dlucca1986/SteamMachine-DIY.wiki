@@ -3,77 +3,79 @@
 [![Version](https://img.shields.io/badge/Version-1.0.0-green.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Drivers](https://img.shields.io/badge/Drivers-Full%20Open--Source-orange.svg)](#)
+[![Code Style: PEP8](https://img.shields.io/badge/Code%20Style-PEP8-brightgreen.svg)](https://www.python.org/dev/peps/pep-0008/)
 
-> **SteamMachine-DIY** is a system overlay for Arch Linux based on the **SSOTH** (Single Source of Truth) architecture. The goal is to replicate the SteamOS console experience while keeping the system clean, hardware-agnostic, and high-performing.
+> **SteamMachine-DIY** is a high-performance system overlay for Arch Linux based on the **SSOT** (Single Source of Truth) architecture. It is designed to replicate the SteamOS console experience while keeping the host system clean, hardware-agnostic, and lean.
 
 ---
 
 ### 📍 System Requirements
 
-* **Distribution**: Arch Linux / EndeavourOS (or any Arch-based distro).
+* **Distribution**: Arch Linux (or any Arch-based rolling release).
 * **Graphics Stack**: **100% Open Source Drivers** (Mesa).
     * **AMD**: RADV (Mesa)
     * **Intel**: ANV (Mesa)
     * **NVIDIA**: NVK (via `vulkan-nouveau` / Mesa)
-* **Display Manager**: **NONE** (Zero-DM). The system handles the GPU handover directly via TTY1 Autologin.
+* **Display Manager**: **NONE**. The system handles the GPU handover directly via a dedicated **Systemd Service** on TTY1.
 * **Desktop Environment**: **KDE Plasma 6.x** (Wayland).
 
 ---
 
-### 🚀 SSOTH Architecture Features
+### 🚀 SSOT Architecture Features
 
-#### 1. Zero-DM & TTY1 Handover
-We eliminate the overhead of SDDM or GDM. The system logs in automatically on TTY1 and starts the session loop.
-* **Direct GPU Access**: Gamescope gains exclusive "DRM Master" access, significantly reducing input lag.
-* **Visual Banners**: The `ssoth_banner` function provides professional visual feedback during session switches, hiding raw terminal output.
+#### 1. Zero-DM & Service-Based Boot
+We eliminate the overhead and potential conflicts of SDDM or GDM. 
+* **Direct DRM Access**: The system launches the session manager as a high-priority service. Gamescope gains exclusive "DRM Master" access, significantly reducing input lag and stutter.
+* **Visual Handover**: The `notify` engine provides clean visual feedback on the TTY during transitions, hiding raw console output for a seamless experience.
 
-#### 2. Atomic Session Switching
-Filesystem safety is a top priority. Transitions between Gaming Mode and Desktop are handled atomically:
-* **Corruption Proof**: The `next_session` file is updated using a temporary file and a move operation (`mv`), preventing corruption during unexpected power-offs.
-* **Smart Loop**: The launcher constantly monitors the session state, handling Steam crashes by either restarting the session or returning to the desktop safely.
+#### 2. Atomic Session Management
+Filesystem integrity is a core principle. Transitions between Gaming Mode and Desktop are handled using **Atomic Write Operations**:
+* **Corruption Proof**: The state file is updated using a temporary buffer and an atomic replace (`os.replace`), ensuring the system never reads a corrupted or partial session state after an unexpected power-off.
+* **Emergency Recovery**: The launcher features active monitoring. If a session fails to stabilize, it automatically triggers a rollback to the Desktop environment.
 
-#### 3. Dynamic Gamescope Mapping
-The launcher is "intelligent," removing the need for manual script editing.
-* **Automatic Mapping**: Any variable starting with `GS_` in the configuration file is automatically converted into a Gamescope argument (e.g., `GS_UPSCALER=fsr` becomes `--upscaler fsr`).
+#### 3. Dynamic Parameter Mapping
+The launcher acts as a dynamic bridge between your preferences and the GPU.
+* **YAML Manifesto**: All Gamescope flags and variables are defined in `config.yaml`.
+* **Automatic Translation**: The engine parses these entries and maps them into optimized command-line arguments on the fly, allowing for deep tuning without modifying core scripts.
 
 #### 4. The `sdy` Discovery Engine
-The universal `sdy` wrapper optimizes every game launched from Steam:
-* **Recursive Discovery**: It searches for specific configuration files (`.conf`) by climbing up to 3 directory levels.
-* **Smart Identification**: If a game uses a generic executable name (e.g., `start.sh`), `sdy` uses the parent folder name to apply the correct tweaks.
+The `sdy` wrapper is the universal entry point for all games:
+* **Recursive Profile Search**: It climbs up the directory tree to find specific `.yaml` configuration files.
+* **Smart Identity**: Uses `SteamAppId` or folder names to apply per-game tweaks, environment variables, or custom wrappers (like MangoHud or GameMode).
 
 ---
 
 ### ⚙️ Centralized Configuration
 
-The system is built on two fundamental pillars:
+The system architecture relies on a clear separation between system logic and user preferences:
 
-1.  **System Master** (`/etc/default/steamos-diy`): Contains the system identity (`CONSOLE_USER`, `USER_ID`) and global paths.
-2.  **User Config** (`~/.config/steamOs/config`): Where the user defines Gamescope parameters and global environment variables.
+1. **System Master** (`/etc/default/steamos_diy.conf`): Defines the system identity, user context, and binary paths.
+2. **User Manifesto** (`~/.config/steamos_diy/config.yaml`): Where you define Gamescope parameters and global environment variables.
 
 #### 📁 Directory Structure
-* **Main Config**: `~/.config/steamOs/config`
-* **Game Overrides**: `~/.config/steamOs/games/`
-* **Session Logs**: `~/.config/steamOs/session.log`
-* **Next Session Trigger**: `~/.config/steamOs/next_session`
+* **Core Scripts**: `/usr/local/lib/steamos_diy/`
+* **Main Config**: `~/.config/steamos_diy/config.yaml`
+* **Game Profiles**: `~/.config/steamos_diy/games.d/`
+* **State Management**: `/var/lib/steamos_diy/next_session`
 
 ---
 
 ### 📦 Essential Core Packages
-* 🚀 **Gamescope**: Valve's micro-compositor.
-* 🎮 **Steam**: Running in `-gamepadui` for the full console feel.
-* 📊 **MangoHud**: Performance monitoring overlay.
-* ⚡ **GameMode**: Real-time system optimization daemon.
-* 🖥️ **PyQt6**: Powers the graphical **Control Center**.
+* 🚀 **Gamescope**: Valve's micro-compositor for Wayland.
+* 🎮 **Steam**: Running in `-gamepadui` mode.
+* 📊 **MangoHud**: Vulkan/OpenGL performance overlay.
+* ⚡ **GameMode**: Feral Interactive’s system optimizer.
+* 🖥️ **PyQt6**: Powers the **Control Center** dashboard.
 
 ---
 
 ### ➕ Optional Packages
 
-* [Goverlay](https://github.com/benjamimgois/goverlay): Graphical interface for MangoHud and vkBasalt.
-* [LACT](https://github.com/ilya-zlobintsev/LACT): Control your AMD, Nvidia, or Intel GPU.
-* [Bottles](https://github.com/bottlesdevs/Bottles): Run Windows software and games.
-* [ProtonUp-Qt](https://davidotek.github.io/protonup-qt/): Manage Proton-GE and Wine-GE versions.
-* [Lutris](https://lutris.net/): Central interface for all your game libraries.
+* **[Goverlay](https://github.com/benjamimgois/goverlay)**: Graphical interface for MangoHud and vkBasalt.
+* **[LACT](https://github.com/ilya-zlobintsev/LACT)**: Control your AMD, Nvidia, or Intel GPU.
+* **[Bottles](https://github.com/bottlesdevs/Bottles)**: Run Windows software and games.
+* **[ProtonUp-Qt](https://davidotek.github.io/protonup-qt/)**: Manage Proton-GE and Wine-GE versions.
+* **[Lutris](https://lutris.net/)**: Central interface for all your game libraries.
 
 ---
 
