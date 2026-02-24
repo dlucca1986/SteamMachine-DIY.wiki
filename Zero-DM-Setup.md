@@ -1,6 +1,6 @@
 # 🛰️ Boot Sequence & Systemd Architecture
 
-[![Version](https://img.shields.io/badge/Version-1.0.0-green.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
+[![Version](https://img.shields.io/badge/Version-1.5.0-green.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
 [![Logic](https://img.shields.io/badge/Logic-Systemd%20Service%20Architecture-blue.svg)](#)
 
 This page explains how SteamMachine-DIY achieves a **Display Manager-less boot**. By replacing traditional login managers (GDM/SDDM) with a dedicated systemd service, we ensure a "direct-to-GPU" experience with zero overhead and professional session handling.
@@ -36,4 +36,58 @@ Depending on your distribution and toolchain, perform one of the following:
 2. **Rebuild:** `sudo mkinitcpio -P`
 
 #### **B. For Systems using `dracut` (EndeavourOS / Modern Defaults)**
-1. **Remove package
+1. **Remove package:** `sudo pacman -Rs plymouth` (Dracut will automatically exclude it from the next build if it is no longer installed).
+2. **Rebuild:** `sudo dracut-rebuild` (or `reinstall-kernels` depending on the distro).
+
+### **Step 2: Cleanup Bootloader Params**
+You must remove the `splash` flag from your kernel command line.
+
+#### **If using GRUB:**
+1. Edit `/etc/default/grub` and remove `splash` from `GRUB_CMDLINE_LINUX_DEFAULT`.
+2. Update config: `sudo grub-mkconfig -o /boot/grub/grub.cfg`
+
+#### **If using systemd-boot:**
+1. Edit your entry file in `/boot/loader/entries/*.conf` (or `/etc/kernel/cmdline`).
+2. Remove the `splash` flag from the options.
+
+> [!TIP]
+> With **Early KMS** enabled, the transition from the BIOS logo to Gamescope is so fast that Plymouth actually adds unnecessary latency to the perceived boot time.
+
+---
+
+## 🖥️ 4. Session Handover (Steam ↔ Desktop)
+The transition between Gaming Mode and Desktop Mode is managed by the **Session Switcher** logic:
+
+* **State Management**: `session_select.py` performs an atomic update to `/var/lib/steamos_diy/next_session`, writing either `steam` or `desktop`.
+* **Clean Exit**: 
+    * To exit **Steam**: We send a `-shutdown` signal to the Steam client.
+    * To exit **Desktop**: We trigger a logout via DBus using `qdbus6 org.kde.Shutdown /Shutdown logout`.
+* **Re-Initialization**: Once the current session exits, `steamos_diy.service` detects the termination and immediately restarts, reading the new target from the state file.
+
+---
+
+## 🔄 5. Why this is superior
+| Feature | Traditional DM (SDDM/GDM) | SteamMachine-DIY |
+| :--- | :--- | :--- |
+| **Resources** | High (Background GUI processes) | **Zero** (Only the active session runs) |
+| **Input Lag** | Higher (Multiple compositor layers) | **Minimal** (Direct TTY/Gamescope Control) |
+| **Boot Speed** | Slower (Wait for DM/Splash) | **Instant** (Parallel Service Start) |
+
+---
+
+## 💡 6. Post-Installation Tips
+
+### Disable Plasma Splash Screen
+For a true "Console-like" experience, it is highly recommended to disable the KDE Plasma Splash Screen after your first login:
+1. Go to **System Settings** > **Colors & Themes** > **Splash Screen**.
+2. Select **None** and click **Apply**.
+*This prevents visual flickering during the handover between the systemd service and the Wayland compositor.*
+
+---
+
+## 🛡️ Security & Remote Access
+* **TTY1 Isolation**: Autologin is strictly hardware-bound to TTY1 and the local seat.
+* **Remote Security**: SSH and other network services remain fully protected by standard password/key authentication.
+
+---
+[⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
