@@ -68,8 +68,28 @@ flags:
 
 ### Game Profile Template (`game.example.yaml`)
 ```yaml
+# Example: games.d/Cyberpunk2077.yaml
 
-While the Global Config handles the "window" (Gamescope), `sdy.py` handles the **individual game execution**. If a specific game needs unique environment variables or a different wrapper, create
+"GAME_WRAPPER": "mangohud gamemoderun"
+"GAME_EXTRA_ARGS": "--skip-intro"
+
+env_vars:
+  "DXVK_HUD": "fps"
+  "MANGOHUD_CONFIG": "cpu_temp,gpu_temp,fps"
+```
+
+## 🚀 Future-Proof Design: DGM Engine
+The **Dynamic Gamescope Mapping (DGM)** logic ensures the system is "indestructible" against Gamescope updates.
+
+The launcher does not have a hardcoded list of allowed flags. It reads the `flags`: list from your YAML and injects them directly into the command line.
+
+* **Find a new flag**: Check `gamescope --help` for new features or the provided `gamescope.example`
+
+* **Add it**: Simply add a new line to your `flags`: list in `config.yaml`.
+
+* **Instant Support**: Upon the next boot, the new feature is active without any script updates.
+
+---
 
 > [!TIP]
 > **Don't struggle with manual file paths!**
