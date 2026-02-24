@@ -1,82 +1,57 @@
-[![Version](https://img.shields.io/badge/Version-1.0.0-green.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Performance](https://img.shields.io/badge/Performance-Zero%20Overhead-orange.svg)](#)
+# 🛰️ Boot Sequence & Systemd Architecture
 
-This page explains how the system **bypasses traditional Display Managers** (like SDDM or GDM). By leveraging systemd overrides and shell profile triggers, we achieve a **direct-to-GPU** boot process that mimics the behavior of a dedicated gaming console.
+[![Version](https://img.shields.io/badge/Version-1.5.0-green.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
+[![Logic](https://img.shields.io/badge/Logic-Systemd%20Service%20Architecture-blue.svg)](#)
 
----
-
-## 🛠️ 1. The Systemd Override (TTY1 Autologin)
-
-Instead of a login screen, we use a **systemd drop-in configuration** to tell the system: *"Log this user in automatically on TTY1 as soon as the kernel is ready."*
-
-**Path:** `/etc/systemd/system/getty@tty1.service.d/override.conf`
-
-```ini
-[Service]
-# Resetting the original ExecStart from the default getty service
-ExecStart=
-
-# The installer replaces [USERNAME] with your actual user during setup.
-# The '-' before the path tells systemd to ignore the exit code if it fails.
-ExecStart=-/sbin/agetty --skip-login --nonewline --noissue --autologin [USERNAME] --noclear %I $TERM
-```
-
-## 🔍 Breakdown of the flags:
-* `--skip-login`: Skips the username/password prompt.
-
-* `--nonewline` `--noissue`: Keeps the boot sequence clean from system messages.
-
-* `--autologin`: The "magic" flag that boots directly into the user session.
-
-* `--noclear`: Prevents the screen from flickering or clearing during the handover from the kernel to the shell.
+This page explains how SteamMachine-DIY achieves a **Display Manager-less boot**. By replacing traditional login managers (GDM/SDDM) with a dedicated systemd service, we ensure a "direct-to-GPU" experience with zero overhead and professional session handling.
 
 ---
 
-## 🚀 2. The Bash Profile Trigger
-Once the user is logged in automatically, we need a way to start the Steam session. We use the `~/.bash_profile` as our **Entry Point**.
+## 🏗️ 1. The Graphical Target Integration
+Traditional Linux desktops rely on a Display Manager to reach the `graphical.target`. SteamMachine-DIY overrides this flow:
 
-**Logic implemented** in `~/.bash_profile`:
-
-```ini
-if [[ -z $DISPLAY && $(tty) == /dev/tty1 ]]; then
-    # Source the Master Config (SSOTH)
-    source /etc/default/steamos-diy
-    
-    # Launch the supervisor loop
-    exec steamos-session-launch
-fi
-```
-
-**Why this is superior to a Display Manager**:
-
-* **Zero Resource Waste**: No background X11/Wayland sessions are running before you start the game.
-
-* **Direct GPU Access**: Gamescope gets exclusive control over the TTY, reducing input lag and potential crashes.
-
-* **Immersive Experience**: The user never sees a "Linux Desktop" unless they explicitly choose to switch to it.
+* **Target Locking**: The installer sets the system default to `graphical.target`.
+* **Service Hijacking**: We disable standard Display Managers and inject `steamos_diy.service` as the primary provider for the graphical session.
+* **Hard Lock**: The service is linked directly into `/etc/systemd/system/graphical.target.wants/`, ensuring it starts as soon as the GPU drivers are ready.
 
 ---
 
-## 🔄 3. The Handover Workflow
-* **Boot**: The Linux kernel starts and loads drivers (Early KMS).
+## 🚀 2. The Core Service (`steamos_diy.service`)
+Instead of a simple autologin script, we use a formal systemd service unit. This allows for better process supervision and security.
 
-* **Autologin**: `agetty` logs you in on TTY1 without asking for credentials.
-
-* **Detection**: Your shell profile sees you are on TTY1 and realizes you aren't in a GUI yet.
-
-* **Execution**: The `steamos-session-launch` takes over and starts the Gamescope loop.
+**Key features of our implementation:**
+* **PAM Integration**: By using `PAMName=login`, the service initializes a real user session. This grants the system permission to access sound (Pipewire/ALSA) and hardware acceleration without root.
+* **TTY Exclusive Control**: The service takes control of `/dev/tty1`, preventing "blinking cursors" or kernel messages from interrupting the splash transition.
+* **Automatic Recovery**: If the session crashes, systemd's `Restart=always` policy attempts to recover the UI within 2 seconds.
 
 ---
 
-## 🛡️ Security Note
-Since this is a gaming console environment, **Autologin** is enabled for convenience. However:
+## 🎨 3. Splash Boot & Visual Handover
+To achieve a "Console-like" flicker-free boot, the system follows this chain:
 
-* The autologin is **restricted to TTY1**.
+1. **Early KMS**: The GPU driver (amdgpu/i915/nouveau) is loaded inside the `initramfs`.
+2. **Silent Boot**: The installer assumes the use of kernel parameters like `quiet loglevel=3 rd.systemd.show_status=auto rd.udev.log_level=3`.
+3. **Seamless Transition**:
+   * The Kernel shows the vendor logo (BGRT).
+   * Systemd starts `steamos_diy.service` in the background.
+   * Gamescope takes over the frame buffer immediately, replacing the boot logo with the Steam Deck animation.
 
-* Physical access to the machine is required.
+---
 
-* Remote access (SSH) still requires standard password/key authentication.
+## 🔄 4. Why this is superior to Display Managers
+| Feature | Traditional DM (SDDM/GDM) | SteamMachine-DIY |
+| :--- | :--- | :--- |
+| **Resources** | High (Background GUI processes) | **Zero** (Only the game runs) |
+| **Input Lag** | Higher (Multiple layers) | **Minimal** (Direct TTY Control) |
+| **Boot Speed** | Slower (Wait for DM to load) | **Instant** (Parallel Service Start) |
+| **Stability** | Depends on X11/Wayland server | **Isolated** (Atomic Session) |
+
+---
+
+## 🛡️ Security & Remote Access
+* **TTY1 Isolation**: Autologin is strictly hardware-bound to TTY1.
+* **No Password Prompt**: The machine boots directly to the session for a console experience.
+* **Remote Security**: SSH and other network services remain fully protected by standard password/key authentication.
 
 ---
 [⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
