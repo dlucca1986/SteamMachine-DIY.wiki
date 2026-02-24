@@ -59,6 +59,16 @@ The transition between Gaming Mode and Desktop Mode is managed by the **Session 
 
 ---
 
+## 6.💡 Post-Installation Tips
+
+### Disable Splash Screen
+For a true "Console-like" experience and faster boot times, it is highly recommended to disable the KDE Plasma Splash Screen dopo il primo login:
+1. Go to **System Settings** > **Colors & Themes** > **Splash Screen**.
+2. Select **None** and click **Apply**.
+*This prevents visual flickering during the handover between the systemd service and the Wayland compositor.*
+
+---
+
 ## 🛡️ Security & Remote Access
 * **TTY1 Isolation**: Autologin is strictly hardware-bound to TTY1 and the local seat.
 * **Remote Security**: SSH and other network services remain fully protected by standard password/key authentication.
