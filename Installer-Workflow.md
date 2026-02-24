@@ -25,11 +25,12 @@ The installer implements the **Single Source of Truth** strategy:
 * **Binary Hierarchy:** All core Python logic is placed in `/usr/local/lib/steamos_diy/`.
 * **State Management:** The file used to track the session state is stored at `/var/lib/steamos_diy/next_session`.
 
-### 4. SteamOS Compatibility Shims
-To ensure the Steam UI functions correctly without reporting errors, the installer creates **15 symbolic links**:
-* **Polkit Helpers:** Deploys shims to `/usr/bin/steamos-polkit-helpers/` for BIOS and system updates.
-* **System Binaries:** Links DIY tools to standard paths like `/usr/bin/steamos-session-select`, `/usr/bin/steamos-update`, and `/usr/bin/jupiter-biosupdate`.
-* **Discovery Engine:** Links the `sdy` discovery tool to both `/usr/bin/sdy` and `/usr/local/bin/sdy`.
+### 4. SteamOS Compatibility Shims (Transparency Note)
+To ensure the Steam UI functions correctly without reporting errors, the installer creates **14 symbolic links** (7 UI Compatibility Shims + 7 DIY Command Aliases). These links "trick" Steam into thinking it is running on a native Steam Deck by providing expected paths for BIOS updates, system utilities, and session management.
+
+* **Polkit Helpers:** Deploys critical shims to `/usr/bin/steamos-polkit-helpers/` for Timezone, BIOS, and System Update management.
+* **System Binaries:** Links DIY tools to standard SteamOS paths like `/usr/bin/steamos-update` and `/usr/bin/jupiter-biosupdate`.
+* **Discovery Engine:** For maximum accessibility, the `sdy` discovery tool is linked to both `/usr/bin/sdy` and `/usr/local/bin/sdy`.
 
 ### 5. Systemd Service Integration (The Core Architecture)
 We replace the traditional login screen with a custom system-level service:
