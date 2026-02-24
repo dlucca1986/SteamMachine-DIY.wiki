@@ -29,7 +29,9 @@ Handles critical system-level operations.
 An advanced editor for global configuration (`config.yaml`).
 * **YAML Editor**: Features line numbers and auto-indentation.
 * **Syntax Highlighting**: Dynamic highlighting for keys, values, comments, and numbers.
-* **Validation**: Before saving, code is validated via `ruamel.yaml`. If an error is detected, the offending line is highlighted in **Red**.
+* **Smart Validation**: Before saving, code is validated via `ruamel.yaml`. In case of error, the UI provides **dual-layer highlighting**:
+    * **Red**: Marks the exact line where the parser failed.
+    * **Orange**: Marks the preceding line, helping to identify root causes like unclosed quotes or indentation slips.
 * **Beautify**: A function to automatically fix incorrect tabulations and spacing.
 
 ### 4. Game Overrides (Tab Index 3)
@@ -77,7 +79,7 @@ The diagnostics system provides a snapshot of system logs for deep inspection.
 
 ## 🛠️ Internal Logic: The Round-Trip Engine
 
-The Control Center implements a sophisticated saving logic to ensure the user's manual edits aren't lost:
+* **SSoT Sync**: On startup, the dashboard automatically injects variables from `/etc/default/steamos_diy.conf` into the application environment, ensuring the UI is always in sync with the system's "Single Source of Truth".
 
 ```python
 # The dashboard uses Round-Trip parsing to respect user comments
