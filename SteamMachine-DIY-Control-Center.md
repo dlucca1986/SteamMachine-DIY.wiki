@@ -8,86 +8,72 @@ This manual provides a technical breakdown of the **Control Center** (`steamos-d
 
 ---
 
-## 🏗️ SSoT-Native Architecture
+## 📂 UI Navigation & Tab Logic
 
-The dashboard is a direct GUI reflection of the **Single Source of Truth**. Instead of using hardcoded paths, it dynamically queries the master configuration:
+### 1. Diagnostics (Tab Index 0)
+The default tab for real-time monitoring and troubleshooting.
+* **Component Filter**: Filters system journal messages by specific tags (`CORE`, `STEAM`, `SYSTEM`).
+* **Log Sanitization**: Utilizes the `LogFilter` class to suppress repetitive messages and clean up timestamps, making the logs more readable.
+* **Export**: Allows copying logs to the clipboard or exporting a comprehensive support file.
 
-1.  **Identity Bootstrap**: Upon startup, it reads `/etc/default/steamos_diy.conf` to resolve paths for YAML configs, game overrides, and binary handlers.
-2.  **YAML Intelligence**: Unlike standard parsers, the Control Center uses a **Round-Trip YAML engine** (`ruamel.yaml`). This ensures that when you save changes via the GUI, your manual comments, indentation, and formatting in the config files are **preserved**.
+### 2. Maintenance (Tab Index 1)
+Handles critical system-level operations.
+* **System Management**:
+    * **Switch to Steam**: Switches the boot session (Game Mode).
+    * **Edit SSoT**: Opens `/etc/default/steamos_diy.conf` with root privileges via external editors (Kate/Kwrite).
+    * **Clean Logs**: Executes a journal "vacuum" to reclaim disk space.
+    * **Reboot**: Triggers an immediate system reboot.
+* **Backup & Restore**: Manages the creation and restoration of configuration archives in `.tar.gz` format.
 
----
+### 3. Global Options (Tab Index 2)
+An advanced editor for global configuration (`config.yaml`).
+* **YAML Editor**: Features line numbers and auto-indentation.
+* **Syntax Highlighting**: Dynamic highlighting for keys, values, comments, and numbers.
+* **Validation**: Before saving, code is validated via `ruamel.yaml`. If an error is detected, the offending line is highlighted in **Red**.
+* **Beautify**: A function to automatically fix incorrect tabulations and spacing.
 
-## 📂 Deep Dive: Tab Functionality
-
-### 1. Global Options (Primary System Config)
-This tab acts as the centralized editor for the main `config.yaml` file. It utilizes the **Round-Trip YAML** engine to ensure that user comments and specific document formatting are preserved during the save process.
-
-* **Round-Trip YAML Logic**: Powered by `ruamel.yaml`, this system allows the GUI to modify specific keys while respecting the original file's structure and manual annotations.
-* **Visual Syntax Guard**: Employs a `YAMLHighlighter` for real-time feedback. If the YAML structure is broken, the `_highlight_error_line` method paints the background of the offending line in **Red** and the immediate scope in **Orange**.
-* **Action Buttons**:
-    * **Save Configuration**: Triggers `save_config()`. It validates the syntax; if correct, it performs an atomic write to disk.
-    * **Load Template**: Triggers `load_template()`. It fetches the factory-default template from `/etc/default/steamos_diy.conf` to overwrite or recover settings.
-    * **Refresh**: Triggers `load_config()`. Discards unsaved GUI changes and reloads the current state from the filesystem.
-    * **Open Wiki**: Triggers `open_wiki()`. Uses `QDesktopServices` to open the GitHub documentation URL in the system's default browser.
-
----
-
-### 2. Game Overrides (Per-AppID Tuning)
-This tab targets individual game configurations stored in the `games.d` directory. It allows users to create bespoke environments for specific Steam titles without affecting global settings.
-
-* **Dynamic Discovery**: A `QComboBox` (Dropdown) scours the configuration directory for both `.yaml` and legacy `.conf` files. 
-* **Action Buttons**:
-    * **Load Profile**: Triggers `load_game_config()`. It joins the selected filename with the system path and populates the editor with the game-specific YAML.
-    * **Save Override**: Triggers `save_game_config()`. It commits the editor’s content to the specific file corresponding to the selected game profile.
+### 4. Game Overrides (Tab Index 3)
+Management of per-game profiles (AppID).
+* **Scan History**: Scans system logs from the last 24 hours to automatically identify recently launched games.
+* **Auto-Profile**: Automatically generates a YAML template if no profile exists for the selected game.
+* **Storage**: Saves configurations in the dedicated `games.d/` directory.
 
 ---
 
-### 3. Maintenance (System Stats & Recovery)
-This tab provides a read-only telemetry dashboard and handles high-risk filesystem operations through asynchronous workers.
+## 🛠️ Method Mapping Table
 
-* **Hardware Telemetry**: A `QTimer` refreshes the `update_telemetry()` method every 3 seconds to display:
-    * **Kernel**: Current running version via `uname -r`.
-    * **CPU**: Model name extracted from `/proc/cpuinfo`.
-    * **GPU**: Active vendor and device model parsed via `glxinfo`.
-    * **Memory**: Real-time Total vs. Used RAM in MB.
-* **Asynchronous Workers**: To prevent the interface from freezing, backup and restore tasks are executed in separate daemon threads.
-* **Action Buttons**:
-    * **Create Backup**: Triggers `run_backup()`. It executes a `tar -czf` command in the background to archive the configuration ecosystem into a `.tar.gz` file.
-    * **Restore from Archive**: Triggers `run_restore()`. It opens a file browser and uses `pkexec` (elevated privileges) to run the `restore.py` worker script for re-aligning system shims.
+| Tab | Action | Method | Logic |
+| :--- | :--- | :--- | :--- |
+| **0** | Load Logs | `load_logs()` | `journalctl -u steamos_diy.service` |
+| **1** | Clean Logs | `cleanup_logs_privileged()` | `pkexec journalctl --vacuum-time=1s` |
+| **1** | Backup | `run_backup()` | Background Thread + `tar` |
+| **2** | Save Config | `_atomic_save()` | YAML Validation + Atomic Write |
+| **2** | Beautify | `beautify_yaml()` | `ruamel.yaml` round-trip fix |
+| **3** | Scan Games | `refresh_detected_games()` | Regex parsing of `chdir` and `gameID` logs |
 
 ---
 
-### 4. Diagnostics (Journal Analysis & Search)
-The final tab is a post-mortem troubleshooting tool. It provides a static snapshot of the system logs for deep inspection.
+## 🎨 YAML Syntax Palette
+* **Comments**: Grey (`#7f8c8d`)
+* **Keys**: Blue (`#3498db`)
+* **Strings**: Yellow (`#f1c40f`)
+* **Numbers**: Orange (`#e67e22`)
+* **Errors**: Red Background (`#e74c3c`)
 
-* **Snapshot Loading**: Triggers `load_logs()` whenever the tab is selected. It executes `journalctl -u steamos_diy.service` to pull the most recent session history.
-* **Advanced Regex Search**: Features a dedicated search bar and a "Match Case" toggle. The `search_logs()` method uses `QRegularExpression` to highlight every match within the log buffer instantly.
+---
+
+## 🔍 Log Analysis Features
+The diagnostics system provides a snapshot of system logs for deep inspection.
+
+* **Snapshot Loading**: Triggers `load_logs()` whenever the tab is selected to pull the most recent session history.
+* **Filtering**: The `LogFilter` identifies unique messages by stripping timestamps and PIDs, preventing UI clutter from repeating errors.
 * **Semantic Color Palette**:
     * **Red**: Identifies `ERROR:` and `CRITICAL:` tags.
     * **Orange**: Flags `WARNING:` and `DEBUG:` tags.
-    * **Cyan**: Highlights project metadata like `CORE:`, `STEAM:`, and `SYSTEM:`.
+    * **Cyan**: Highlights project metadata such as `CORE:`, `STEAM:`, and `SYSTEM:`.
 * **Action Buttons**:
-    * **Refresh Logs**: Re-executes the journal query to update the view with the latest system events.
-    * **Clear View**: Purges the text buffer using `log_display.clear()` to start a fresh analysis.
-
----
-
-## 🛠️ Method & Button Mapping Table
-
-| Tab Index | Button Label | Connected Method | Technical Result |
-| :--- | :--- | :--- | :--- |
-| **0** | **Save Configuration** | `save_config` | YAML Validation + Atomic Save |
-| **0** | **Load Template** | `load_template` | Template String Injection |
-| **0** | **Refresh** | `load_config` | File Re-read |
-| **0** | **Open Wiki** | `open_wiki` | External URL Launch |
-| **1** | **Load Profile** | `load_game_config` | Targeted File Loading |
-| **1** | **Save Override** | `save_game_config` | Per-Game Profile Write |
-| **2** | **Create Backup** | `run_backup` | Threaded Tar Compression |
-| **2** | **Restore from Archive** | `run_restore` | Privileged `pkexec` Restore |
-| **3** | **Refresh Logs** | `load_logs` | Systemd Journal Snapshot |
-| **3** | **Clear View** | `clear_logs` | Buffer Purge |
-
----
+    * **Copy to Clipboard**: Copies the sanitized buffer for external sharing.
+    * **Export Support Log**: Generates a diagnostic file for troubleshooting
 
 ## 🛠️ Internal Logic: The Round-Trip Engine
 
