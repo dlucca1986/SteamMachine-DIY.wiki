@@ -5,6 +5,8 @@
 
 This page provides a technical summary of **SteamMachine-DIY**, an open-source framework designed to transform any standard Linux distribution into a high-performance, console-like gaming environment.
 
+---
+
 ### 📍 System Requirements
 
 * **Distribution**: Arch Linux / EndeavourOS (or any Arch-based rolling release).
