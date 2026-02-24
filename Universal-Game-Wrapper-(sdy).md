@@ -8,38 +8,27 @@ This page provides a technical breakdown of the Game Discovery Engine (sdy.py). 
 
 ---
 
-## 🧠 Game Discovery Engine (`sdy`)
+## 🧠 How it Works (The Discovery Logic)
 
-In a DIY Steam Machine, customizing launch options (like MangoHud, GameMode, or specific Proton flags) for every game is inefficient. `sdy` solves this by implementing **Identity & Ancestry-Based Discovery**. Instead of the user linking a config manually, `sdy` identifies the game by its **Steam AppID** or by "climbing" the directory tree to find the correct profile.
+In a DIY Steam Machine, customizing launch options (like MangoHud, GameMode, or specific Proton flags) for every game is inefficient. `sdy` solves this by implementing **Identity & Ancestry-Based Discovery**. When you run `sdy %command%`, the script performs a multi-step search in `~/.config/steamos_diy/games.d/`:
+
+1.  **By Steam AppID**: It checks the `SteamAppId` environment variable and looks for a YAML containing `STEAM_APPID: [ID]`.
+2.  **The Discovery Loop (Climbing Logic)**: If no AppID is matched, the engine identifies the executable's path and initiates an upward search (up to 3 directory levels). It looks for a `.yaml` file matching:
+    * **The Executable Name**: e.g., `Cyberpunk2077.yaml`.
+    * **The Parent Folder Name**: Crucial for games with generic launchers (like `start.exe`). It resolves the title by inspecting the directory containing the binary.
+3.  **Noise Filtering**: The engine is designed to ignore generic "noise" folders like `bin`, `x64`, `dist`, or `common` during the climb.
 
 ---
 
-### 1. Primary Identification: Steam AppID
-When a game is launched via Steam, `sdy` first checks the `SteamAppId` environment variable. It performs a rapid scan of the `games.d/` directory for any YAML file containing a matching:
+## 🛠️ Profile Merging & Hierarchy
 
-* `STEAM_APPID: [ID]`
-* `SDY_ID: [ID]`
-
-### 2. The Discovery Loop (Climbing Logic)
-If no AppID is matched, the engine identifies the executable's path and initiates an upward search (up to 3 directory levels). It searches for a `.yaml` file in `games.d/` matching:
-
-* **The Executable Name**: e.g., `Cyberpunk2077.yaml`.
-* **The Parent Folder Name**: Crucial for games with generic launchers like `start.exe`. It will resolve `TheWitcher3.yaml` by inspecting the name of the directory containing the binary.
-
-### 3. Noise Filtering
-The engine is designed to ignore generic "noise" folders. If the search hits directories like `bin`, `x64`, `dist`, or `common`, it discards them and continues climbing until it finds a unique game title.
-
-### 4. Hierarchical Override System
-`sdy` applies settings in a cascading priority (similar to CSS):
+`sdy.py` doesn't just apply a game profile; it **merges** it using a cascading priority system (similar to CSS):
 
 * **Level 1: System Defaults (SSoT)**: Loads `/etc/default/steamos_diy.conf`.
-* **Level 2: Global User Defaults**: Loads `~/.config/steamos_diy/config.yaml`.
-* **Level 3: Game-Specific Profile**: Loads the specific `.yaml` from `games.d/`. This layer has the highest priority.
+* **Level 2: Global User Manifesto**: Loads the global `env_vars` from `~/.config/steamos_diy/config.yaml`.
+* **Level 3: Game-Specific Profile**: Loads the specific `.yaml` from `games.d/`. This layer has the highest priority and overwrites previous levels.
 
----
-
-## 📂 Variable Mapping
-
+### Variable Mapping
 | Variable | Function | Example Usage |
 | :--- | :--- | :--- |
 | `GAME_WRAPPER` | Prefixes the execution command. | `gamemoderun mangohud` |
@@ -48,8 +37,9 @@ The engine is designed to ignore generic "noise" folders. If the search hits dir
 
 ---
 
-### **Atomic Argument Reconstruction**
-To ensure 100% compatibility with complex Steam/Proton arguments, `sdy` utilizes Python's `shlex` and `os.execvpe` to reconstruct the command line array. This ensures that the wrapper is placed at the beginning and the extra arguments at the end, without breaking the original path referencing required by the game engine:
+## 🛡️ Atomic Execution & Safety
+
+To ensure 100% compatibility with complex Steam/Proton arguments, `sdy` utilizes Python's `shlex` and `os.execvpe` to reconstruct the command line:
 
 ```python
 # The engine builds the final command as a clean list
