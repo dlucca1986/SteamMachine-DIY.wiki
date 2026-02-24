@@ -2,6 +2,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Drivers](https://img.shields.io/badge/Drivers-Full%20Open--Source-orange.svg)](#)
 
+This page provides a comprehensive guide to monitoring and debugging the **SteamMachine-DIY** architecture. It covers the transition to systemd-journald logging, advanced hardware diagnostic tools, and a set of specialized terminal aliases for power users.
+
 ---
 
 ## 🔍 1. Understanding the System Journal
