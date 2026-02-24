@@ -19,48 +19,9 @@ Under the Python engine, logs are more granular and follow a strict tagging syst
 | `[SYSTEM]` | `session_launch.py` | Termination signals (SIGTERM/SIGINT) and cleanup operations. |
 | `[ERROR]` | Multiple | Critical failures, YAML syntax errors, or binary missing (e.g., Gamescope not found). |
 
-> [!TIP]
-> **Real-time Monitoring**: You can view these logs directly within the **Control Center Dashboard** under the "Session Logs" tab with automatic scrolling.
-
 ---
 
-## 💡 2. Diagnostic Aliases (Terminal Power-User)
-
-Add these to your `~/.bashrc` to control the Python architecture from any terminal. These aliases are pre-configured to work with the new file structure.
-
-```bash
-# --- 📝 LOG MONITORING ---
-# Monitor the session log in real-time
-alias sdy-logs='tail -f ~/.config/steamos_diy/session.log'
-
-# Filter only for errors and warnings
-alias sdy-errors='grep -E "\[ERROR\]|\[WARN\]" ~/.config/steamos_diy/session.log | tail -n 50'
-
-# --- 🚀 SESSION MANAGEMENT ---
-# Check if Gamescope or Plasma is currently running
-alias sdy-status='pgrep -l gamescope || pgrep -l plasma || echo "No session active"'
-
-# Kill the current session (Watchdog will trigger recovery)
-alias sdy-kill='pkill -9 gamescope && pkill -9 steam'
-
-# --- 🛠️ EMERGENCY & RESET ---
-# Force-release the GPU if the screen is frozen
-alias sdy-gpu-fix='sudo fuser -k /dev/dri/card*'
-
-# Clean up stale Wayland sockets
-alias sdy-clean-wayland='rm -f /run/user/$(id -u)/wayland-0*'
-
-# --- 🔄 QUICK SWITCH (Python Logic) ---
-# Set next boot to Steam and restart
-alias sdy-mode-game='echo "steam" > ~/.config/steamos_diy/next_session && sdy-kill'
-
-# Set next boot to Desktop and restart
-alias sdy-mode-desktop='echo "desktop" > ~/.config/steamos_diy/next_session && sdy-kill'
-```
-
----
-
-## 🛡️ 3. Advanced Debugging Tools
+## 🛡️ 2. Advanced Debugging Tools
 
 | Command | Purpose |
 | :--- | :--- |
