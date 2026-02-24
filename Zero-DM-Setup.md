@@ -1,6 +1,6 @@
 # 🛰️ Boot Sequence & Systemd Architecture
 
-[![Version](https://img.shields.io/badge/Version-1.5.0-green.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
+[![Version](https://img.shields.io/badge/Version-1.0.0-green.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
 [![Logic](https://img.shields.io/badge/Logic-Systemd%20Service%20Architecture-blue.svg)](#)
 
 This page explains how SteamMachine-DIY achieves a **Display Manager-less boot**. By replacing traditional login managers (GDM/SDDM) with a dedicated systemd service, we ensure a "direct-to-GPU" experience with zero overhead and professional session handling.
