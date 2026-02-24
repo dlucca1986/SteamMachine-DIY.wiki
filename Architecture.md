@@ -54,29 +54,35 @@ These are the fundamental components of the SSOT architecture.
 ---
 
 ## 🔗 Compatibility Symlinks (SteamOS Shims)
-The installer creates **14 symbolic links** (7 UI Compatibility Shims + 7 DIY Command Aliases) to maintain Steam UI responsiveness and provide quick CLI commands.
+The installer creates **14 symbolic links** to maintain Steam UI responsiveness and provide a unified CLI experience. This layer "tricks" the Steam Client into thinking it is running on a native Steam Deck.
 
-### 🛡️ Polkit & System Helpers (UI Compatibility)
-| Path (Steam Expects) | Target | Purpose |
-| :--- | :--- | :--- |
-| `/usr/bin/steamos-polkit-helpers/jupiter-biosupdate` | `/usr/local/lib/steamos_diy/jupiter-biosupdate` | Prevents BIOS errors in Steam UI. |
-| `/usr/bin/steamos-polkit-helpers/steamos-update` | `/usr/local/lib/steamos_diy/steamos-update` | Handles the system update check. |
-| `/usr/bin/steamos-polkit-helpers/steamos-set-timezone` | `/usr/local/lib/steamos_diy/steamos-set-timezone` | Syncs system time via UI. |
-| `/usr/bin/steamos-polkit-helpers/jupiter-dock-updater` | `/usr/local/lib/steamos_diy/jupiter-dock-updater` | Dummy shim for dock compatibility. |
-| `/usr/bin/jupiter-biosupdate` | `/usr/local/lib/steamos_diy/jupiter-biosupdate` | Global compatibility alias. |
-| `/usr/bin/steamos-update` | `/usr/local/lib/steamos_diy/steamos-update` | Global compatibility alias. |
-| `/usr/bin/steamos-select-branch` | `/usr/local/lib/steamos_diy/steamos-select-branch` | Dummy shim for update branches. |
+### 🛡️ SteamOS UI Shims (Compatibility Layer)
+These shims are essential for the Game Mode interface to handle updates, timezones, and power management without errors.
 
-### 🎮 User Binaries & Dispatchers (DIY Commands)
-| Command Alias | Target | Purpose |
+| Path (Steam Expects) | Target (DIY Logic) | Purpose |
 | :--- | :--- | :--- |
-| `/usr/bin/steamos-session-launch` | `/usr/local/lib/steamos_diy/session_launch.py` | Starts the session cycle. |
-| `/usr/bin/steamos-session-select` | `/usr/local/lib/steamos_diy/session_select.py` | Quick switch: Steam <-> Plasma. |
-| `/usr/bin/sdy` | `/usr/local/lib/steamos_diy/sdy.py` | Universal Game Discovery Engine (in `/usr/bin`). |
-| `/usr/local/bin/sdy` | `/usr/local/lib/steamos_diy/sdy.py` | Discovery Engine alias (in `/usr/local/bin`). |
-| `/usr/bin/sdy-control-center` | `/usr/local/lib/steamos_diy/dashboard.py` | PyQt6 Graphical Dashboard. |
-| `/usr/bin/sdy-backup` | `/usr/local/lib/steamos_diy/backup_system` | Maintenance backup utility. |
-| `/usr/bin/sdy-restore` | `/usr/local/lib/steamos_diy/restore_system` | Maintenance restore utility. |
+| `/usr/bin/steamos-polkit-helpers/jupiter-biosupdate` | `helpers/jupiter-biosupdate.py` | Prevents BIOS check errors in Steam UI. |
+| `/usr/bin/steamos-polkit-helpers/steamos-update` | `helpers/steamos-update.py` | Redirects UI update requests to DIY logic. |
+| `/usr/bin/steamos-polkit-helpers/steamos-set-timezone` | `helpers/set-timezone.py` | Allows timezone changes from Game Mode. |
+| `/usr/bin/steamos-polkit-helpers/jupiter-dock-updater` | `helpers/jupiter-dock-updater.py` | Dummy shim for official dock compatibility. |
+| `/usr/bin/steamos-session-launch` | `session_launch.py` | **Core:** Main entry point for the session. |
+| `/usr/bin/jupiter-biosupdate` | `helpers/jupiter-biosupdate.py` | System-wide compatibility alias. |
+| `/usr/bin/steamos-update` | `helpers/steamos-update.py` | System-wide compatibility alias. |
+| `/usr/bin/steamos-select-branch` | `helpers/steamos-select-branch.py` | Dummy shim for update channels. |
+
+### 🎮 DIY Command Aliases & Management
+Direct CLI access to the SteamMachine-DIY engine and maintenance utilities for the user.
+
+| Command Alias | Target (Internal Path) | Purpose |
+| :--- | :--- | :--- |
+| `/usr/bin/sdy` | `sdy.py` | Universal Game Discovery Engine. |
+| `/usr/local/bin/sdy` | `sdy.py` | Discovery Engine (High-priority PATH alias). |
+| `/usr/bin/steamos-session-select` | `session_select.py` | Manual session switcher (Steam/Desktop). |
+| `/usr/local/bin/sdy-control-center` | `control_center.py` | Launches the PyQt6 Graphical Dashboard. |
+| `/usr/bin/sdy-backup` | `backup_tool.py` | Maintenance: System backup utility. |
+| `/usr/bin/sdy-restore` | `restore.py` | Maintenance: System restore utility. |
+
+> **Architecture Note:** All targets reside in `/usr/local/lib/steamos_diy/`. The installer uses `ln -sf` to ensure these links are atomically updated during every installation or repair.
 
 ---
 
