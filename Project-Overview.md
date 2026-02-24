@@ -31,7 +31,7 @@ SteamMachine-DIY eliminates the overhead and conflicts of display managers like 
 #### 2. Atomic Session Management
 Transitions between Gaming Mode and Desktop are handled using **Atomic Write Operations**:
 * **Corruption Proof**: The state file is updated using a temporary buffer and an atomic replace (`os.replace`), ensuring the system never reads a partial state even after an unexpected power-off.
-* **Emergency Recovery**: The launcher features active monitoring. If a session fails to stabilize, it automatically triggers a rollback to the Desktop environment to prevent soft-locks.
+* **Emergency Recovery**: The launcher features active monitoring (Watchdog). If a session fails to stabilize within 5 seconds, it automatically triggers a rollback to the Desktop environment to prevent soft-locks.
 
 #### 3. Dynamic Parameter Mapping
 The launcher removes the need for manual script editing by acting as a dynamic bridge:
@@ -49,7 +49,7 @@ The universal `sdy` wrapper optimizes game execution:
 
 The architecture relies on a strict separation between system-wide logic and user-specific preferences:
 
-1.  **System Master (SSOT)** (`/etc/default/steamos_diy.conf`): Defines core system identity, user context, global binary paths, and log levels.
+1.  **System Master (SSoT)** (`/etc/default/steamos_diy.conf`): Defines core system identity, user context, global binary paths, and log levels.
 2.  **User Manifesto** (`~/.config/steamos_diy/config.yaml`): The primary interface for users to define Gamescope parameters and global environment variables.
 
 #### 📁 Directory Structure
@@ -83,4 +83,4 @@ The architecture relies on a strict separation between system-wide logic and use
 The project isolates all its logic within `/usr/local/lib/steamos_diy/`. It does not pollute standard system directories, making maintenance straightforward and removal clean. Every component communicates via standard signals and atomic state files, ensuring the system remains "power-loss resilient."
 
 ---
-⬅️ [Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
+[⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
