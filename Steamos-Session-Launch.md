@@ -47,6 +47,23 @@ To prevent filesystem corruption during power loss, the supervisor uses **Atomic
 
 ---
 
+## 🎮 Steam Mode Arguments
+The launcher executes Steam using specific flags to ensure the full "Deck Experience". In `session_launch.py`, the command is constructed as follows:
+
+`steam_cmd = [os.getenv("bin_steam", "steam"), "-gamepadui", "-steamos3"]`
+
+#### Why these flags?
+* **`-gamepadui`**: Forces Steam to start with the modern Deck interface (New Big Picture) instead of the classic desktop client.
+* **`-steamos3`**: This is the "magic" flag. It enables SteamOS-specific features within the UI, such as:
+    * System update channels (Beta/Preview/Stable).
+    * Enhanced power management settings.
+    * Correct mapping of the "Steam" and "Quick Access" buttons.
+    * Proper display of Deck-verified badges.
+
+> **Note:** These flags work in tandem with the **Shim Layer** (symlinks). While the flags enable the UI options, our shims ensure that when you click "Check for Updates", the system actually talks to our DIY logic instead of failing.
+
+---
+
 ## 🛡️ Watchdog & Crash Recovery (The 5-Second Rule)
 The supervisor acts as a fail-safe manager to prevent infinite boot-loops.
 
