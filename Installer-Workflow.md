@@ -28,10 +28,11 @@ The installer implements the **Single Source of Truth** strategy:
 ### 4. SteamOS Compatibility Shim Layer
 To ensure the Steam UI functions correctly and provides a seamless "Deck-like" experience, the installer creates **15 symbolic links**. These links map DIY logic to the standard paths expected by the Steam Client:
 
-* **Polkit Helpers:** Maps time, BIOS, and update management to `/usr/bin/steamos-polkit-helpers/`.
-* **System Binaries:** Provides standard aliases like `steamos-update`, `jupiter-biosupdate`, and `steamos-select-branch`.
-* **Unified Discovery:** The `sdy` tool is cross-linked in both `/usr/bin/` and `/usr/local/bin/` for maximum compatibility.
-* **Management Suite:** Direct CLI access to `sdy-backup`, `sdy-restore`, and the `sdy-control-center`.
+* **Polkit Helpers (4):** Maps time, BIOS, and update management to `/usr/bin/steamos-polkit-helpers/`.
+* **System Binaries (4):** Standard aliases like `steamos-update`, `jupiter-biosupdate`, `steamos-select-branch` and `steamos-session-launch`.
+* **Unified Discovery (2):** The `sdy` tool is cross-linked in both `/usr/bin/` and `/usr/local/bin/`.
+* **Management Suite (4):** CLI access to `sdy-backup`, `sdy-restore`, `sdy-control-center` and `steamos-session-select`.
+* **Architecture Link (1):** Mandatory systemd unit linking for the graphical target.
 
 ### 5. Systemd Service Integration (The Core Architecture)
 We replace the traditional login screen with a custom system-level service:
