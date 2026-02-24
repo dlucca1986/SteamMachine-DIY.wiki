@@ -6,22 +6,34 @@ This page provides a deep dive into the **SteamMachine-DIY framework**. It explo
 
 ---
 
-## 🧩 The Three Pillars of the SSOT Architecture
+## 🛠️ The Core Logic Components
 
-### 1. The Master Global Config (`/etc/default/steamos_diy.conf`)
-This file is the **Single Source of Truth (SSOT)**. It centralizes system-level identity and environment logic.
-* **Global Identity**: Defines `CONSOLE_USER` and `REAL_UID`, the anchor points for all session permissions.
-* **Path Derivation**: Core system paths (Logs, State, Logic) are defined here, ensuring the framework remains hardware-agnostic and portable.
+### 1. SSoT (Single Source of Truth)
+Located at `/etc/default/steamos_diy.conf`. It defines system-wide variables (binaries, user identities, paths, and log levels). All Python scripts source this file to ensure hardware-agnostic behavior.
 
-### 2. The Python Session Manager (`session_launch.py`)
-A robust, high-level manager that replaces fragile shell loops with structured logic.
-* **State-Driven Execution**: Monitors the `next_session` state file to decide whether to launch **Gamescope** (Gaming Mode) or **KDE Plasma** (Desktop Mode).
-* **Atomic State Updates**: Uses `os.replace` for all state transitions. This "atomic move" ensures the system state never becomes corrupted during a power loss.
+### 2. Session Launcher (`session_launch.py`)
+The heart of the project. Managed by `steamos_diy.service`, it decides whether to boot into Steam (Gaming Mode) or KDE Plasma (Desktop Mode) based on the state file.
 
-### 3. FHS-Compliant Shim Layer
-We adhere to the **Filesystem Hierarchy Standard** while providing the compatibility Steam expects via a clean symlink system.
-* **Steam Deception**: Maps legacy SteamOS paths to our agnostic Python helpers.
-* **Zero Pollution**: All custom logic is isolated. Removing these symlinks restores the system to a "vanilla" Arch Linux state.
+### 3. DGM Engine (Dynamic Gamescope Mapping)
+Inside `session_launch.py`, this logic parses the `flags:` block in `config.yaml` to build the `gamescope` command dynamically at runtime.
+
+### 4. SDY Discovery Engine (`sdy.py`)
+A wrapper that identifies games via SteamAppId or executable name and applies per-game YAML overrides from `games.d/`.
+
+### 5. Control Center (`control_center.py`)
+The PyQt6 dashboard that manages YAML configurations using the `ruamel.yaml` library to preserve user comments and formatting.
+
+---
+
+## 🔄 The SSOT Boot Flow
+
+1. **System Boot** ➔ `steamos_diy.service` starts on TTY1 (bypassing DMs).
+2. **Initialization** ➔ The launcher sources `/etc/default/steamos_diy.conf`.
+3. **Validation** ➔ The launcher checks `/var/lib/steamos_diy/next_session` for the target.
+4. **Execution** ➔ 
+    * **If Steam**: Generates Gamescope command from YAML ➔ Starts Session ➔ Monitors for 5s (Watchdog).
+    * **If Desktop**: Starts KDE Plasma session.
+5. **Transition** ➔ `session_select.py` updates the state file atomically and triggers a clean logout/shutdown.
 
 ---
 
@@ -33,11 +45,11 @@ These are the fundamental components of the SSOT architecture.
 | Path | Type | Purpose |
 | :--- | :--- | :--- |
 | `/etc/default/steamos_diy.conf` | **Master Config** | **SSOT**: System identity (User/UID), global paths, and logs. |
-| `~/.config/steamos_diy/config.yaml` | **User Manifesto** | YAML-based configuration for Gamescope flags and user overrides. |
-| `/var/lib/steamos_diy/next_session` | **State File** | **Atomic**: Stores the target for the next session (steam/plasma). |
-| `/usr/local/lib/steamos_diy/` | **Logic Core** | Directory containing the Python logic (`session_launch.py`, `sdy.py`). |
+| `~/.config/steamos_diy/config.yaml` | **User Manifesto** | YAML configuration for Gamescope flags and user overrides. |
+| `/var/lib/steamos_diy/next_session` | **State File** | **Atomic**: Stores the target for the next session (steam/desktop). |
+| `/usr/local/lib/steamos_diy/` | **Logic Core** | Directory containing the Python logic core (`session_launch.py`, `sdy.py`). |
 | `/etc/systemd/system/steamos_diy.service` | **System Service** | Manages the TTY1 boot sequence and the session lifecycle. |
-| `/usr/share/libalpm/hooks/gamescope-privs.hook` | **Pacman Hook** | Automatically restores `setcap` privileges after Gamescope updates. |
+| `/usr/share/libalpm/hooks/sdy-privs.hook` | **Pacman Hook** | Restores `setcap` privileges to Gamescope after updates. |
 
 ---
 
@@ -68,64 +80,20 @@ The installer creates **14 symbolic links** (7 UI Compatibility Shims + 7 DIY Co
 
 ---
 
-## 🛠️ The Core Logic Components
-
-### 🔄 Dynamic Parameter Mapping (DPM)
-The launcher features a translation engine that bridges the gap between the YAML Manifesto and Gamescope flags:
-1. **Extraction**: Parses `config.yaml` to isolate user-defined flags (e.g., FSR, HDR, Sharpness).
-2. **Translation**: Automatically maps YAML keys into optimized command-line arguments.
-3. **Execution**: Dynamically assembles the `gamescope` command string at runtime.
-
-### 🚀 The `sdy` Discovery Engine
-An intelligent proxy for Steam games that eliminates hardcoded launch options via recursive profile discovery.
-* **Recursive Search**: Climbs the directory tree to find a `.yaml` profile based on `SteamAppId` or folder name.
-* **Environment Injection**: Injects per-game wrappers (MangoHud, GameMode, custom variables) dynamically into the execution shell.
-
----
-
-## 🔄 The SSOT Boot Flow
-
-1. **Firmware (UEFI/BIOS)** ➔ **Bootloader** (GRUB/systemd-boot).
-2. **Kernel Init (Early KMS)** ➔ Graphics drivers load early for a flicker-free transition.
-3. **Systemd Service** ➔ `steamos_diy.service` starts on TTY1, bypassing traditional Display Managers.
-4. **Environment Initialization** ➔ The service sets `XDG_RUNTIME_DIR` and initializes the session via **PAM**.
-5. **Logic Load** ➔ The launcher sources `/etc/default/steamos_diy.conf` to identify the user and paths.
-6. **Session Loop** ➔ Launcher reads the atomic state and starts either Gamescope or Plasma.
-
----
-
 ## 💡 Tech Tip: Early KMS (Kernel Mode Setting)
 To achieve a professional "Console-like" experience and avoid monitor flickering, your graphics drivers should load as early as possible.
 
 #### **Method A: For Systems using `mkinitcpio` (Standard Arch)**
-Edit `/etc/mkinitcpio.conf`:
-
-```bash
-sudo nano /etc/mkinitcpio.conf
-```
-
-and add your driver to the `MODULES` array:
-
+Edit `/etc/mkinitcpio.conf` and add your driver to the `MODULES` array:
 * **AMD**: `MODULES=(amdgpu)` | **Intel**: `MODULES=(i915)` | **NVIDIA (NVK)**: `MODULES=(nouveau)`
 
-*Then run: `sudo mkinitcpio -P`*
+*Run: `sudo mkinitcpio -P`*
 
 #### **Method B: For Systems using `dracut` (EndeavourOS Default)**
-Create `/etc/dracut.conf.d/kms.conf`:
+Create `/etc/dracut.conf.d/kms.conf` and add:
+`force_drivers+=" amdgpu "` (Use `i915` or `nouveau` if needed).
 
-```bash
-sudo nano /etc/dracut.conf.d/kms.conf
-```
-and add:
-
-```bash
-#force_drivers+=" amdgpu "    # For AMD
-# force_drivers+=" i915 "     # For Intel
-# force_drivers+=" nouveau "  # For NVIDIA (NVK)
-```
-(Uncomment only the one relevant to your hardware)
-
-Then run: `sudo dracut-rebuild `(or `sudo reinstall-kernels` on EndeavourOS)
+*Run: `sudo dracut-rebuild`*
 
 ---
 [⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
