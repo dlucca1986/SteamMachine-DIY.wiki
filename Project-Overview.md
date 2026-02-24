@@ -3,7 +3,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Drivers](https://img.shields.io/badge/Drivers-Full%20Open--Source-orange.svg)](#)
 
-This page provides a technical summary of **SteamMachine-DIY**, an open-source framework designed to transform any standard Linux distribution into a high-performance, console-like gaming environment.
+**SteamMachine-DIY** is a lightweight, modular framework designed to transform any Arch Linux-based distribution into a high-performance gaming console, providing an experience identical to SteamOS 3 (Steam Deck).
+
+Unlike other solutions, SteamMachine-DIY does not rely on a traditional Display Manager (like SDDM or GDM). Instead, it manages the session lifecycle directly through **systemd** and a logic core written entirely in **Python**.
 
 ---
 
@@ -77,12 +79,8 @@ The architecture relies on a strict separation between system-wide logic and use
 
 ---
 
-### 🗑️ Uninstallation
-The provided `uninstall.sh` ensures total reversibility:
-1. Removes all compatibility shims and symbolic links.
-2. Restores the original systemd target and login flow.
-3. Completely removes the SSOT configuration and all project-specific scripts.
-4. **Your Arch Linux installation will return to its original state.**
+## 🎯 Philosophy: KISS (Keep It Simple, Stupid)
+The project isolates all its logic within `/usr/local/lib/steamos_diy/`. It does not pollute standard system directories, making maintenance straightforward and removal clean. Every component communicates via standard signals and atomic state files, ensuring the system remains "power-loss resilient."
 
 ---
 ⬅️ [Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
