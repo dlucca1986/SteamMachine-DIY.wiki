@@ -35,11 +35,12 @@ To ensure the Steam UI functions correctly and provides a seamless "Deck-like" e
 * **Architecture Link (1):** Mandatory systemd unit linking for the graphical target.
 
 ### 5. Systemd Service Integration (The Core Architecture)
-We replace the traditional login screen with a custom system-level service:
-* **The `steamos_diy.service`**: This service takes exclusive control of **TTY1**.
-* **PAM Initialization**: It uses `PAMName=login` to simulate a real login, granting full access to sound and 3D acceleration.
-* **Environment Injection**: It manually sets `XDG_RUNTIME_DIR` for Wayland functionality.
-* **Watchdog Protection**: The service is set to `Restart=always` to prevent system hangs.
+We replace the traditional login screen with a custom system-level service to achieve a console-like boot experience:
+
+* **TTY1 Lockdown & Getty Masking:** The installer **masks** `getty@tty1.service` to prevent terminal conflicts and takes exclusive control of **TTY1**. This ensures a flicker-free boot transition directly into the graphical session.
+* **PAM Initialization:** The service uses `PAMName=login` to simulate a real user login, granting the session full access to hardware resources like sound (Pipewire/ALSA) and 3D acceleration.
+* **Environment Injection:** It dynamically handles the `XDG_RUNTIME_DIR` and necessary Wayland environment variables to ensure `gamescope` and `plasma` function correctly without a Display Manager.
+* **Watchdog Protection:** The service is configured with `Restart=always`, ensuring that if the session crashes, the system automatically attempts to recover and restart the interface.
 
 ### 6. Security Policy & Pacman Hooks
 * **Gamescope Privileges:** The installer applies `setcap 'cap_sys_admin,cap_sys_nice,cap_ipc_lock+ep'` to `/usr/bin/gamescope` for maximum performance.
