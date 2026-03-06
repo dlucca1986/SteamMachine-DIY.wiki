@@ -1,6 +1,8 @@
 [![Version](https://img.shields.io/badge/Version-1.0.0-blue.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Drivers](https://img.shields.io/badge/Drivers-Full%20Open--Source-orange.svg)](#)
+[![Support](https://img.shields.io/badge/Support-Community%20Knowledge-blue.svg)](#)
+[![Status](https://img.shields.io/badge/Status-Verified%20Solutions-brightgreen.svg)](#)
+
 
 This page provides answers to common questions about the **SteamMachine-DIY** architecture, its philosophy, and technical implementation. It serves as a quick reference for understanding the Zero-DM approach and managing the Python-based logic.
 
