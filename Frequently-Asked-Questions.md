@@ -25,6 +25,9 @@ Yes, NVIDIA GPUs are supported via the **NVK (Vulkan-Nouveau)** driver stack.
 Since there is no Desktop Environment behind Steam Mode, use the Linux Virtual Terminals:
 * Press `Ctrl + Alt + F2` to switch to **TTY2**.
 * Login and use the `sdy-mode-desktop` alias to recover.
+> [!TIP]
+>
+> **Looking for more commands?** If you need the full list of terminal shortcuts for emergency recovery, check out the **[Diagnostic Aliases](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Troubleshooting#3-diagnostic-aliases-terminal-power-user)** in the Troubleshooting page.
 
 ---
 
