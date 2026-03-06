@@ -11,6 +11,7 @@
 
 ### 🛠️ Tools & Support
 * [[SteamMachine-DIY Control Center]]
+* [[Backup & Recovery]]
 * [[Troubleshooting]]
 * [[Frequently Asked Questions]]
 
