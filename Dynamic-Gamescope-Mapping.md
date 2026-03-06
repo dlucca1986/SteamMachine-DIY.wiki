@@ -1,6 +1,8 @@
 [![Version](https://img.shields.io/badge/Version-1.0.0-blue.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Drivers](https://img.shields.io/badge/Drivers-Full%20Open--Source-orange.svg)](#)
+[![Configuration](https://img.shields.io/badge/Logic-Dynamic%20YAML-blue.svg)](#)
+[![Engine](https://img.shields.io/badge/Engine-DGM%20Injection-orange.svg)](#)
+
 
 This page provides a practical guide to the **SteamMachine-DIY** configuration system. Under the new Python-based engine, the system uses **YAML** files to manage global behavior and per-game overrides, ensuring a clean, readable, and error-resilient setup.
 
