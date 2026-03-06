@@ -1,6 +1,7 @@
 [![Version](https://img.shields.io/badge/Version-1.0.0-blue.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Language: Bash](https://img.shields.io/badge/Language-Bash-4EAA25.svg?logo=gnu-bash&logoColor=white)](#)
+[![Status](https://img.shields.io/badge/Status-Diagnostic%20Active-success.svg)](#)
+[![Log-System](https://img.shields.io/badge/Logs-Systemd%20Journal-blue.svg)](#)
 
 
 This page provides a comprehensive guide to monitoring and debugging the **SteamMachine-DIY** architecture. It covers the transition to systemd-journald logging, advanced hardware diagnostic tools, and a set of specialized terminal aliases for power users.
