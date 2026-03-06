@@ -1,6 +1,11 @@
-# 📦 Backup & Recovery
+# 📦 Backup & Recovery System Overview
 
-Safety first. SteamMachine-DIY includes a surgical backup and restoration system designed to preserve your custom configurations, game profiles, and system-level tweaks without bloating the archive with unnecessary system files.
+[![Version](https://img.shields.io/badge/Version-1.1.1-blue.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
+[![Logic](https://img.shields.io/badge/Logic-Surgical%20State%20Capture-blue.svg)](#)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Security](https://img.shields.io/badge/Security-PKEXEC%20Authenticated-red.svg)](#)
+
+This page provides a technical overview of the **SteamMachine-DIY Backup & Recovery Tool**. This utility ensures system resilience by performing surgical snapshots of the SSoT configurations, user-defined game profiles, and dynamic symbolic links, allowing for a full environment reconstruction on any compatible hardware.
 
 ---
 
