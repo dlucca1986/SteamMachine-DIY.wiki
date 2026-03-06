@@ -40,50 +40,48 @@ The PyQt6 dashboard that manages YAML configurations using the `ruamel.yaml` lib
 ## 📂 File System Hierarchy & Logic
 
 ### 📂 Core System Files
-These are the fundamental components of the SSOT architecture.
+These are the pillars of the **SSoT** (Single Source of Truth) architecture. Each file has an atomic role to ensure the system behaves like a dedicated gaming console.
 
 | Path | Type | Purpose |
 | :--- | :--- | :--- |
-| `/etc/default/steamos_diy.conf` | **Master Config** | **SSOT**: System identity (User/UID), global paths, and logs. |
-| `~/.config/steamos_diy/config.yaml` | **User Manifesto** | YAML configuration for Gamescope flags and user overrides. |
-| `/var/lib/steamos_diy/next_session` | **State File** | **Atomic**: Stores the target for the next session (steam/desktop). |
-| `/usr/local/lib/steamos_diy/` | **Logic Core** | Directory containing the Python logic core (`session_launch.py`, `sdy.py`). |
-| `/etc/systemd/system/steamos_diy.service` | **System Service** | Manages the TTY1 boot sequence and the session lifecycle. |
-| `/usr/share/libalpm/hooks/sdy-privs.hook` | **Pacman Hook** | Restores `setcap` privileges to Gamescope after updates. |
+| `/etc/default/steamos_diy.conf` | **Master Config** | **SSoT**: System identity (User/UID) and global paths injected by the installer. |
+| `~/.config/steamos_diy/` | **User Config** | Directory containing YAML manifests for Gamescope flags and game presets. |
+| `/var/lib/steamos_diy/next_session` | **State File** | **Atomic**: Persistence flag determining if the next boot loads Steam or Desktop. |
+| `/usr/local/lib/steamos_diy/` | **Logic Core** | The "Code Vault": houses the Python engines (`session_launch.py`, `sdy.py`). |
+| `/etc/systemd/system/steamos_diy.service` | **System Service** | The boot heart: manages the exclusive TTY1 graphical session lifecycle. |
+| `/usr/share/libalpm/hooks/gamescope-privs.hook` | **Pacman Hook** | Restores `setcap` privileges to Gamescope after every package update. |
 
 ---
 
 ## 🔗 Compatibility Symlinks & Architecture Links
-The installer creates **15 symbolic links** to maintain Steam UI responsiveness and ensure the SSOT (Single Source of Truth) architecture is correctly locked into the system.
+The v1.2.1 installer creates **15 strategic symbolic links**. These are designed to "spoof" the Steam UI (which expects fixed SteamOS paths) and provide quick-access CLI shortcuts for system management.
 
 ### 🛡️ SteamOS UI Shims (Compatibility Layer)
-These shims are essential for the Game Mode interface to handle updates, timezones, and power management without errors.
+These shims are critical for the Game Mode "Settings" menus to function correctly (e.g., timezone management or system updates) without returning system errors.
 
-| Path (Steam Expects) | Target (DIY Logic) | Purpose |
+| Path (Steam Expects) | Target (DIY Logic in `/usr/local/lib/steamos_diy/`) | Purpose |
 | :--- | :--- | :--- |
-| `/usr/bin/steamos-polkit-helpers/jupiter-biosupdate` | `helpers/jupiter-biosupdate.py` | Prevents BIOS check errors in Steam UI. |
-| `/usr/bin/steamos-polkit-helpers/steamos-update` | `helpers/steamos-update.py` | Redirects UI update requests to DIY logic. |
-| `/usr/bin/steamos-polkit-helpers/steamos-set-timezone` | `helpers/set-timezone.py` | Allows timezone changes from Game Mode. |
-| `/usr/bin/steamos-polkit-helpers/jupiter-dock-updater` | `helpers/jupiter-dock-updater.py` | Dummy shim for official dock compatibility. |
-| `/usr/bin/steamos-session-launch` | `session_launch.py` | **Core:** Main entry point for the session. |
-| `/usr/bin/jupiter-biosupdate` | `helpers/jupiter-biosupdate.py` | System-wide compatibility alias. |
-| `/usr/bin/steamos-update` | `helpers/steamos-update.py` | System-wide compatibility alias. |
-| `/usr/bin/steamos-select-branch` | `helpers/steamos-select-branch.py` | Dummy shim for update channels. |
+| `/usr/bin/steamos-polkit-helpers/jupiter-biosupdate` | `helpers/jupiter-biosupdate.py` | Prevents UI errors when Steam checks for firmware/BIOS updates. |
+| `/usr/bin/steamos-polkit-helpers/steamos-update` | `helpers/steamos-update.py` | Redirects UI update requests to the DIY logic engine. |
+| `/usr/bin/steamos-polkit-helpers/steamos-set-timezone` | `helpers/set-timezone.py` | Enables timezone changes directly from the Deck interface. |
+| `/usr/bin/steamos-polkit-helpers/jupiter-dock-updater` | `helpers/jupiter-dock-updater.py` | Dummy shim for official Steam Deck Dock compatibility. |
+| `/usr/bin/steamos-session-launch` | `session_launch.py` | **Entry Point:** The primary command that spawns the graphical session. |
+| `/usr/bin/jupiter-biosupdate` | `helpers/jupiter-biosupdate.py` | System-wide compatibility alias for binary lookup. |
+| `/usr/bin/steamos-update` | `helpers/steamos-update.py` | System-wide compatibility alias for binary lookup. |
+| `/usr/bin/steamos-select-branch` | `helpers/steamos-select-branch.py` | Mocks the Beta/Stable update channel selection in Steam UI. |
 
 ### 🎮 DIY Command Aliases & System Integration
-Direct CLI access for the user and core systemd architecture locking.
+Direct CLI (Command Line Interface) access for the user and Systemd architecture locking.
 
 | Command / System Path | Target (Source Path) | Purpose |
 | :--- | :--- | :--- |
-| `/usr/bin/sdy` | `sdy.py` | Universal Game Discovery Engine. |
-| `/usr/local/bin/sdy` | `sdy.py` | Discovery Engine (High-priority PATH alias). |
-| `/usr/bin/steamos-session-select` | `session_select.py` | Manual session switcher (Steam/Desktop). |
-| `/usr/local/bin/sdy-control-center` | `control_center.py` | Launches the PyQt6 Graphical Dashboard. |
-| `/usr/bin/sdy-backup` | `backup_tool.py` | Maintenance: System backup utility. |
-| `/usr/bin/sdy-restore` | `restore.py` | Maintenance: System restore utility. |
-| `/etc/systemd/system/graphical.target.wants/steamos_diy.service` | `/etc/systemd/system/steamos_diy.service` | **Architecture Lock:** Ensures the service starts on boot. |
+| `/usr/local/bin/sdy` | `sdy.py` | The universal Game Discovery and Launcher engine. |
+| `/usr/bin/steamos-session-select` | `session_select.py` | Manual session switcher (Steam ↔ Desktop). |
+| `/usr/local/bin/sdy-control-center` | `control_center.py` | Launches the PyQt6 Graphical Dashboard (v1.2.1). |
+| `/usr/local/bin/sdy-manager` | `manager.py` | Savegame Manager with JSON-based backup logic. |
+| `/etc/systemd/system/graphical.target.wants/steamos_diy.service` | `/etc/systemd/system/steamos_diy.service` | **Arch Lock:** Ensures the DIY service starts on boot. |
 
-> **Note:** All script targets reside in `/usr/local/lib/steamos_diy/`. The installer uses `ln -sf` to ensure these 15 links are atomically updated during every installation or repair.
+> **Technical Note:** All targets physically reside in `/usr/local/lib/steamos_diy/`. The installer uses the `ln -sf` (Symbolic Force) flag to ensure links are atomically updated during every new installation or system repair.
 
 ---
 
