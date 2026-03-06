@@ -59,13 +59,17 @@ The launcher executes Steam using specific flags to ensure the full "Deck Experi
 
 ---
 
-## 🛡️ Watchdog & Crash Recovery (The 5-Second Rule)
+## 🛡️ Watchdog & Crash Recovery (Dynamic Validation)
 The supervisor acts as a fail-safe manager to prevent infinite boot-loops via an active monitoring loop.
 
-* **Validation Window**: Controlled by `VALIDATION_TIMEOUT` (default: **5 seconds**). A session must remain active for this duration to be marked as "Stable".
+* **Validation Window**: Controlled by `VALIDATION_TIMEOUT` in `/etc/default/steamos_diy.conf`. 
+    * **Standard**: 5.0s (Best for compatibility).
+    * **Aggressive**: 3.0s (Optimized for fast NVMe drives).
+* **Stability Check**: The launcher monitors the PID. If the process terminates before the timeout expires, the session is flagged as unstable.
 * **Emergency Recovery**:
-    * If a session crashes before the timeout, the supervisor triggers `EMERGENCY_RECOVERY`.
-    * It automatically forces the next session to **Desktop Mode** to allow for manual troubleshooting.
+    * If a crash occurs during the validation window, the supervisor triggers `EMERGENCY_RECOVERY`.
+    * It performs an **Atomic Write** to set the next session to `desktop`.
+    * This prevents "Black Screen Loops," ensuring the user always returns to a functional GUI (Plasma) to inspect logs or re-run the installer.
 
 ---
 
