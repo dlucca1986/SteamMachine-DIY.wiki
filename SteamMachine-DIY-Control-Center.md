@@ -12,33 +12,51 @@ This manual provides a technical breakdown of the **Control Center** (`steamos-d
 
 ### 1. Diagnostics (Tab Index 0)
 The default tab for real-time monitoring and troubleshooting.
-* **Component Filter**: Filters system journal messages by specific tags (`CORE`, `STEAM`, `SYSTEM`).
-* **Log Sanitization**: Utilizes the `LogFilter` class to suppress repetitive messages and clean up timestamps, making the logs more readable.
-* **Export**: Allows copying logs to the clipboard or exporting a comprehensive support file.
+* **Component Filter**: Instead of targeting a single service, it uses dynamic pattern matching via `journalctl -g` to aggregate logs from `CORE`, `STEAM`, and `SYSTEM` tags.
+* **Log Sanitization**: Utilizes the `LogFilter` class to suppress repetitive messages and clean up timestamps/PIDs, making the logs more readable.
+* **Export**: Allows copying logs to the clipboard or exporting a comprehensive support file for troubleshooting.
 
 ### 2. Maintenance (Tab Index 1)
-Handles critical system-level operations.
-* **System Management**:
-    * **Switch to Steam**: Switches the boot session (Game Mode).
-    * **Edit SSoT**: Opens `/etc/default/steamos_diy.conf` with root privileges via external editors (Kate/Kwrite).
-    * **Clean Logs**: Executes a journal "vacuum" to reclaim disk space.
-    * **Reboot**: Triggers an immediate system reboot.
-* **Backup & Restore**: Manages the creation and restoration of configuration archives in `.tar.gz` format.
+Handles critical system-level operations through a simplified interface that automates complex commands using `pkexec` and background processes.
+
+#### **🛠️ System Management**
+* **🎮 Switch to Steam (Game Mode)**: Triggers the transition to the Steam Deck UI session via `session_select.py`.
+* **📝 Edit System Config (SSoT)**: Opens `/etc/default/steamos_diy.conf` using an external graphical editor (`Kate` or `Kwrite`) with privilege delegation.
+* **🧹 Clean System Logs (Vacuum)**: Executes `journalctl --vacuum-time=1s` with root privileges to reclaim disk space instantly.
+* **🔄 Reboot System**: Sends an immediate reboot signal, protected by a confirmation prompt.
+
+#### **📦 Backup & Recovery**
+* **Create Full System Backup**: Generates a `.tar.gz` archive of all configurations. Runs in a separate thread to keep the UI responsive.
+* **Restore from Archive**: Restoration of the entire SteamOS-DIY configuration hierarchy from a selected backup file.
+
+#### **📂 Utilities & Shortcuts**
+* **🖥️ Open Konsole Terminal**: Launches Konsole directly in the project directory.
+* **📂 Browse Config Folder**: Opens the file manager at `~/.config/steamos_diy/`.
 
 ### 3. Global Options (Tab Index 2)
-An advanced editor for global configuration (`config.yaml`).
-* **YAML Editor**: Features line numbers and auto-indentation.
-* **Syntax Highlighting**: Dynamic highlighting for keys, values, comments, and numbers.
-* **Smart Validation**: Before saving, code is validated via `ruamel.yaml`. In case of error, the UI provides **dual-layer highlighting**:
-    * **Red**: Marks the exact line where the parser failed.
-    * **Orange**: Marks the preceding line, helping to identify root causes like unclosed quotes or indentation slips.
-* **Beautify**: A function to automatically fix incorrect tabulations and spacing.
+An advanced IDE for managing the global system configuration (`config.yaml`) with real-time safety checks.
+
+#### **🧠 The Intelligent YAML Editor**
+* **Syntax Highlighting**: Custom highlighter for keys, values, and comments.
+* **🪄 Smart Beautify**: The `beautify_yaml()` function performs a "Round-Trip" sanitization, converting tabs to spaces and fixing indentation while preserving comments.
+
+#### **🛡️ Dual-Layer Validation & Safety**
+* **Atomic Writing**: Uses `_atomic_save()` with `os.rename` to prevent file corruption during power loss.
+* **Smart Error Highlighting**: Provides dual-layer feedback on syntax errors:
+    * <span style="color: #e74c3c; font-weight: bold;">🔴 Red Highlight</span>: The exact line where the parser failed.
+    * <span style="color: #f39c12; font-weight: bold;">🟠 Orange Highlight</span>: The preceding line, helping to identify root causes like unclosed quotes.
 
 ### 4. Game Overrides (Tab Index 3)
-Management of per-game profiles (AppID).
-* **Scan History**: Scans system logs from the last 24 hours to automatically identify recently launched games.
-* **Auto-Profile**: Automatically generates a YAML template if no profile exists for the selected game.
-* **Storage**: Saves configurations in the dedicated `games.d/` directory.
+Management of per-game profiles (AppID) via dynamic log analysis.
+
+#### **🔍 Universal Game Discovery**
+* **Log Mining Engine**: Parses system journals from the last 24 hours.
+* **Performance Safety**: Limiting analysis to the **last 2000 log entries** (`tail -n 2000`) to ensure instant UI responsiveness during Regex parsing.
+* **Intelligent Mapping**: Maps `chdir` events to Steam AppIDs to automatically identify recently launched games.
+
+#### **🛠️ Automated Profiling**
+* **Instant Scaffolding**: Automatically generates a YAML template with an injected `# SDY_ID` header if no profile exists for the selected game.
+* **State Caching**: Keeps unsaved edits in memory (`view_states`) while switching between profiles or templates.
 
 ---
 
@@ -46,12 +64,12 @@ Management of per-game profiles (AppID).
 
 | Tab | Action | Method | Logic |
 | :--- | :--- | :--- | :--- |
-| **0** | Load Logs | `load_logs()` | `journalctl -u steamos_diy.service` |
+| **0** | Load Logs | `load_logs()` | `journalctl -g` (Pattern-based log mining) |
 | **1** | Clean Logs | `cleanup_logs_privileged()` | `pkexec journalctl --vacuum-time=1s` |
-| **1** | Backup | `run_backup()` | Background Thread + `tar` |
-| **2** | Save Config | `_atomic_save()` | YAML Validation + Atomic Write |
-| **2** | Beautify | `beautify_yaml()` | `ruamel.yaml` round-trip fix |
-| **3** | Scan Games | `refresh_detected_games()` | Regex parsing of `chdir` and `gameID` logs |
+| **1** | Backup/Restore | `run_backup()` / `run_restore()` | Background `threading.Thread` + `pkexec` |
+| **2** | Save Config | `_atomic_save()` | `os.rename` (Atomic write) + YAML Validation |
+| **2** | Beautify | `beautify_yaml()` | `ruamel.yaml` Round-Trip fix |
+| **3** | Scan Games | `refresh_detected_games()` | Regex parsing (Limit: last 2000 lines) |
 
 ---
 
@@ -64,22 +82,17 @@ Management of per-game profiles (AppID).
 
 ---
 
-## 🔍 Log Analysis Features
-The diagnostics system provides a snapshot of system logs for deep inspection.
+## 🔍 Log Analysis Semantic Palette
+* **Red**: `ERROR:` and `CRITICAL:` tags.
+* **Orange**: `WARNING:`, `DEBUG:`, and `SYSTEM:` tags.
+* **Green**: `STEAM:` metadata.
+* **Blue**: `CORE:` project metadata.
 
-* **Snapshot Loading**: Triggers `load_logs()` whenever the tab is selected to pull the most recent session history.
-* **Filtering**: The `LogFilter` identifies unique messages by stripping timestamps and PIDs, preventing UI clutter from repeating errors.
-* **Semantic Color Palette**:
-    * **Red**: Identifies `ERROR:` and `CRITICAL:` tags.
-    * **Orange**: Flags `WARNING:` and `DEBUG:` tags.
-    * **Cyan**: Highlights project metadata such as `CORE:`, `STEAM:`, and `SYSTEM:`.
-* **Action Buttons**:
-    * **Copy to Clipboard**: Copies the sanitized buffer for external sharing.
-    * **Export Support Log**: Generates a diagnostic file for troubleshooting
+---
 
 ## 🛠️ Internal Logic: The Round-Trip Engine
 
-* **SSoT Sync**: On startup, the dashboard automatically injects variables from `/etc/default/steamos_diy.conf` into the application environment, ensuring the UI is always in sync with the system's "Single Source of Truth".
+* **SSoT Sync**: On startup, variables from `/etc/default/steamos_diy.conf` are injected into the environment to ensure the UI and system are synchronized.
 
 ```python
 # The dashboard uses Round-Trip parsing to respect user comments
