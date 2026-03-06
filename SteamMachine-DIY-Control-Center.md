@@ -26,8 +26,10 @@ Handles critical system-level operations through a simplified interface that aut
 * **🔄 Reboot System**: Sends an immediate reboot signal, protected by a confirmation prompt.
 
 #### **📦 Backup & Recovery**
-* **Create Full System Backup**: Generates a `.tar.gz` archive of all configurations. Runs in a separate thread to keep the UI responsive.
+* **Create Full System Backup**: Generates a `.tar.gz` archive of all configurations. This process runs in a separate thread to keep the UI responsive.
 * **Restore from Archive**: Restoration of the entire SteamOS-DIY configuration hierarchy from a selected backup file.
+
+> 💡 **Detailed Documentation**: For a deep dive into the surgical backup logic, file mapping, and command-line usage, please refer to the **[Backup & Recovery System](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Backup-&-Recovery)** page.
 
 #### **📂 Utilities & Shortcuts**
 * **🖥️ Open Konsole Terminal**: Launches Konsole directly in the project directory.
