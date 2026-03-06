@@ -73,3 +73,6 @@ sudo python3 /usr/local/lib/steamos_diy/restore.py /path/to/your/backup.tar.gz
 ## ⚠️ Important Notes
 * **Atomic Safety**: The restoration process reloads the `systemd` daemon automatically to ensure the session launcher is ready immediately.
 * **Ownership**: The restore tool is aware of your `SUDO_USER` and will ensure that files in your home directory are not locked as "root" after extraction.
+
+---
+⬅️ [Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
