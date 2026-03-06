@@ -1,6 +1,5 @@
 [![Version](https://img.shields.io/badge/Version-1.0.0-blue.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Security](https://img.shields.io/badge/Security-PKEXEC%20Authenticated-red.svg)](#)
 [![Logic](https://img.shields.io/badge/Logic-Surgical%20State%20Capture-blue.svg)](#)
 
 
