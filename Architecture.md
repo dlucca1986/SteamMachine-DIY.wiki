@@ -56,6 +56,8 @@ These are the pillars of the **SSoT** (Single Source of Truth) architecture. Eac
 ## 🔗 Compatibility Symlinks & Architecture Links
 The v1.2.1 installer synchronizes **12 strategic symbolic links**. These are designed to "spoof" the Steam UI (which expects fixed SteamOS paths) and provide quick-access CLI shortcuts for system management.
 
+
+
 ### 🛡️ SteamOS UI Shims (Compatibility Layer)
 These shims are critical for the Game Mode "Settings" menus to function correctly (e.g., timezone management or system updates) without returning system errors.
 
