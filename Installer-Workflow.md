@@ -1,60 +1,63 @@
-[![Version](https://img.shields.io/badge/Version-1.0.0-blue.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
+# 🛠️ Master Installer Technical Overview
+
+[![Version](https://img.shields.io/badge/Version-1.2.1-green.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
 [![Logic](https://img.shields.io/badge/Logic-Systemd%20Service%20Architecture-blue.svg)](#)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Drivers](https://img.shields.io/badge/Drivers-Full%20Open--Source-orange.svg)](#)
+[![Drivers](https://img.shields.io/badge/Drivers-Vulkan%20Hybrid%20(32/64bit)-orange.svg)](#)
 
-This page provides a technical overview of the **SteamMachine-DIY Installer**, a specialized automation tool designed to deploy the SSOT (Single Source of Truth) architecture. Following the **KISS** philosophy, it performs deep system integration by replacing the standard login flow with a dedicated systemd service architecture.
+This page provides a technical overview of the **SteamMachine-DIY Installer (v1.2.1)**. This specialized automation tool deploys the SSOT (Single Source of Truth) architecture, replacing the standard login flow with a dedicated systemd service stack optimized for high-performance gaming.
 
 ---
 
 ## 🚀 Installation Stages
 
-### 1. Hardware & Driver Audit
-The installer identifies your GPU via `lspci` to ensure the minimum Vulkan requirements are met:
-* **Vendor Detection:** Identifies AMD, Intel, or NVIDIA hardware.
-* **Safe-Install Logic:** To prevent overwriting custom configurations, the installer **will not** install drivers if it detects active kernel modules for AMDGPU, Intel (i915/xe), or NVIDIA.
+### 1. Hardware & Driver Audit (Enhanced)
+The installer performs a deep audit of your GPU via `lspci` to deploy a symmetric 32/64-bit Vulkan stack, essential for Proton compatibility and 32-bit legacy titles:
+
+* **Intel (ANV):** Installs `vulkan-intel` + `lib32-vulkan-intel` and mandatory Mesa layers.
+* **AMD (RADV):** Deploys `vulkan-radeon` + `lib32-vulkan-radeon` with full ACO compiler support.
+* **NVIDIA:** Detects active kernel modules. Installs `nvidia-utils` for proprietary stacks or falls back to `vulkan-nouveau` for the open-source **NVK** path.
+* **Video Acceleration:** Includes `libva` drivers (`libva-intel-driver` or `libva-mesa-driver`) for hardware-level video decoding.
 
 ### 2. Dependency & Privilege Management
-Ensures the system is "Console-Ready" and the user has the necessary hardware access:
-* **Core Stack:** Installs `steam`, `gamescope`, `mangohud`, `python-pyqt6`, `python-ruamel-yaml`, and `qdbus6`.
-* **Hardware Groups:** Adds your user to critical groups including `video`, `render`, `input`, `audio`, and `autologin`.
+Ensures the system is "Console-Ready" and the user has low-latency hardware access:
+* **Core Stack:** Installs `steam`, `gamescope`, `mangohud`, `gamemode`, `python-pyqt6`, and `python-ruamel-yaml`.
+* **Vulkan Infrastructure:** Includes `vulkan-icd-loader` (32/64bit) and `vulkan-tools` for precise ICD dispatching.
+* **Hardware Groups:** Automatically manages user membership for `video`, `render`, `input`, `audio`, `storage`, and the performance-critical `gamemode` group.
 
 ### 3. SSOT Deployment & Filesystem Policy
-The installer implements the **Single Source of Truth** strategy:
-* **System Master:** Generates `/etc/default/steamos_diy.conf`, injecting your **Username**, **UID**, and home paths.
-* **Binary Hierarchy:** All core Python logic is placed in `/usr/local/lib/steamos_diy/`.
-* **State Management:** The file used to track the session state is stored at `/var/lib/steamos_diy/next_session`.
+The installer implements the **Single Source of Truth** strategy for system-wide configuration:
+* **System Master:** Generates `/etc/default/steamos_diy.conf`, using `sed` to inject the active **Username**, **UID**, and **Home** paths.
+* **Binary Hierarchy:** Places all core logic in `/usr/local/lib/steamos_diy/` with standardized execution permissions.
+* **State Management:** Initializes the session tracker at `/var/lib/steamos_diy/next_session` to maintain state across reboots.
 
 ### 4. SteamOS Compatibility Shim Layer
-To ensure the Steam UI functions correctly and provides a seamless "Deck-like" experience, the installer creates **15 symbolic links**. These links map DIY logic to the standard paths expected by the Steam Client:
+To ensure the Steam Deck UI functions correctly, the installer synchronizes a "Shim Layer" of symbolic links that emulate the SteamOS environment:
 
-* **Polkit Helpers (4):** Maps time, BIOS, and update management to `/usr/bin/steamos-polkit-helpers/`.
-* **System Binaries (4):** Standard aliases like `steamos-update`, `jupiter-biosupdate`, `steamos-select-branch` and `steamos-session-launch`.
-* **Unified Discovery (2):** The `sdy` tool is cross-linked in both `/usr/bin/` and `/usr/local/bin/`.
-* **Management Suite (4):** CLI access to `sdy-backup`, `sdy-restore`, `sdy-control-center` and `steamos-session-select`.
-* **Architecture Link (1):** Mandatory systemd unit linking for the graphical target.
+* **Polkit Helpers:** Maps BIOS, Timezone, and Update helpers to `/usr/bin/steamos-polkit-helpers/`.
+* **System Binaries:** Provides standard aliases like `steamos-update`, `jupiter-biosupdate`, and `steamos-session-launch`.
+* **Branch Management:** Links `steamos-select-branch` for UI-based update channel selection.
+* **User Tools:** Exposes the `sdy` CLI and `sdy-control-center` in `/usr/local/bin/`.
 
-### 5. Systemd Service Integration (The Core Architecture)
-We replace the traditional login screen with a custom system-level service to achieve a console-like boot experience:
+### 5. Systemd Service & TTY1 Lockdown
+We replace traditional Display Managers with a custom system-level service:
+* **Getty Masking:** The installer **masks** `getty@tty1.service` to prevent terminal conflicts and ensures exclusive control of TTY1.
+* **PAM Initialization:** Uses `PAMName=login` to grant the session full access to hardware resources (Pipewire, GPU) without a manual login.
+* **Watchdog Protection:** Configured with `Restart=always` for automatic session recovery.
 
-* **TTY1 Lockdown & Getty Masking:** The installer **masks** `getty@tty1.service` to prevent terminal conflicts and takes exclusive control of **TTY1**. This ensures a flicker-free boot transition directly into the graphical session.
-* **PAM Initialization:** The service uses `PAMName=login` to simulate a real user login, granting the session full access to hardware resources like sound (Pipewire/ALSA) and 3D acceleration.
-* **Environment Injection:** It dynamically handles the `XDG_RUNTIME_DIR` and necessary Wayland environment variables to ensure `gamescope` and `plasma` function correctly without a Display Manager.
-* **Watchdog Protection:** The service is configured with `Restart=always`, ensuring that if the session crashes, the system automatically attempts to recover and restart the interface.
-
-### 6. Security Policy & Pacman Hooks
-* **Gamescope Privileges:** The installer applies `setcap 'cap_sys_admin,cap_sys_nice,cap_ipc_lock+ep'` to `/usr/bin/gamescope` for maximum performance.
-* **ALPM Hooks:** Installs a hook at `/usr/share/libalpm/hooks/gamescope-privs.hook` to automatically re-apply these privileges after every Gamescope update.
-* **DM Deactivation:** Automatically **disables** any detected Display Manager (SDDM, GDM, LightDM, LXDM) to prevent session hijacking.
+### 6. Security Policy & ALPM Hooks
+* **Gamescope Privileges:** Applies `cap_sys_admin,cap_sys_nice,cap_ipc_lock+ep` to `/usr/bin/gamescope` for HDR support and system priority.
+* **Persistence:** Installs an **ALPM Hook** (`/usr/share/libalpm/hooks/gamescope-privs.hook`) to re-apply capabilities after every Gamescope update.
+* **DM Deactivation:** Automatically disables `sddm`, `gdm`, `lightdm`, or `lxdm` to ensure a flicker-free boot.
 
 ---
 
 ## ⚠️ Requirements & Warnings
 
 * **Root Access:** Must be run with `sudo`.
-* **NVIDIA Support:** Optimized for the open-source **NVK** stack.
-* **Security:** By enabling passwordless TTY1 access via systemd, the machine will boot directly into the session.
-* **Post-Install:** A **reboot** is mandatory to initialize the new service stack.
+* **Multilib:** The script automatically enables the `[multilib]` repository in `pacman.conf`.
+* **Security:** By design, the machine boots directly into the session on TTY1.
+* **Post-Install:** A **system reboot** is mandatory to initialize the driver stack and service architecture.
 
 ---
 ⬅️ [Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
