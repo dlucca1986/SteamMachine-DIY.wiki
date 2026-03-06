@@ -1,5 +1,6 @@
 [![Version](https://img.shields.io/badge/Version-1.2.1-green.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Language: Bash](https://img.shields.io/badge/Language-Bash-4EAA25.svg?logo=gnu-bash&logoColor=white)](#)
 [![Logic](https://img.shields.io/badge/Logic-Systemd%20Service%20Architecture-blue.svg)](#)
 [![Drivers](https://img.shields.io/badge/Drivers-Vulkan%20Hybrid%20(32/64bit)-orange.svg)](#)
 
