@@ -59,4 +59,4 @@ We replace traditional Display Managers with a custom system-level service:
 * **Post-Install:** A **system reboot** is mandatory to initialize the driver stack and service architecture.
 
 ---
-⬅️ [Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
+**[⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)**.
