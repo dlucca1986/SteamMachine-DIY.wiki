@@ -89,4 +89,4 @@ To verify if `sdy` has correctly identified your game and applied the right conf
 > If a profile is not found after the 3-level directory climb, the script will skip the "Profile Loaded" message and proceed using only the global environment variables defined in `config.yaml`.
 
 ---
-⬅️ [Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
+**[⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)**.
