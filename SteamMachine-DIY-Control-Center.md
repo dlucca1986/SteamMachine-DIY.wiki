@@ -120,6 +120,5 @@ yaml_parser.dump(data, file_stream)
 | **System Recovery** | If binary shims or links are broken, use the **Restore from Archive** tool in the Maintenance tab. |
 | **Game Specific Profile** | Use the **Game Overrides** tab to create or edit `.yaml` profiles for specific Steam AppIDs. |
 
-
 ---
-[⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
+**[⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)**.
