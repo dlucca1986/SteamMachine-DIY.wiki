@@ -104,4 +104,4 @@ Create `/etc/dracut.conf.d/kms.conf` and add:
 *Run: `sudo dracut-rebuild`*
 
 ---
-[⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
+**[⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)**.
