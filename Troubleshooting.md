@@ -69,4 +69,4 @@ alias sdy-restart='sudo systemctl restart steamos_diy.service'
 ```
 
 ---
-⬅️ [Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
+**[⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)**.
