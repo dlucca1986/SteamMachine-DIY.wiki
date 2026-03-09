@@ -42,4 +42,4 @@ arguments, command line parameters or launch options on **[Steam](https://develo
 * **[Feral GameMode](https://github.com/FeralInteractive/gamemode)**: How the CPU optimization daemon works under the hood.
 
 ---
-⬅️ [Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
+**[⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)**.
