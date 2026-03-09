@@ -86,7 +86,7 @@ The system utilizes a hierarchical logging system (`qlog`) controlled by the `LO
 Check the live logs via journalctl:
 `journalctl -u steamos_diy.service -f`
 
-* 🆘 **[Troubleshooting Guide](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Troubleshooting)**
+* 🆘 **[Troubleshooting Guide](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Troubleshooting)**.
 
 ---
-[⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
+**[⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)**.
