@@ -18,7 +18,7 @@
 ---
 ### 🔗 Resources
 * **[[Useful Links & Resources]]**
-* **[🏠 Main Repository]**(https://github.com/dlucca1986/SteamMachine-DIY)**
+* **[🏠 Main Repository](https://github.com/dlucca1986/SteamMachine-DIY)**
 
 ---
 ### 🤝 Join the Project
