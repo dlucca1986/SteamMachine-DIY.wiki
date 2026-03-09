@@ -85,4 +85,4 @@ journalctl -u steamos_diy.service -f
 ````
 
 ---
-[⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
+**[⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)**.
