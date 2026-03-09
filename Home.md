@@ -39,8 +39,8 @@
 ### 🤝 Join the Project
 This project is open-source and community-driven! 
 
-* 💡 **Have an idea?** [Open a Feature Request](https://github.com/dlucca1986/SteamMachine-DIY/issues)
-* 🐛 **Found a bug?** [Report it here](https://github.com/dlucca1986/SteamMachine-DIY/issues)
+* 💡 **Have an idea?** **[Open a Feature Request](https://github.com/dlucca1986/SteamMachine-DIY/issues)**.
+* 🐛 **Found a bug?** **[Report it here](https://github.com/dlucca1986/SteamMachine-DIY/issues)**.
 * 🚀 **Want to contribute?** Feel free to fork the repository and submit a Pull Request!
 
 ---
