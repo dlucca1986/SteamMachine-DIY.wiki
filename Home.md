@@ -44,4 +44,4 @@ This project is open-source and community-driven!
 * 🚀 **Want to contribute?** Feel free to fork the repository and submit a Pull Request!
 
 ---
-*Maintained by **Daniele Lucca (Lelo)** | [Back to Repository](https://github.com/dlucca1986/SteamMachine-DIY)*
+*Maintained by **Daniele Lucca (Lelo)** | **[Back to Repository](https://github.com/dlucca1986/SteamMachine-DIY)**.
