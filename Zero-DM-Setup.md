@@ -91,4 +91,4 @@ For a true "Console-like" experience, it is highly recommended to disable the KD
 * **Remote Security**: SSH and other network services remain fully protected by standard password/key authentication.
 
 ---
-[⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
+**[⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)**.
