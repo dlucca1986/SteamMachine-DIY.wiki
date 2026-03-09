@@ -75,4 +75,4 @@ sudo python3 /usr/local/lib/steamos_diy/restore.py /path/to/your/backup.tar.gz
 * **Ownership**: The restore tool is aware of your `SUDO_USER` and will ensure that files in your home directory are not locked as "root" after extraction.
 
 ---
-⬅️ [Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)
+**[⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)**.
