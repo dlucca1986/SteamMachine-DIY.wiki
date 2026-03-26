@@ -97,4 +97,4 @@ Located in `/usr/local/lib/steamos_diy/helpers/`, these scripts act as transpare
 * **High-Efficiency Execution**: By using `spawn_process` and `os.execvpe` (Zero-Fork), the framework minimizes RAM footprint and eliminates zombie processes.
 
 ---
-**[⬅️ Back to Project Navigation](https://github.com/dlucca1986/SteamMachine-DIY/wiki)**
+**[⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)**.
