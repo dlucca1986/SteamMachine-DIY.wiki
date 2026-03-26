@@ -16,6 +16,7 @@
 * 📖 **[Project Overview](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Project-Overview)**: General vision, hardware requirements, and a first look at dynamic mapping features.
 * 🚀 **[Installer Workflow](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Installer-Workflow)**: Technical breakdown of the `install.sh` logic, dynamic user detection, and system linking.
 * 🏗️ **[Architecture & Stability](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Architecture)**: How we prevent file corruption using **Atomic Writes** and loop-based session transitions.
+* 🛠️ **[The Utilities Engine (utils.py)](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Utilities-Engine)**: Deep dive into the shared logic layer providing Atomic I/O, SSoT parsing, and standardized notification systems.
 * ⚡ **[Zero-DM Boot & TTY1](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Zero-DM-Setup)**: Deep dive on bypassing SDDM/GDM for direct **Gamescope** GPU access via TTY1.
 
 ### 🎮 Gaming & Compatibility
