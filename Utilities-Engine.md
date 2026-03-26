@@ -70,7 +70,8 @@ The SteamMachine-DIY framework operates as a **Unified Core Engine**. By central
 | **`sdy.py`** | **Core Dependent** | Utilizes `load_yaml_safe` and `apply_env_map` for zero-fork, high-speed game execution. |
 | **`backup_tool.py`** | **Core Dependent** | Relies on `get_real_user` and `fix_ownership` for surgical system snapshots. |
 | **`restore.py`** | **Core Dependent** | Uses `check_root` and `get_ssot_var` to ensure safe, path-validated disaster recovery. |
-| **`control_center.py`** | **UI Layer** | Independent PyQt6 interface that monitors the SSoT through standard configuration paths. |
+| **`control_center.py`** | **UI Layer** | Independent PyQt6 interface that provides a high-level interface to manage system configurations, hardware diagnostics, and game-specific profiles without ever needing to open a terminal |
+
 
 ---
 
