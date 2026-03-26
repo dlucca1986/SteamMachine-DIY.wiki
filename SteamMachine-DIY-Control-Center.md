@@ -116,7 +116,6 @@ yaml_parser.dump(data, file_stream)
 | :--- | :--- |
 | **Debug a Crash** | Open the **Diagnostics** tab and search for `ERROR:` or `CORE:` tags to identify where the session failed. |
 | **Verify Configuration** | Use the **Global Options** tab; the editor will highlight syntax errors in red and orange if the YAML is invalid. |
-| **Real-time Monitoring** | Run `journalctl -u steamos_diy.service -f` in a terminal to watch the Live Session Manager output. |
 | **System Recovery** | If binary shims or links are broken, use the **Restore from Archive** tool in the Maintenance tab. |
 | **Game Specific Profile** | Use the **Game Overrides** tab to create or edit `.yaml` profiles for specific Steam AppIDs. |
 
