@@ -13,6 +13,12 @@ This page provides a deep dive into the **SteamMachine-DIY framework**. It explo
 ### 0. Core Engine (`utils.py`)
 The **Foundation** of the framework. It centralizes all critical functions: atomic writes, hardware-safe logging (`qlog`/`jlog`), SSoT variable resolution, and permission enforcement (`fix_ownership`). No script runs without importing this engine.
 
+> [!IMPORTANT]
+> **TESTING BRANCH ONLY:** This feature is currently available exclusively in the `testing` branch for validation.
+>
+
+---
+
 ### 1. SSoT (Single Source of Truth)
 Located at `/etc/default/steamos_diy.conf`. It defines system-wide variables (binaries, user identities, paths, and log levels). All Python scripts source this file to ensure hardware-agnostic behavior.
 
