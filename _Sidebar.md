@@ -2,6 +2,7 @@
 * **[[Project Overview]]**
 * **[[Installer Workflow]]**
 * **[[Architecture]]**
+* **[[Architecture]]**
 * **[[Zero-DM Setup]]**
 
 ### 🎮 Gaming
