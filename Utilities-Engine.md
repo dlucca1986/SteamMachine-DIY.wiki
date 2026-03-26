@@ -5,6 +5,10 @@
 
 This page provides a deep dive into the **SteamMachine-DIY framework**. It explores the interaction between the centralized configuration, the atomic session management, and the compatibility layers that transform Arch Linux into a **high-performance gaming console**.
 
+> [!IMPORTANT]
+> **TESTING BRANCH ONLY:** This feature is currently available exclusively in the `testing` branch for validation.
+>
+
 ---
 
 ## 🏗️ Core Responsibilities
