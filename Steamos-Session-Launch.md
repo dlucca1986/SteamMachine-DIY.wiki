@@ -77,14 +77,10 @@ The supervisor acts as a fail-safe manager using an **Event-Driven Watchdog** to
 
 ---
 
-## 📊 Logging & Diagnostics
-The system utilizes a hierarchical logging system (`qlog`) controlled by the `LOG_LEVEL` defined in your SSoT.
-
-| Tag | Level | Purpose |
-| :--- | :--- | :--- |
-| `[CORE]` | `INFO/ERROR` | Loop management, atomic writes, and crash recovery events. |
-| `[STEAM]` | `INFO` | Logs the full constructed Gamescope/Steam command string. |
-| `[SYSTEM]` | `INFO` | Records termination signals (SIGTERM/SIGINT) and cleanups. |
+## 📊 Diagnostics
+The launcher uses the centralized `qlog` system. You can monitor the constructed Gamescope commands and session lifecycle events by checking the service logs:
+* **Core Tags**: `[CORE]`, `[STEAM]`, `[SYSTEM]`.
+* **Note**: Logging behavior is governed by the `LOG_LEVEL` in `steamos_diy.conf`.
 
 ### 🛠️ Need Help?
 Check the live logs via journalctl:
