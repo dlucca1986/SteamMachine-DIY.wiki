@@ -10,10 +10,11 @@ This page provides a detailed technical breakdown of the system supervisor. The 
 
 ## 🏗️ Deep Technical Architecture
 
-### 1. SSoT Master Initialization
-The launcher relies on the **Single Source of Truth** (`/etc/default/steamos_diy.conf`). Upon startup, the `load_ssot()` function injects system-wide variables directly into the environment:
-* **Path Derivation**: Defines the location of the state file (`next_session`), user YAML configs, and binary handlers.
-* **Environmental Integrity**: If the SSoT configuration is missing or unreadable, the supervisor halts with a `CRITICAL` error to prevent undefined system states.
+### 1. SSoT Master Initialization & Single-Read Integrity
+The launcher relies on the **Single Source of Truth** (`/etc/default/steamos_diy.conf`). 
+* **Single I/O Pass**: To ensure maximum reliability under high system load, the supervisor reads the session intent strictly **once at startup**. 
+* **In-Memory Tracking**: All state transitions are managed in RAM. This eliminates redundant filesystem dependencies, protecting the boot sequence from disk latency or I/O blocking.
+* **Environmental Integrity**: If the SSoT configuration is missing, the supervisor halts with a `CRITICAL` error to prevent undefined states.
 
 ### 2. Dynamic Gamescope Mapping (DGM)
 The Python-based engine replaces fragile shell parsers with a structured **YAML Manifesto** reader.
@@ -59,17 +60,20 @@ The launcher executes Steam using specific flags to ensure the full "Deck Experi
 
 ---
 
-## 🛡️ Watchdog & Crash Recovery (Dynamic Validation)
-The supervisor acts as a fail-safe manager to prevent infinite boot-loops via an active monitoring loop.
+## 🛡️ Watchdog & Native Kernel-Level Recovery
+The supervisor acts as a fail-safe manager using an **Event-Driven Watchdog** to prevent infinite boot-loops.
 
-* **Validation Window**: Controlled by `VALIDATION_TIMEOUT` in `/etc/default/steamos_diy.conf`. 
-    * **Standard**: 5.0s (Best for compatibility).
-    * **Aggressive**: 3.0s (Optimized for fast NVMe drives).
-* **Stability Check**: The launcher monitors the PID. If the process terminates before the timeout expires, the session is flagged as unstable.
+* **Native Kernel Wait**: Replaces traditional "polling loops" with a native `proc.wait(timeout)` call. 
+    * **Zero CPU Overhead**: The Python process stays in a deep sleep state during the validation window, consuming no CPU cycles.
+    * **Instantaneous Reaction**: Instead of waiting for a "sleep" interval to end, the kernel wakes the supervisor immediately upon process failure (Microsecond-level latency).
+
+* **Validation Window**: Controlled by `VALIDATION_TIMEOUT` in the SSoT configuration.
+    * **Standard (5.0s)**: Default setting for maximum compatibility across all drive types.
+    * **Aggressive (3.0s)**: Optimized for high-performance **NVMe/SSD** storage to reduce transition times.
+
 * **Emergency Recovery**:
-    * If a crash occurs during the validation window, the supervisor triggers `EMERGENCY_RECOVERY`.
-    * It performs an **Atomic Write** to set the next session to `desktop`.
-    * This prevents "Black Screen Loops," ensuring the user always returns to a functional GUI (Plasma) to inspect logs or re-run the installer.
+    * If a crash occurs during the validation window, the supervisor triggers `EMERGENCY_RECOVERY` via an **In-Memory State Update**.
+    * It performs an **Atomic Write** to set the next session to `desktop`, ensuring the user returns to a functional GUI (Plasma) to inspect logs and preventing "Black Screen Loops."
 
 ---
 
