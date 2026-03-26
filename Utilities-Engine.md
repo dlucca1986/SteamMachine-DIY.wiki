@@ -59,12 +59,27 @@ The `notify()` function uses low-level ANSI escape codes (`\033[H\033[2J`) to cl
 
 ---
 
-## 🔗 Integration Map
-Every core script in the SteamMachine-DIY ecosystem relies on this engine:
-* **`session_launch.py`**: Relies on SSoT variables and Atomic Writes for crash recovery.
-* **`session_select.py`**: Uses `spawn_process` and `notify` for seamless session handovers.
-* **`sdy.py`**: Uses `load_yaml_safe` for dynamic, per-game argument mapping.
-* **`control_center.py`**: Uses `get_real_user` to manage and save user-specific GUI preferences.
+The SteamMachine-DIY framework operates as a **Unified Core Engine**. By centralizing critical logic into `utils.py`, the system achieves absolute consistency in logging, atomic state management, and high-performance execution across the entire ecosystem.
+
+### Framework Dependencies
+
+| Component | Status | Core Engine Integration |
+| :--- | :--- | :--- |
+| **`session_launch.py`** | **Core Dependent** | Uses `write_atomic` and kernel-level `proc.wait` for zero-overhead stability monitoring. |
+| **`session_select.py`** | **Core Dependent** | Leverages `spawn_process` and `get_ssot_var` for hardware-synchronized session handovers. |
+| **`sdy.py`** | **Core Dependent** | Utilizes `load_yaml_safe` and `apply_env_map` for zero-fork, high-speed game execution. |
+| **`backup_tool.py`** | **Core Dependent** | Relies on `get_real_user` and `fix_ownership` for surgical system snapshots. |
+| **`restore.py`** | **Core Dependent** | Uses `check_root` and `get_ssot_var` to ensure safe, path-validated disaster recovery. |
+| **`control_center.py`** | **UI Layer** | Independent PyQt6 interface that monitors the SSoT through standard configuration paths. |
+
+---
+
+### 🛠️ Technical Synergy Details
+
+* **Atomic Reliability**: Every script that modifies the system state (`launch`, `select`, `restore`) uses the `write_atomic` blueprint to prevent filesystem corruption during power loss.
+* **SSoT Awareness**: The Single Source of Truth (`/etc/default/steamos_diy.conf`) is injected into the environment by all core scripts via `load_ssot()`, ensuring that a change in one configuration file affects the entire stack instantly.
+* **Permission Enforcement**: The `get_real_user` and `fix_ownership` functions in `utils.py` are the standard for managing the complex relationship between **Root** operations (system) and **User** configurations (Steam/KDE), preventing "Permission Denied" errors after updates or restores.
+* **High-Efficiency Execution**: By using `spawn_process` and `os.execvpe` (Zero-Fork), the framework minimizes RAM footprint and eliminates zombie processes, a critical requirement for a gaming-centric OS.
 
 ---
 **[⬅️ Back to Project Navigation](https://github.com/dlucca1986/SteamMachine-DIY/wiki)**
