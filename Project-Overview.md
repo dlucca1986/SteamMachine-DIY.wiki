@@ -30,9 +30,11 @@ SteamMachine-DIY eliminates the overhead and conflicts of display managers like 
 * **Visual Handover**: The integrated `notify` engine provides clean visual banners during transitions, hiding raw TTY output for a seamless experience.
 
 #### 2. Atomic Session Management
-Transitions between Gaming Mode and Desktop are handled using **Atomic Write Operations**:
-* **Corruption Proof**: The state file is updated using a temporary buffer and an atomic replace (`os.replace`), ensuring the system never reads a partial state even after an unexpected power-off.
-* **Emergency Recovery**: The launcher features active monitoring (Watchdog). If a session fails to stabilize within 5 seconds, it automatically triggers a rollback to the Desktop environment to prevent soft-locks.
+Transitions between Gaming Mode and Desktop are handled using **Atomic Write Operations** and **Kernel-level Monitoring**:
+
+* **Corruption Proof**: State files are updated via the `write_atomic` protocol (temporary buffer + `os.replace`). This ensures the system never reads a partial or corrupted state, even after an unexpected power-off.
+* **Kernel-Level Watchdog**: Instead of high-overhead polling, the launcher uses a native `proc.wait` event. If a session (Gamescope or Plasma) crashes or fails to stabilize within the `VALIDATION_TIMEOUT` (default: 5s), the system automatically triggers a recovery boot to the Desktop environment to prevent soft-locks.
+* **SSoT Integration**: All session states are synchronized through the `next_session` variable defined in the global configuration, ensuring absolute consistency across the entire DIY stack.
 
 #### 3. Dynamic Parameter Mapping
 The launcher removes the need for manual script editing by acting as a dynamic bridge:
