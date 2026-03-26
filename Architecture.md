@@ -10,6 +10,9 @@ This page provides a deep dive into the **SteamMachine-DIY framework**. It explo
 
 ## 🛠️ The Core Logic Components
 
+### 0. Core Engine (`utils.py`)
+The **Foundation** of the framework. It centralizes all critical functions: atomic writes, hardware-safe logging (`qlog`/`jlog`), SSoT variable resolution, and permission enforcement (`fix_ownership`). No script runs without importing this engine.
+
 ### 1. SSoT (Single Source of Truth)
 Located at `/etc/default/steamos_diy.conf`. It defines system-wide variables (binaries, user identities, paths, and log levels). All Python scripts source this file to ensure hardware-agnostic behavior.
 
@@ -75,16 +78,6 @@ These shims are critical for the Game Mode "Settings" menus to function correctl
 | `/usr/bin/steamos-update` | `helpers/steamos-update.py` | System-wide compatibility alias for binary lookup. |
 | `/usr/bin/steamos-select-branch` | `helpers/steamos-select-branch.py` | Mocks the Beta/Stable update channel selection in Steam UI. |
 
-### 🎮 DIY Command Aliases & System Integration
-Direct CLI access for the user and Systemd architecture locking.
-
-| Command / System Path | Target (Source Path) | Purpose |
-| :--- | :--- | :--- |
-| `/usr/local/bin/sdy` | `sdy.py` | The universal Game Discovery and Launcher engine. |
-| `/usr/local/bin/sdy-control-center` | `control_center.py` | Launches the PyQt6 Graphical Dashboard. |
-| `/etc/systemd/system/graphical.target.wants/steamos_diy.service` | `/etc/systemd/system/steamos_diy.service` | **Arch Lock:** Ensures the DIY service starts on boot. |
-
-> **Technical Note:** All targets physically reside in `/usr/local/lib/steamos_diy/`. The installer uses the `ln -sf` flag to ensure links are atomically updated during every new installation or system repair.
 
 ---
 
