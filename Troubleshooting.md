@@ -10,14 +10,14 @@ This page provides a comprehensive guide to monitoring and debugging the **Steam
 
 ## 🔍 1. Understanding the System Journal
 
-Everything is captured by the **systemd-journald** service. The Python logic uses a hierarchical logging system (`qlog`) that injects specific tags into the journal.
+The framework uses a unified tagging system. Use `journalctl` to filter logs and identify issues quickly.
 
-| Tag | Source Script | Purpose |
+| Tag | Origin | Diagnostic Value |
 | :--- | :--- | :--- |
-| `[CORE]` | `session_launch.py` | Initialization, SSOT loading, and YAML parsing status. |
-| `[STEAM]` | `sdy.py` / `launch `| Final Gamescope command assembly and Steam Client execution. |
-| `[SYSTEM]` | `session_launch.py` | Termination signals (SIGTERM/SIGINT) and cleanup operations. |
-| `[ERROR]` | Global| Critical failures, binary missing, or YAML syntax errors. |
+| `[CORE]` | `launch` / `utils` | SSoT loading, atomic writes, and file-swap integrity. |
+| `[STEAM]` | `launch` / `sdy` | Full Gamescope command strings and execution logs. |
+| `[BACKUP]` | `backup_tool` | Snapshot success/failure and file exclusions. |
+| `[UPDATE-SHIM]`| `helpers/*` | Intercepted SteamOS OTA/Firmware requests. |
 
 ---
 
