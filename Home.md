@@ -19,7 +19,7 @@
 * ⚡ **[Zero-DM Boot & TTY1](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Zero-DM-Setup)**: Deep dive on bypassing SDDM/GDM for direct **Gamescope** GPU access via TTY1.
 
 ### 🎮 Gaming & Compatibility
-* 🎮 **[SteamOS Session Launcher](https://github.com/dlucca1986/SteamMachine-DIY/wiki/SteamOS-Session-Launcher)**: The core supervisor loop (`session_launch.py`) that orchestrates session transitions and atomic state persistence.
+* 🎮 **[SteamOS Session Launch](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Steamos-Session-Launch)**: The core supervisor loop (`session_launch.py`) that orchestrates session transitions and atomic state persistence.
 * ⚙️ **[Dynamic Gamescope Mapping](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Dynamic-Gamescope-Mapping)**: How the launcher injects custom Gamescope arguments directly from your YAML configurations.
 * 🎮 **[Universal Game Wrapper (sdy)](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Universal-Game-Wrapper-(sdy))**: The discovery engine logic: directory climbing, AppID matching, and per-game `.yaml` overrides.
 
