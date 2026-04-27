@@ -22,7 +22,7 @@ Instead of a fragile autologin script or a bloated Display Manager, we use a for
 * **PAM Integration**: Using `PAMName=login` initializes a real, authenticated user session. This grants the system permission to access sound (Pipewire), hardware acceleration, and mount points without secondary login prompts.
 * **Getty Masking & TTY Lockdown**: By masking `getty@tty1.service`, the installer eliminates terminal conflicts. This service takes exclusive control of `/dev/tty1`, ensuring a completely flicker-free transition from the bootloader to the Gaming UI.
 * **Environment Injection**: The unit manually handles `XDG_RUNTIME_DIR`, allowing Wayland and Gamescope to function correctly in a standalone system-level environment.
-* **Automatic Recovery**: If a session crashes, systemd's `Restart=always` policy, combined with a `0.1s` restart delay, ensures the UI is restored almost instantly, preventing system hangs.
+* **Automatic Recovery**: If a session crashes, systemd's `Restart=always` policy, combined with a `1.0s` restart delay, ensures the UI is restored almost instantly, preventing system hangs.
 
 ---
 
