@@ -94,13 +94,13 @@ To achieve a professional "Console-like" experience and avoid monitor flickering
 Edit `/etc/mkinitcpio.conf` and add your driver to the `MODULES` array:
 * **AMD**: `MODULES=(amdgpu)` | **Intel**: `MODULES=(i915)` | **NVIDIA (NVK)**: `MODULES=(nouveau)`
 
-*Run: `sudo mkinitcpio -P`*
+**Run**: `sudo mkinitcpio -P`
 
 #### **Method B: For Systems using `dracut` (EndeavourOS Default)**
 Create `/etc/dracut.conf.d/kms.conf` and add:
 `force_drivers+=" amdgpu "` (Use `i915` or `nouveau` if needed).
 
-*Run: `sudo dracut-rebuild`*
+**Run**: `sudo dracut-rebuild` , or sudo `reinstall-kernels`
 
 ---
 **[⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)**.
