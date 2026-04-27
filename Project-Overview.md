@@ -4,9 +4,7 @@
 [![Language: Python](https://img.shields.io/badge/Language-Python-3776AB.svg?logo=python&logoColor=white)](#)
 [![Drivers](https://img.shields.io/badge/Drivers-Full%20Open--Source-orange.svg)](#)
 
-**SteamMachine-DIY** is a lightweight, modular framework designed to transform any Arch Linux-based distribution into a high-performance gaming console, providing an experience identical to SteamOS 3 (Steam Deck).
-
-Unlike other solutions, SteamMachine-DIY does not rely on a traditional Display Manager (like SDDM or GDM). Instead, it manages the session lifecycle directly through **systemd** and a logic core written entirely in **Python**.
+**SteamMachine-DIY** is a modular framework designed to configure Arch Linux for dedicated gaming. By bypassing traditional Display Managers (such as SDDM or GDM), it streamlines system setup and session management through a minimal, systemd-integrated architecture, leveraging a **Python-based** core to replicate the **SteamOS 3** environment.
 
 ---
 
@@ -32,9 +30,9 @@ SteamMachine-DIY eliminates the overhead and conflicts of display managers like 
 #### 2. Atomic Session Management
 Transitions between Gaming Mode and Desktop are handled using **Atomic Write Operations** and **Kernel-level Monitoring**:
 
-* **Corruption Proof**: State files are updated via the `write_atomic` protocol (temporary buffer + `os.replace`). This ensures the system never reads a partial or corrupted state, even after an unexpected power-off.
+* **Resilient against corruption**: State files are updated via the `write_atomic` protocol (temporary buffer + `os.replace`). This ensures the system never reads a partial or corrupted state, even after an unexpected power-off.
 * **Kernel-Level Watchdog**: Instead of high-overhead polling, the launcher uses a native `proc.wait` event. If a session (Gamescope or Plasma) crashes or fails to stabilize within the `VALIDATION_TIMEOUT` (default: 5s), the system automatically triggers a recovery boot to the Desktop environment to prevent soft-locks.
-* **SSoT Integration**: All session states are synchronized through the `next_session` variable defined in the global configuration, ensuring absolute consistency across the entire DIY stack.
+* **SSoT Integration**: All session states are synchronized through the `next_session` variable defined in the global configuration, ensuring System-wide consistency across the entire DIY stack.
 
 #### 3. Dynamic Parameter Mapping
 The launcher removes the need for manual script editing by acting as a dynamic bridge:
