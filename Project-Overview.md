@@ -15,6 +15,11 @@
     * **AMD**: RADV (Mesa)
     * **Intel**: ANV (Mesa)
     * **NVIDIA**: NVK (via `vulkan-nouveau` / Mesa)
+
+> [!IMPORTANT]
+> **NVK** is currently in active development; users may experience varying compatibility compared to proprietary drivers.
+>
+
 * **Display Manager**: **NONE**. The system handles the GPU handover directly via a dedicated **Systemd Service** on TTY1.
 * **Desktop Environment**: **KDE Plasma 6.x** (Wayland).
 
@@ -31,7 +36,7 @@ SteamMachine-DIY eliminates the overhead and conflicts of display managers like 
 Transitions between Gaming Mode and Desktop are handled using **Atomic Write Operations** and **Kernel-level Monitoring**:
 
 * **Resilient against corruption**: State files are updated via the `write_atomic` protocol (temporary buffer + `os.replace`). This ensures the system never reads a partial or corrupted state, even after an unexpected power-off.
-* **Kernel-Level Watchdog**: Instead of high-overhead polling, the launcher uses a native `proc.wait` event. If a session (Gamescope or Plasma) crashes or fails to stabilize within the `VALIDATION_TIMEOUT` (default: 5s), the system automatically triggers a recovery boot to the Desktop environment to prevent soft-locks.
+* **Event-Driven Watchdog**: Instead of high-overhead polling, the launcher uses a native `proc.wait` event. If a session (Gamescope or Plasma) crashes or fails to stabilize within the `VALIDATION_TIMEOUT` (default: 5s), the system automatically triggers a recovery boot to the Desktop environment to prevent soft-locks.
 * **SSoT Integration**: All session states are synchronized through the `next_session` variable defined in the global configuration, ensuring System-wide consistency across the entire DIY stack.
 
 #### 3. Dynamic Parameter Mapping
