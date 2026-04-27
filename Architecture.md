@@ -4,7 +4,7 @@
 [![Framework](https://img.shields.io/badge/Framework-SSoT%20Architecture-blue.svg)](#)
 
 
-This page provides an overview into the **SteamMachine-DIY framework**. It documents the interaction between the configuration, session management, and compatibility layers used to configure Arch Linux as a gaming console.
+This page provides an overview into the **SteamMachine-DIY framework**. It documents the interaction between the configuration, session management, and compatibility layers.
 
 ---
 
