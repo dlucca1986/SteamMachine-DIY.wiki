@@ -2,9 +2,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Language: Bash](https://img.shields.io/badge/Language-Bash-4EAA25.svg?logo=gnu-bash&logoColor=white)](#)
 [![Logic](https://img.shields.io/badge/Logic-Systemd%20Service%20Architecture-blue.svg)](#)
-[![Drivers](https://img.shields.io/badge/Drivers-Vulkan%20Hybrid%20(32/64bit)-orange.svg)](#)
 
-This page provides a technical overview of the **SteamMachine-DIY Installer (v1.2.1)**. This specialized automation tool deploys the SSOT (Single Source of Truth) architecture, replacing the standard login flow with a dedicated systemd service stack optimized for high-performance gaming.
+This page provides a technical overview of the **SteamMachine-DIY Installer (v1.2.1)**. The tool replaces standard login flows with a custom systemd service, configuring the OS to launch directly into a gaming-oriented session.
 
 ---
 
