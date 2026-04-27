@@ -10,8 +10,8 @@ This page provides a technical overview of the **SteamMachine-DIY Installer (v1.
 
 ## 🚀 Installation Stages
 
-### 1. Hardware & Driver Audit (Enhanced)
-The installer performs a deep audit of your GPU via `lspci` to deploy a symmetric 32/64-bit Vulkan stack, essential for Proton compatibility and 32-bit legacy titles:
+### 1. Hardware & Driver Audit
+The installer audits the GPU via `lspci` to deploy a 32/64-bit Vulkan stack, required for Proton and 32-bit compatibility:
 
 * **Intel (ANV):** Installs `vulkan-intel` + `lib32-vulkan-intel` and mandatory Mesa layers.
 * **AMD (RADV):** Deploys `vulkan-radeon` + `lib32-vulkan-radeon` with full ACO compiler support.
@@ -19,7 +19,7 @@ The installer performs a deep audit of your GPU via `lspci` to deploy a symmetri
 * **Video Acceleration:** Includes `libva` drivers (`libva-intel-driver` or `libva-mesa-driver`) for hardware-level video decoding.
 
 ### 2. Dependency & Privilege Management
-Ensures the system is "Console-Ready" and the user has low-latency hardware access:
+Configures the system for direct hardware access:
 * **Core Stack:** Installs `steam`, `gamescope`, `mangohud`, `gamemode`, `python-pyqt6`, `python-ruamel-yaml`, `qt6-tools`, and `rsync`.
 * **Vulkan Infrastructure:** Includes `vulkan-icd-loader` (32/64bit), `lib32-vulkan-icd-loader`, and `vulkan-tool`s for precise ICD dispatching.
 * **Hardware Groups:** Automatically manages user membership to ensure hardware access and system administration rights. Adds user to: `video`, `render`, `input`, `audio`, `storage`, `gamemode`, `wheel`, `autologin`, and `systemd-journal`.
@@ -39,7 +39,7 @@ To ensure the Steam Deck UI functions correctly, the installer synchronizes a "S
 * **User Tools:** Exposes the `sdy` CLI and `sdy-control-center` in `/usr/local/bin/`.
 
 ### 5. Systemd Service & TTY1 Lockdown
-We replace traditional Display Managers with a custom system-level service:
+Replaces traditional Display Managers with a custom systemd service:
 * **Getty Masking:** The installer **masks** `getty@tty1.service` to prevent terminal conflicts and ensures exclusive control of TTY1.
 * **PAM Initialization:** Uses `PAMName=login` to grant the session full access to hardware resources (Pipewire, GPU) without a manual login.
 * **Watchdog Protection:** Configured with `Restart=always` for automatic session recovery.
@@ -47,7 +47,7 @@ We replace traditional Display Managers with a custom system-level service:
 ### 6. Security Policy & ALPM Hooks
 * **Gamescope Privileges:** Applies `cap_sys_admin,cap_sys_nice,cap_ipc_lock+ep` to `/usr/bin/gamescope` for HDR support and system priority.
 * **Persistence:** Installs an **ALPM Hook** (`/usr/share/libalpm/hooks/gamescope-privs.hook`) to re-apply capabilities after every Gamescope update.
-* **DM Deactivation:** Automatically disables `sddm`, `gdm`, `lightdm`, or `lxdm` to ensure a flicker-free boot.
+* **DM Deactivation:** Automatically disables `sddm`, `gdm`, `lightdm`, or `lxdm` to prevent session conflicts.
 
 ---
 
