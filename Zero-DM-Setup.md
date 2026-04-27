@@ -38,7 +38,7 @@ Depending on your distribution and toolchain, perform one of the following:
 
 #### **B. For Systems using `dracut` (EndeavourOS / Modern Defaults)**
 1. **Remove package:** `sudo pacman -Rs plymouth` (Dracut will automatically exclude it from the next build if it is no longer installed).
-2. **Rebuild:** `sudo dracut-rebuild` (or `reinstall-kernels` depending on the distro).
+2. **Rebuild:** `sudo dracut-rebuild` (or `sudo reinstall-kernels` depending on the distro).
 
 ### **Step 2: Cleanup Bootloader Params**
 You must remove the `splash` flag from your kernel command line.
