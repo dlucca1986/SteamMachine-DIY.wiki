@@ -4,14 +4,14 @@
 [![Framework](https://img.shields.io/badge/Framework-SSoT%20Architecture-blue.svg)](#)
 
 
-This page provides a deep dive into the **SteamMachine-DIY framework**. It explores the interaction between the centralized configuration, the atomic session management, and the compatibility layers that transform Arch Linux into a **high-performance gaming console**.
+This page provides an overview into the **SteamMachine-DIY framework**. It documents the interaction between the configuration, session management, and compatibility layers used to configure Arch Linux as a gaming console.
 
 ---
 
 ## 🛠️ The Core Logic Components
 
 ### 0. Core Engine (`utils.py`)
-The **Foundation** of the framework. It centralizes all critical functions: atomic writes, hardware-safe logging (`qlog`/`jlog`), SSoT variable resolution, and permission enforcement (`fix_ownership`). No script runs without importing this engine.
+The framework's base component. It centralizes all critical functions: atomic writes, hardware-safe logging (`qlog`/`jlog`), SSoT variable resolution, and permission enforcement (`fix_ownership`). No script runs without importing this engine.
 
 > [!IMPORTANT]
 > **TESTING BRANCH ONLY:** This feature is currently available exclusively in the `testing` branch for validation.
@@ -23,7 +23,7 @@ The **Foundation** of the framework. It centralizes all critical functions: atom
 Located at `/etc/default/steamos_diy.conf`. It defines system-wide variables (binaries, user identities, paths, and log levels). All Python scripts source this file to ensure hardware-agnostic behavior.
 
 ### 2. Session Launcher (`session_launch.py`)
-The heart of the project. Managed by `steamos_diy.service`, it decides whether to boot into Steam (Gaming Mode) or KDE Plasma (Desktop Mode) based on the state file.
+Managed by `steamos_diy.service`, it decides whether to boot into Steam (Gaming Mode) or KDE Plasma (Desktop Mode) based on the state file.
 
 ### 3. DGM Engine (Dynamic Gamescope Mapping)
 Inside `session_launch.py`, this logic parses the `flags:` block in `config.yaml` to build the `gamescope` command dynamically at runtime.
@@ -50,16 +50,13 @@ The PyQt6 dashboard that manages YAML configurations using the `ruamel.yaml` lib
 
 ## 📂 File System Hierarchy & Logic
 
-### 📂 Core System Files
-These are the pillars of the **SSoT** (Single Source of Truth) architecture. Each file has an atomic role to ensure the system behaves like a dedicated gaming console.
-
 | Path | Type | Purpose |
 | :--- | :--- | :--- |
 | `/etc/default/steamos_diy.conf` | **Master Config** | **SSoT**: System identity (User/UID) and global paths injected by the installer. |
 | `~/.config/steamos_diy/` | **User Config** | Directory containing YAML manifests for Gamescope flags and user presets. |
 | `/var/lib/steamos_diy/next_session` | **State File** | **Atomic**: Persistence flag determining if the next boot loads Steam or Desktop. |
-| `/usr/local/lib/steamos_diy/` | **Logic Core** | The "Code Vault": houses the Python engines (`session_launch.py`, `sdy.py`). |
-| `/etc/systemd/system/steamos_diy.service` | **System Service** | The boot heart: manages the exclusive TTY1 graphical session lifecycle. |
+| `/usr/local/lib/steamos_diy/` | **Logic Core** | Stores framework logic and Python engines (`session_launch.py`, `sdy.py`). |
+| `/etc/systemd/system/steamos_diy.service` | **System Service** | Manages the TTY1 graphical session lifecycle. |
 | `/usr/share/libalpm/hooks/gamescope-privs.hook` | **Pacman Hook** | Restores `setcap` privileges to Gamescope after every package update. |
 
 ---
