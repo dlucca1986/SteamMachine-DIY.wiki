@@ -64,8 +64,8 @@ The launcher executes Steam using specific flags to ensure the full "Deck Experi
 The supervisor acts as a fail-safe manager using an **Event-Driven Watchdog** to prevent infinite boot-loops.
 
 * **Native Kernel Wait**: Replaces traditional "polling loops" with a native `proc.wait(timeout)` call. 
-    * **Zero CPU Overhead**: The Python process stays in a deep sleep state during the validation window, consuming no CPU cycles.
-    * **Instantaneous Reaction**: Instead of waiting for a "sleep" interval to end, the kernel wakes the supervisor immediately upon process failure (Microsecond-level latency).
+    * **Zero CPU Overhead**: The supervisor utilizes a low-frequency polling mechanism with periodic sleep intervals, ensuring minimal CPU cycle consumption while maintaining instantaneous response times to process state changes.
+    * **Instantaneous Reaction**: Instead of waiting for a "sleep" interval to end, the kernel handles process termination events, allowing the supervisor to react immediately upon process failure (low-latency recovery).
 
 * **Validation Window**: Controlled by `VALIDATION_TIMEOUT` in the SSoT configuration.
     * **Standard (5.0s)**: Default setting for maximum compatibility across all drive types.
