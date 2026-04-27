@@ -20,9 +20,9 @@ The installer performs a deep audit of your GPU via `lspci` to deploy a symmetri
 
 ### 2. Dependency & Privilege Management
 Ensures the system is "Console-Ready" and the user has low-latency hardware access:
-* **Core Stack:** Installs `steam`, `gamescope`, `mangohud`, `gamemode`, `python-pyqt6`, and `python-ruamel-yaml`.
-* **Vulkan Infrastructure:** Includes `vulkan-icd-loader` (32/64bit) and `vulkan-tools` for precise ICD dispatching.
-* **Hardware Groups:** Automatically manages user membership for `video`, `render`, `input`, `audio`, `storage`, and the performance-critical `gamemode` group.
+* **Core Stack:** Installs `steam`, `gamescope`, `mangohud`, `gamemode`, `python-pyqt6`, `python-ruamel-yaml`, `qt6-tools`, and `rsync`.
+* **Vulkan Infrastructure:** Includes `vulkan-icd-loader` (32/64bit), `lib32-vulkan-icd-loader`, and `vulkan-tool`s for precise ICD dispatching.
+* **Hardware Groups:** Automatically manages user membership to ensure hardware access and system administration rights. Adds user to: `video`, `render`, `input`, `audio`, `storage`, `gamemode`, `wheel`, `autologin`, and `systemd-journal`.
 
 ### 3. SSOT Deployment & Filesystem Policy
 The installer implements the **Single Source of Truth** strategy for system-wide configuration:
