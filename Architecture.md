@@ -61,13 +61,13 @@ The PyQt6 dashboard that manages YAML configurations using the `ruamel.yaml` lib
 
 ---
 
-## 🔗 Compatibility Symlinks & Architecture Links
-The v1.2.1 installer synchronizes **11 strategic symbolic links**. These are designed to "spoof" the Steam UI (which expects fixed SteamOS paths) and provide quick-access CLI shortcuts for system management.
+## 🔗 Architecture & Compatibility Layer
 
+The v1.2.1 installer synchronizes **11 strategic symbolic links**. These fulfill two distinct roles:
 
+* **SteamOS UI Shims**: "Spoof" the environment to satisfy Steam's requirement for fixed SteamOS paths. These prevent UI errors in Game Mode by redirecting system requests (updates, BIOS, timezone) to the steamos_diy logic.
 
-### 🛡️ SteamOS UI Shims (Compatibility Layer)
-These shims are critical for the Game Mode "Settings" menus to function correctly (e.g., timezone management or system updates) without returning system errors.
+* **Management Shortcuts**: Provide clean, system-wide CLI access to the framework’s core binaries and user tools.
 
 | Path (Steam Expects) | Target (DIY Logic in `/usr/local/lib/steamos_diy/`) | Purpose |
 | :--- | :--- | :--- |
@@ -81,7 +81,7 @@ These shims are critical for the Game Mode "Settings" menus to function correctl
 | `/usr/bin/steamos-update` | `helpers/steamos-update.py` | System-wide compatibility alias for binary lookup. |
 | `/usr/bin/steamos-select-branch` | `helpers/steamos-select-branch.py` | Mocks the Beta/Stable update channel selection in Steam UI. |
 | `usr/local/bin/sdy` | `sdy.py` | CLI wrapper for game execution. |
-| `/usr/local/bin/sdy-control-center` | `control_center.py` | CLI entry point for the Dashboard.. |
+| `/usr/local/bin/sdy-control-center` | `control_center.py` | CLI entry point for the Dashboard. |
 
 ---
 
