@@ -3,58 +3,52 @@
 [![Code Style: PEP8](https://img.shields.io/badge/Code%20Style-PEP8-brightgreen.svg)](https://www.python.org/dev/peps/pep-0008/)
 [![Language: Python](https://img.shields.io/badge/Language-Python-3776AB.svg?logo=python&logoColor=white)](#)
 
-
-This page provides a technical breakdown of the Game Discovery Engine (sdy.py). This Python-based proxy wrapper intercepts game launches to inject custom environments and configurations dynamically, removing the need for manual launch options within the Steam UI.
-
----
-
-## 🧠 How it Works (The Discovery Logic)
-
-In a DIY Steam Machine, customizing launch options (like MangoHud, GameMode, or specific Proton flags) for every game is inefficient. `sdy` solves this by implementing **Identity & Ancestry-Based Discovery**. When you run `sdy %command%`, the script performs a multi-step search in `~/.config/steamos_diy/games.d/`:
-
-1.  **By Steam AppID**: It checks the `SteamAppId` environment variable and looks for a YAML containing `STEAM_APPID: [ID]`.
-2.  **The Discovery Loop (Climbing Logic)**: If no AppID is matched, the engine identifies the executable's path and initiates an upward search (up to 3 directory levels). It looks for a `.yaml` file matching:
-    * **The Executable Name**: e.g., `Cyberpunk2077.yaml`.
-    * **The Parent Folder Name**: Crucial for games with generic launchers (like `start.exe`). It resolves the title by inspecting the directory containing the binary.
-3.  **Noise Filtering**: The engine is designed to ignore generic "noise" folders like `bin`, `x64`, `dist`, or `common` during the climb.
+This page details `sdy.py`, the engine responsible for intercepting game launches. It dynamically injects environments and configurations based on the game's identity, eliminating the need for manual Steam launch options.
 
 ---
 
-## 🛠️ Profile Merging & Hierarchy
+## 🧠 Discovery Logic
+When `sdy %command%` is executed, the script performs a hierarchical search for a configuration profile in `~/.config/steamos_diy/games.d/`:
 
-`sdy.py` doesn't just apply a game profile; it **merges** it using a cascading priority system (similar to CSS):
+1. **Steam AppID**: If `SteamAppId` is present, it scans YAML files for a matching `STEAM_APPID` or `SDY_ID`.
+2. **Path-Based Discovery (Climbing Logic)**: If no ID matches, `sdy` identifies the executable path and performs an upward search (up to 3 directory levels). It attempts to match:
+    * The executable filename (e.g., `Cyberpunk2077.yaml`).
+    * The parent directory name (to handle generic launchers like `start.exe`).
+3. **Exclusion**: The engine automatically ignores common system/bin folders (`bin`, `x64`, `common`) during the search.
 
-* **Level 1: System Defaults (SSoT)**: Loads `/etc/default/steamos_diy.conf`.
-* **Level 2: Global User Manifesto**: Loads the global `env_vars` from `~/.config/steamos_diy/config.yaml`.
-* **Level 3: Game-Specific Profile**: Loads the specific `.yaml` from `games.d/`. This layer has the highest priority and overwrites previous levels.
+---
 
-### Variable Mapping
-| Variable | Function | Example Usage |
+## 🛠️ Configuration Hierarchy
+`sdy.py` merges configurations using a cascading priority system. Values defined at lower levels are overridden by higher levels:
+
+1. **System Defaults**: `/etc/default/steamos_diy.conf`
+2. **Global User Manifesto**: `~/.config/steamos_diy/config.yaml`
+3. **Game-Specific Profile**: `.yaml` file found in `games.d/`.
+
+### Mapping Table
+| Key | Type | Description |
 | :--- | :--- | :--- |
-| `GAME_WRAPPER` | Prefixes the execution command. | `gamemoderun mangohud` |
-| `GAME_EXTRA_ARGS`| Appends flags to the end of the command. | `-skipintro -vulkan` |
-| `env_vars` | A dictionary of environment variables. | `PROTON_NO_ESYNC: 1` |
+| `GAME_WRAPPER` | Execution Prefix | Prepended to the command (e.g., `gamemoderun`). |
+| `GAME_EXTRA_ARGS` | Flags | Appended to the end of the command. |
+| `env_vars` | Dictionary | Environment variables injected into the process. |
 
 ---
 
-## 🛡️ Atomic Execution & Safety
-
-To ensure 100% compatibility with complex Steam/Proton arguments, `sdy` utilizes Python's `shlex` and `os.execvpe` to reconstruct the command line:
+## 🛡️ Atomic Execution
+To maintain a clean process tree, `sdy` uses `os.execvpe`. The launcher process is replaced by the game process, ensuring that the `GAME_WRAPPER` becomes the direct parent of the game.
 
 ```python
-# The engine builds the final command as a clean list
+# Construction of the final command list
 full_cmd = shlex.split(str(wrapper)) if wrapper else []
 full_cmd.extend(raw_args)
 if extra:
     full_cmd.extend(shlex.split(str(extra)))
 
-# Atomic execution handing over the process to the OS
+# Process replacement
 os.execvpe(executable, full_cmd, os.environ)
 ```
 
-**YAML Resilience & Safety**
-
-The engine implements a **Resilient YAML Loader** to ensure system stability. Before applying any configuration, `sdy` performs a safe parse: if a user makes a typo or a syntax error in a game-specific `.yaml` file, the `load_yaml_safe` function catches the exception, logs a `YAML_PARSE_ERR` warning, and automatically falls back to global defaults. This prevents the game launch from crashing even in the presence of corrupted or malformed configuration files.
+**YAML Resilience**: If a game-specific YAML contains syntax errors, `load_yaml_safe` catches the exception, logs a `YAML_PARSE_ERR`, and defaults to the global configuration, ensuring the game launches regardless of profile corruption.
 
 ---
 
