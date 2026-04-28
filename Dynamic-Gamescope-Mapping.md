@@ -13,10 +13,17 @@ This page provides a practical guide to the **SteamMachine-DIY** configuration s
 
 This file defines the system-wide environment and the default behavior of the **Gamescope** compositor. It consists of two main sections: `env_vars` and `flags`.
 
-### 1. Environment Variables (`env_vars`)
-These variables are injected into the system session and inherited by all games.
-* **`GAME_WRAPPER`**: Sets the default performance tool (e.g., `gamemoderun`).
-* **Hardware Toggles**: Variables like `STEAM_GAMESCOPE_VRR_SUPPORTED` enable specific features within the Steam UI.
+### 1. Execution Control & Environment Variables (`env_vars`)
+The system manages two types of configuration inputs:
+
+* **Execution Prefixes (`GAME_WRAPPER`)**: Defined as a string, this value is prepended to the game command (e.g., `gamemoderun` or `mangohud`). It is used by `sdy.py` to wrap the process execution.
+* **Environment Variables**: Key-value pairs (like `DXVK_HUD` or `MANGOHUD_CONFIG`) injected directly into the process environment before launch.
+
+---
+
+### 🛠️ Key Features
+* **Prioritization & Merging**: `sdy.py` merges global settings from `config.yaml` with per-game overrides. If a game profile defines its own `GAME_WRAPPER`, it overrides the global default entirely.
+* **Execution Transparency**: The system uses `os.execvpe` to replace the launcher process with the game process, ensuring that the `GAME_WRAPPER` command becomes the new parent of the game, maintaining a clean process tree.
 
 ### 2. Gamescope Flags (`flags`)
 This is a **YAML List** that defines how Gamescope should render the session.
