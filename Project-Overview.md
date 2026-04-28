@@ -10,7 +10,7 @@
 
 ### 📍 System Requirements
 
-* **Distribution**: Arch Linux / EndeavourOS (or any Arch-based rolling release).
+* **Distribution**: Arch Linux / EndeavourOS (or any Arch-based distro using `systemd`).
 * **Graphics Stack**: **100% Open Source Drivers** (Mesa).
     * **AMD**: RADV (Mesa)
     * **Intel**: ANV (Mesa)
