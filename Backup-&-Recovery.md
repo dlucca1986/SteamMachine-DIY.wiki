@@ -4,15 +4,15 @@
 [![Integrity](https://img.shields.io/badge/Integrity-Atomic%20Restoration-orange.svg)](#)
 
 
-This page provides a technical overview of the **SteamMachine-DIY Backup & Recovery Tool**. This utility ensures system resilience by performing surgical snapshots of the SSoT configurations, user-defined game profiles, and dynamic symbolic links, allowing for a full environment reconstruction on any compatible hardware.
+Technical overview of the Backup & Recovery utility. This tool manages the snapshot and restoration of configuration files, game profiles, and system links.
 
 ---
 
 ## 🛠️ Integrated Tools
 
 The restoration suite consists of three main components working in harmony:
-1. **`backup.py`**: The engine that collects SSoT configs, systemd services, and user profiles.
-2. **`restore.py`**: The restoration engine that reconstructs the environment and fixes ownership permissions.
+1. **`backup.py`**: Handles archiving of configuration files and system services.
+2. **`restore.py`**: Handles extraction, symbolic link reconstruction, and permission management.
 3. **Control Center**: The graphical interface to manage these tasks easily.
 
 ---
@@ -37,21 +37,19 @@ The easiest way to manage your data is through the **Maintenance** tab in the Co
 
 ---
 
-## 🔍 Surgical Logic (How it works)
+## 🔍 Mapping Logic
 
-Unlike a full disk clone, SteamMachine-DIY uses a **Surgical Mapping** strategy. It only backs up what matters:
+The utility targets specific paths to maintain a minimal backup footprint:
 
 | Source Path | Description |
 |:---|:---|
 | `/etc/default/steamos_diy.conf` | The Single Source of Truth (SSoT) |
 | `/usr/local/lib/steamos_diy/` | The core Python scripts |
 | `~/.config/steamos_diy/` | Global YAML and `games.d/` profiles |
-| `/etc/systemd/system/steamos_diy.service` | The boot supervisor service |
+| `/etc/systemd/system/steamos_diy.service` | System service definition |
 
-### Dynamic Symlink Reconstruction
-During backup, the system generates a temporary script called `restore_links.sh`. 
-- **The Problem**: Hardcoded symlinks often break when moving between different Linux versions.
-- **Our Solution**: We save the *intent* of the link. During restoration, the script dynamically recreates the links on the fly, ensuring your Gamescope and Steam mappings are always valid.
+### Link Reconstruction
+During backup, the system generates `restore_links.sh`. During the restore phase, this script executes to recreate symbolic links, ensuring Steam and Gamescope paths remain valid across different environment states.
 
 ---
 
