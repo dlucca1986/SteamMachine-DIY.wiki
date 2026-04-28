@@ -10,7 +10,7 @@
 
 ## 🧭 Project Navigation
 
-*This documentation covers the **v1.0.0** architecture, featuring the Single Source of Truth (SSoT) logic, Atomic State management, and Full Open-Source driver integration.*
+*This documentation covers the **v1.0.0** architecture, focusing on the Single Source of Truth (SSoT) logic and Atomic State management*
 
 ### 🏗️ Core Architecture & Setup
 * 📖 **[Project Overview](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Project-Overview)**: General vision, hardware requirements, and a first look at dynamic mapping features.
