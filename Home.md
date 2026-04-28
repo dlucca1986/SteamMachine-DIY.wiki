@@ -8,27 +8,24 @@
 
 ---
 
-## 🧭 Project Navigation
 
-*This documentation covers the **v1.0.0** architecture, focusing on the Single Source of Truth (SSoT) logic and Atomic State management*
-
-### 🏗️ Core Architecture & Setup
-* 📖 **[Project Overview](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Project-Overview)**: General vision, hardware requirements, and a first look at dynamic mapping features.
-* 🚀 **[Installer Workflow](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Installer-Workflow)**: Technical breakdown of the `install.sh` logic, dynamic user detection, and system linking.
-* 🏗️ **[Architecture & Stability](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Architecture)**: How we prevent file corruption using **Atomic Writes** and loop-based session transitions.
-* 🛠️ **[The Utilities Engine](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Utilities-Engine)**: Deep dive into the shared logic layer providing Atomic I/O, SSoT parsing, and standardized notification systems.
-* ⚡ **[Zero-DM Boot & TTY1](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Zero-DM-Setup)**: Deep dive on bypassing SDDM/GDM for direct **Gamescope** GPU access via TTY1.
+### 🏗️ Architecture & Setup
+* 📖 **[Project Overview](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Project-Overview)**: System requirements and design principles.
+* 🚀 **[Installer Workflow](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Installer-Workflow)**: Breakdown of the installation process and system configuration.
+* 🏗️ **[Architecture & Stability](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Architecture)**: Technical implementation of **Atomic Writes** and session transition logic.
+* 🛠️ **[The Utilities Engine](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Utilities-Engine)**: Shared modules for I/O handling, SSoT parsing, and logging.
+* ⚡ **[Zero-DM Boot & TTY1](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Zero-DM-Setup)**: TTY1 session management and display manager bypass configuration.
 
 ### 🎮 Gaming & Compatibility
-* 🎮 **[SteamOS Session Launch](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Steamos-Session-Launch)**: The core supervisor loop (`session_launch.py`) that orchestrates session transitions and atomic state persistence.
-* ⚙️ **[Dynamic Gamescope Mapping](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Dynamic-Gamescope-Mapping)**: How the launcher injects custom Gamescope arguments directly from your YAML configurations.
-* 🎮 **[Universal Game Wrapper (sdy)](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Universal-Game-Wrapper-(sdy))**: The discovery engine logic: directory climbing, AppID matching, and per-game `.yaml` overrides.
+* 🎮 **[SteamOS Session Launch](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Steamos-Session-Launch)**: Documentation for `session_launch.py` and the session management loop.
+* ⚙️ **[Dynamic Gamescope Mapping](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Dynamic-Gamescope-Mapping)**: Parsing logic for injecting custom **Gamescope** arguments.
+* 🎮 **[Universal Game Wrapper (sdy)](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Universal-Game-Wrapper-(sdy))**: Game discovery, `AppID`matching, and profile overrides logic.
 
 ### 🛠️ Tools & Maintenance
-* 🛠️ **[SteamMachine-DIY Control Center](https://github.com/dlucca1986/SteamMachine-DIY/wiki/SteamMachine-DIY-Control-Center)**: Managing settings and monitoring real-time logs via the PyQt6 companion app.
-* 📦 **[Backup & Recovery](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Backup-&-Recovery)**: Using the surgical backup tool to preserve system state, configs, and symbolic links.
+* 🛠️ **[SteamMachine-DIY Control Center](https://github.com/dlucca1986/SteamMachine-DIY/wiki/SteamMachine-DIY-Control-Center)**: Reference for the PyQt6 configuration dashboard.
+* 📦 **[Backup & Recovery](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Backup-&-Recovery)**: Procedures for system state restoration.
 * 🔍 **[Troubleshooting & Logs](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Troubleshooting)**: Decoding `qlog` tags, solving GPU DRI locks, and handling TTY handovers.
-* ❓ **[Frequently Asked Questions](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Frequently-Asked-Questions)**: Quick answers for the SSoT-based architecture.
+* ❓ **[Frequently Asked Questions](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Frequently-Asked-Questions)**: Common implementation queries.
 
 ---
 
