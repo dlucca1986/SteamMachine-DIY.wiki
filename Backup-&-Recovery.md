@@ -1,6 +1,6 @@
 [![Version](https://img.shields.io/badge/Version-1.0.0-blue.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Logic](https://img.shields.io/badge/Logic-Surgical%20State%20Capture-blue.svg)](#)
+[![Logic](https://img.shields.io/badge/Logic-Selective%20State%20Capture-blue.svg)](#)
 [![Integrity](https://img.shields.io/badge/Integrity-Atomic%20Restoration-orange.svg)](#)
 
 
@@ -48,8 +48,11 @@ The utility targets specific paths to maintain a minimal backup footprint:
 | `~/.config/steamos_diy/` | Global YAML and `games.d/` profiles |
 | `/etc/systemd/system/steamos_diy.service` | System service definition |
 
-### Link Reconstruction
-During backup, the system generates `restore_links.sh`. During the restore phase, this script executes to recreate symbolic links, ensuring Steam and Gamescope paths remain valid across different environment states.
+
+> [!IMPORTANT]
+> **Link Reconstruction**
+>
+> During backup, the system generates `restore_links.sh`. During the restore phase, this script executes to recreate symbolic links, ensuring Steam and Gamescope paths remain valid across different environment states.
 
 ---
 
