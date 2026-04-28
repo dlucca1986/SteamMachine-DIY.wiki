@@ -63,7 +63,7 @@ The `notify()` function uses low-level ANSI escape codes (`\033[H\033[2J`) to cl
 
 ---
 
-The SteamMachine-DIY framework operates as a **Unified Core Engine**. By centralizing critical logic into `utils.py`, the system achieves absolute consistency in logging, atomic state management, and high-performance execution across the entire ecosystem.
+The SteamMachine-DIY framework operates as a **Unified Core Engine**. By centralizing critical logic into `utils.py`, the system ensures consistent logging, reliable atomic state management, and minimal execution overhead across the entire ecosystem.
 
 ### Framework Dependencies
 
