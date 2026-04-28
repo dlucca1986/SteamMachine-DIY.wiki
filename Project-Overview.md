@@ -28,7 +28,7 @@
 ### 🚀 SSOT Architecture Features
 
 #### 1. Zero-DM & Service-Based Boot
-SteamMachine-DIY eliminates the overhead and conflicts of display managers like SDDM or GDM.
+This project eliminates the overhead and conflicts of display managers like SDDM or GDM.
 * **Direct DRM Access**: The session manager runs as a high-priority systemd service. Gamescope gains exclusive "DRM Master" access, reducing input lag and stuttering.
 * **Visual Handover**: The integrated `notify` engine provides clean visual banners during transitions, hiding raw TTY output for a seamless experience.
 
@@ -45,7 +45,7 @@ The launcher removes the need for manual script editing by acting as a dynamic b
 * **Zero-Coding Tuning**: Users can modify GPU behavior by editing a simple text file, without touching the Python source code.
 
 #### 4. The `sdy` Discovery Engine
-The universal `sdy` wrapper optimizes game execution:
+The `sdy` wrapper automates game execution:
 * **Recursive Profile Search**: It climbs the directory tree to find specific `.yaml` configurations.
 * **Smart Identity**: Uses `SteamAppId` or directory names to apply per-game tweaks, environment variables, or custom wrappers (MangoHud, GameMode).
 
