@@ -25,13 +25,13 @@ Configures the system for direct hardware access:
 * **Hardware Groups:** Automatically manages user membership to ensure hardware access and system administration rights. Adds user to: `video`, `render`, `input`, `audio`, `storage`, `gamemode`, `wheel`, `autologin`, and `systemd-journal`.
 
 ### 3. SSOT Deployment & Filesystem Policy
-The installer implements the **Single Source of Truth** strategy for system-wide configuration:
+Defines the Single **Source of Truth** (SSoT) strategy for the architecture:
 * **System Master:** Generates `/etc/default/steamos_diy.conf`, using `sed` to inject the active **Username**, **UID**, and **Home** paths.
 * **Binary Hierarchy:** Places all core logic in `/usr/local/lib/steamos_diy/` with standardized execution permissions.
 * **State Management:** Initializes the session tracker at `/var/lib/steamos_diy/next_session` to maintain state across reboots.
 
 ### 4. SteamOS Compatibility Shim Layer
-To ensure the Steam Deck UI functions correctly, the installer synchronizes a "Shim Layer" of symbolic links that emulate the SteamOS environment:
+Synchronizes a "Shim Layer" of symbolic links that emulate the SteamOS environment:
 
 * **Polkit Helpers:** Maps BIOS, Timezone, and Update helpers to `/usr/bin/steamos-polkit-helpers/`.
 * **System Binaries:** Provides standard aliases like `steamos-update`, `jupiter-biosupdate`, and `steamos-session-launch`.
