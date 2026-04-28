@@ -4,11 +4,11 @@
 [![Status](https://img.shields.io/badge/Status-Diagnostic%20Active-success.svg)](#)
 
 
-This page provides a comprehensive guide to monitoring and debugging the **SteamMachine-DIY** architecture. It covers the transition to systemd-journald logging, advanced hardware diagnostic tools, and a set of specialized terminal aliases for power users.
+This page outlines the monitoring and diagnostic procedures for the **SteamMachine-DIY** architecture, including log filtering, system utilities, and CLI aliases.
 
 ---
 
-## 🔍 1. Understanding the System Journal
+## 🔍 1. System Journal Tags
 
 The framework uses a unified tagging system. Use `journalctl` to filter logs and identify issues quickly.
 
@@ -50,21 +50,21 @@ alias sdy-logs='journalctl -u steamos_diy.service -f -n 100'
 alias sdy-errors='journalctl -u steamos_diy.service --priority=3'
 
 # --- 🚀 SESSION MANAGEMENT ---
-# Switch session using the official dispatcher (handles KDE logout & Steam shutdown)
+# Switch session (Desktop/Steam)
 alias sdy-mode-desktop='python3 /usr/local/lib/steamos_diy/session_select.py desktop'
 alias sdy-mode-game='python3 /usr/local/lib/steamos_diy/session_select.py steam'
 
 # --- 🛠️ EMERGENCY & RESET ---
-# Check if Gamescope or Steam processes are currently active
+# Check session status
 alias sdy-status='pgrep -a gamescope || pgrep -a steam || echo "No gaming session active."'
 
-# Force terminate the session (session_launch.py watchdog will attempt recovery)
+# Terminate session
 alias sdy-kill='pkill -9 gamescope && pkill -9 steam'
 
-# Hardware GPU Reset (use if the screen is frozen or black)
+# GPU Reset
 alias sdy-gpu-fix='sudo fuser -k /dev/dri/card*'
 
-# Restart the entire systemd service unit
+# Restart systemd service
 alias sdy-restart='sudo systemctl restart steamos_diy.service'
 ```
 
