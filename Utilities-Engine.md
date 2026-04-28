@@ -20,7 +20,7 @@ To prevent data corruption during power loss or system crashes, the engine imple
 * **Efficiency**: The function compares new content with existing data before writing, significantly reducing unnecessary SSD wear.
 
 ### 2. SSoT Cache & Retrieval
-The Single Source of Truth (`/etc/default/steamos_diy.conf`) is managed as a high-performance cache.
+The Single Source of Truth (`/etc/default/steamos_diy.conf`) is managed as an in-memory cache.
 * **`load_ssot()`**: Reads the system configuration strictly **once** and injects it into both the environment variables and an internal cache (`_SSOT_CACHE`).
 * **`get_ssot_var()`**: Provides safe, instantaneous access to variables with mandatory default fallbacks, eliminating redundant disk I/O.
 
@@ -72,14 +72,14 @@ The SteamMachine-DIY framework operates as a **Unified Core Engine**. By central
 | **`session_launch.py`** | **Core Dependent** | Uses `write_atomic` and kernel-level `proc.wait` for zero-overhead monitoring. |
 | **`session_select.py`** | **Core Dependent** | Leverages `spawn_process` and `get_ssot_var` for synchronized session handovers. |
 | **`sdy.py`** | **Core Dependent** | Utilizes `load_yaml_safe` and `apply_env_map` for zero-fork game execution. |
-| **`backup_tool.py`** | **Core Dependent** | Relies on `get_real_user` and `fix_ownership` for surgical system snapshots. |
+| **`backup_tool.py`** | **Core Dependent** | System state backup tool. |
 | **`restore.py`** | **Core Dependent** | Uses `check_root` and `get_ssot_var` to ensure safe, path-validated recovery. |
 | **`Compatibility Shims`** | **Shim Layer** | Interceptors (`steamos_update`, etc.) using `jlog` for SteamOS emulation. |
 | **`control_center.py`** | **UI Layer** | Independent PyQt6 interface to manage system configs and hardware diagnostics. |
 
 ---
 
-### 🧩 Compatibility Shims (SteamOS Interceptors)
+### 🧩 Compatibility Shims
 Located in `/usr/local/lib/steamos_diy/helpers/`, these scripts act as transparent compatibility layers for the Steam Client. They use `jlog` for standardized `systemd-journal` reporting:
 
 * **`steamos_update.py`**: Intercepts OTA requests and forces **Exit 7**, signaling to Steam that the system is already up-to-date.
