@@ -44,7 +44,7 @@ The launcher removes the need for manual script editing by acting as a dynamic b
 * **YAML Translation**: The engine parses the `config.yaml` manifesto and automatically maps flags and variables into optimized command-line arguments (FSR, HDR, etc.) on the fly.
 * **Zero-Coding Tuning**: Users can modify GPU behavior by editing a simple text file, without touching the Python source code.
 
-#### 4. The `sdy` Discovery Engine
+#### 4. Discovery Engine
 The `sdy` wrapper automates game execution:
 * **Recursive Profile Search**: It climbs the directory tree to find specific `.yaml` configurations.
 * **Smart Identity**: Uses `SteamAppId` or directory names to apply per-game tweaks, environment variables, or custom wrappers (MangoHud, GameMode).
