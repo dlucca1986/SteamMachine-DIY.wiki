@@ -4,7 +4,7 @@
 [![Language: Python](https://img.shields.io/badge/Language-Python-3776AB.svg?logo=python&logoColor=white)](#)
 
 
-This manual provides a technical breakdown of the **Control Center** (`steamos-diy-control`), a **PyQt6** dashboard that provides a high-level interface to manage system configurations, hardware diagnostics, and game-specific profiles without ever needing to open a terminal.
+This page provides a technical breakdown of the **Control Center**, a **PyQt6** dashboard designed to manage system configurations, hardware diagnostics, and game-specific profiles via a graphical interface.
 
 ---
 
@@ -12,35 +12,33 @@ This manual provides a technical breakdown of the **Control Center** (`steamos-d
 
 ### 1. Diagnostics (Tab Index 0)
 The default tab for real-time monitoring and troubleshooting.
-* **Component Filter**: Instead of targeting a single service, it uses dynamic pattern matching via `journalctl -g` to aggregate logs from `CORE`, `STEAM`, and `SYSTEM` tags.
+* **Component Filter**: Uses dynamic pattern matching via `journalctl -g` to aggregate logs from `CORE`, `STEAM`, and `SYSTEM` tags.
 * **Log Sanitization**: Utilizes the `LogFilter` class to suppress repetitive messages and clean up timestamps/PIDs, making the logs more readable.
 * **Export**: Allows copying logs to the clipboard or exporting a comprehensive support file for troubleshooting.
 
 ### 2. Maintenance (Tab Index 1)
-Handles critical system-level operations through a simplified interface that automates complex commands using `pkexec` and background processes.
+System-level operations executed via `pkexec`and asynchronous background processes.
 
 #### **🛠️ System Management**
-* **🎮 Switch to Steam (Game Mode)**: Triggers the transition to the Steam Deck UI session via `session_select.py`.
-* **📝 Edit System Config (SSoT)**: Opens `/etc/default/steamos_diy.conf` using an external graphical editor (`Kate` or `Kwrite`) with privilege delegation.
-* **🧹 Clean System Logs (Vacuum)**: Executes `journalctl --vacuum-time=1s` with root privileges to reclaim disk space instantly.
-* **🔄 Reboot System**: Sends an immediate reboot signal, protected by a confirmation prompt.
+* **Switch to Steam**: Initiates the transition to the Game Mode session.
+* **Edit System Config (SSoT)**: Opens `/etc/default/steamos_diy.conf` using an external graphical editor (`Kate` or `Kwrite`) with privilege delegation.
+* **Clean System Logs (Vacuum)**: Executes `journalctl --vacuum-time=1s` with root privileges to reclaim disk space instantly.
+* **Reboot System**: Triggers a system reboot via `systemctl`after user confirmation.
 
 #### **📦 Backup & Recovery**
 * **Create Full System Backup**: Generates a `.tar.gz` archive of all configurations. This process runs in a separate thread to keep the UI responsive.
 * **Restore from Archive**: Restoration of the entire SteamOS-DIY configuration hierarchy from a selected backup file.
 
-> 💡 **Detailed Documentation**: For a deep dive into the surgical backup logic, file mapping, and command-line usage, please refer to the **[Backup & Recovery System](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Backup-&-Recovery)** page.
-
 #### **📂 Utilities & Shortcuts**
-* **🖥️ Open Konsole Terminal**: Launches Konsole directly in the project directory.
-* **📂 Browse Config Folder**: Opens the file manager at `~/.config/steamos_diy/`.
+* **Open Konsole Terminal**: Launches Konsole directly in the project directory.
+* **Browse Config Folder**: Opens the file manager at `~/.config/steamos_diy/`.
 
 ### 3. Global Options (Tab Index 2)
 An advanced IDE for managing the global system configuration (`config.yaml`) with real-time safety checks.
 
-#### **🧠 The Intelligent YAML Editor**
-* **Syntax Highlighting**: Custom highlighter for keys, values, and comments.
-* **🪄 Smart Beautify**: The `beautify_yaml()` function performs a "Round-Trip" sanitization, converting tabs to spaces and fixing indentation while preserving comments.
+#### **🧠 IDE-style interface for managing `config.yaml` with real-time validation.**
+* **Syntax Highlighting**: Custom implementation for keys, values, and comments.
+* **Beautify**: The `beautify_yaml()` function performs a "Round-Trip" sanitization via `ruamel.yaml`, converting tabs to spaces and fixing indentation while preserving comments.
 
 #### **🛡️ Dual-Layer Validation & Safety**
 * **Atomic Writing**: Uses `_atomic_save()` with `os.rename` to prevent file corruption during power loss.
