@@ -62,7 +62,7 @@ The PyQt6 dashboard that manages YAML configurations using the `ruamel.yaml` lib
 ---
 
 ## 🔗 Compatibility Symlinks & Architecture Links
-The v1.2.1 installer synchronizes **12 strategic symbolic links**. These are designed to "spoof" the Steam UI (which expects fixed SteamOS paths) and provide quick-access CLI shortcuts for system management.
+The v1.2.1 installer synchronizes **11 strategic symbolic links**. These are designed to "spoof" the Steam UI (which expects fixed SteamOS paths) and provide quick-access CLI shortcuts for system management.
 
 
 
@@ -80,7 +80,8 @@ These shims are critical for the Game Mode "Settings" menus to function correctl
 | `/usr/bin/jupiter-biosupdate` | `helpers/jupiter-biosupdate.py` | System-wide compatibility alias for binary lookup. |
 | `/usr/bin/steamos-update` | `helpers/steamos-update.py` | System-wide compatibility alias for binary lookup. |
 | `/usr/bin/steamos-select-branch` | `helpers/steamos-select-branch.py` | Mocks the Beta/Stable update channel selection in Steam UI. |
-
+| `usr/local/bin/sdy` | `sdy.py` | CLI wrapper for game execution. |
+| `/usr/local/bin/sdy-control-center` | `control_center.py` | CLI entry point for the Dashboard.. |
 
 ---
 
