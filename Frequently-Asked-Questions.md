@@ -1,17 +1,17 @@
 [![Version](https://img.shields.io/badge/Version-1.0.0-blue.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Support](https://img.shields.io/badge/Support-Community%20Knowledge-blue.svg)](#)
-[![Status](https://img.shields.io/badge/Status-Verified%20Solutions-brightgreen.svg)](#)
+[![Support](https://img.shields.io/badge/Support-Documentation-blue.svg)](#)
+[![Status](https://img.shields.io/badge/Status-Active-success.svg)](#)
 
 
-This page provides answers to common questions about the **SteamMachine-DIY** architecture, its philosophy, and technical implementation. It serves as a quick reference for understanding the Zero-DM approach and managing the Python-based logic.
+This page provides answers to common questions about the **SteamMachine-DIY** architecture, its philosophy, and technical implementation.
 
 ---
 
 ## 🛠️ General Questions
 
-### 1. Why did we move away from SDDM/GDM (Zero-DM)?
-Traditional Display Managers (DMs) can conflict with Gamescope's need to claim the primary display. By replacing the DM with a dedicated **systemd service** (`steamos_diy.service`), we achieve:
+### 1. Why replace SDDM/GDM ?
+Traditional Display Managers can conflict with Gamescope's requirement for exclusive display control. Replacing the DM with a `systemd`service (`steamos_diy.service`) ensures:
 * **Deterministic Boot**: The Python logic starts immediately after TTY auto-login.
 * **Clean Handover**: We ensure the GPU is fully released before switching between Steam and Plasma.
 * **Minimal Overhead**: No background X11/DM processes consuming resources.
@@ -25,9 +25,6 @@ Yes, NVIDIA GPUs are supported via the **NVK (Vulkan-Nouveau)** driver stack.
 Since there is no Desktop Environment behind Steam Mode, use the Linux Virtual Terminals:
 * Press `Ctrl + Alt + F2` to switch to **TTY2**.
 * Login and use the `sdy-mode-desktop` alias to recover.
-> [!TIP]
->
-> **Looking for more commands?** If you need the full list of terminal shortcuts for emergency recovery, check out the **[Diagnostic Aliases](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Troubleshooting#3-diagnostic-aliases-terminal-power-user)** in the Troubleshooting page.
 
 ---
 
@@ -40,11 +37,10 @@ To use the per-game YAML profiles created in the Control Center, you must use th
 The system will automatically identify the game (via AppID or executable name) and apply the specific tweaks from `~/.config/steamos_diy/games.d/`.
 
 ### 5. Does `sdy` work with non-Steam games?
-Absolutely. `sdy` is binary-agnostic. It scans the executable path and looks for a matching YAML profile. You can use it with Heroic, Lutris, or standalone binaries.
+Yes. `sdy` is binary-agnostic. It scans the executable path and looks for a matching YAML profile. You can use it with Heroic, Lutris, or standalone binaries.
 
 ### 6. Steam shows "Update Error" or "BIOS Update Failed".
-This is expected on non-Valve hardware. We provide **Compatibility Shims** that intercept these calls and return a "Success" code to keep the Steam UI stable and happy.
-
+This is expected on non-Valve hardware. We provide **Compatibility Shims** that intercept these calls and return a "Success" code to maintain Steam UI stability.
 ---
 
 ## 💻 Logic & Control Center
@@ -69,8 +65,10 @@ This project is optimized for **Pipewire**. Ensure `pipewire-alsa`, `pipewire-pu
 ## 🛠️ System & Updates
 
 ### 10. Will a system update (`pacman -Syu`) break the setup?
-The project uses a **non-destructive** approach. We don't modify core system binaries. Standard updates are safe. 
-* **Tip**: If you update the Kernel, ensure your **Early KMS** is rebuilt so the driver loads before the `steamos_diy` service starts.
+The project uses a **non-destructive** approach. We don't modify core system binaries. Standard updates are safe.
+> [!IMPORTANT]
+>
+> If you update the Kernel, ensure your **Early KMS** is rebuilt so the driver loads before the `steamos_diy` service starts.
 
 ### 11. Where are the configuration files?
 We follow a strict **SSOT (Single Source of Truth)** hierarchy:
