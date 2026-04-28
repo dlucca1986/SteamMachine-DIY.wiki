@@ -27,7 +27,7 @@ This is a **YAML List** that defines how Gamescope should render the session.
 #### ⚠️ Essential Syntax Rule
 In YAML, parameters and values must be enclosed in the **same set of quotes** to be parsed correctly by the launcher.
 * ✅ **Correct**: `- "-F fsr"`
-* ❌ **Wrong**: `- "-F" "fsr"` or `- -F fsr`
+* ❌ **Wrong**: `- "-F" "fsr"` or `- -F -fsr`
 
 ---
 
@@ -78,16 +78,14 @@ env_vars:
   "MANGOHUD_CONFIG": ""
 ```
 
-## 🚀 Future-Proof Design: DGM Engine
-The **Dynamic Gamescope Mapping (DGM)** logic ensures the system is "indestructible" against Gamescope updates.
-
-The launcher does not have a hardcoded list of allowed flags. It reads the `flags`: list from your YAML and injects them directly into the command line.
+## 🚀 Dynamic Argument Mapping (DGM)
+The **DGM** engine maps **YAML** flags directly to the gamescope command line. This allows the system to support new `Gamescope`features without core script modifications.
 
 * **Find a new flag**: Check `gamescope --help` for new features or the provided `gamescope.example`
 
 * **Add it**: Simply add a new line to your `flags`: list in `config.yaml`.
 
-* **Instant Support**: Upon the next boot, the new feature is active without any script updates.
+* **Deploy**: The launcher applies the updated arguments on the next session start.
 
 ---
 
