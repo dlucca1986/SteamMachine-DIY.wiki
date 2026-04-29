@@ -84,9 +84,4 @@ The architecture relies on a strict separation between system-wide logic and use
 * **[Lutris](https://lutris.net/)**: Central interface for all your game libraries.
 
 ---
-
-## 🎯 Philosophy: KISS (Keep It Simple, Stupid)
-The project isolates all its logic within `/usr/local/lib/steamos_diy/`. It does not pollute standard system directories, making maintenance straightforward and removal clean. Every component communicates via standard signals and atomic state files, ensuring the system remains "power-loss resilient."
-
----
 **[⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)**.
