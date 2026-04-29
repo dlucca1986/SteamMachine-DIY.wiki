@@ -4,7 +4,7 @@
 [![Language: Python](https://img.shields.io/badge/Language-Python-3776AB.svg?logo=python&logoColor=white)](#)
 [![Drivers](https://img.shields.io/badge/Drivers-Full%20Open--Source-orange.svg)](#)
 
-**SteamMachine-DIY** is a modular framework designed to configure Arch Linux for dedicated gaming. By bypassing traditional Display Managers (such as SDDM or GDM), it streamlines system setup and session management through a minimal, systemd-integrated architecture, leveraging a **Python-based** core to replicate the **SteamOS 3** environment.
+This page outlines the modular framework for configuring Arch Linux as a dedicated gaming system.
 
 ---
 
