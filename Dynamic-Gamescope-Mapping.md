@@ -3,8 +3,7 @@
 [![Configuration](https://img.shields.io/badge/Logic-Dynamic%20YAML-blue.svg)](#)
 [![Engine](https://img.shields.io/badge/Engine-DGM%20Injection-orange.svg)](#)
 
-
-This page provides a practical guide to the **SteamMachine-DIY** configuration system. Under the new Python-based engine, the system uses **YAML** files to manage global behavior and per-game overrides, ensuring a clean, readable, and error-resilient setup.
+This page outlines the configuration system for managing global settings and per-game profiles via YAML.
 
 ---
 
