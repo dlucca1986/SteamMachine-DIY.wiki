@@ -3,8 +3,7 @@
 [![Code Style: PEP8](https://img.shields.io/badge/Code%20Style-PEP8-brightgreen.svg)](https://www.python.org/dev/peps/pep-0008/)
 [![Language: Python](https://img.shields.io/badge/Language-Python-3776AB.svg?logo=python&logoColor=white)](#)
 
-
-This page provides a technical breakdown of the **Control Center**, a **PyQt6** dashboard designed to manage system configurations, hardware diagnostics, and game-specific profiles via a graphical interface.
+This page outlines the technical breakdown of the PyQt6 dashboard for hardware and profile management.
 
 ---
 
