@@ -4,7 +4,7 @@
 [![Logic](https://img.shields.io/badge/Logic-Systemd%20Service%20Architecture-blue.svg)](#)
 [![Drivers](https://img.shields.io/badge/Drivers-Full%20Open--Source-orange.svg)](#)
 
-This page provides a technical overview of the **SteamMachine-DIY Installer (v1.2.1)**. The tool replaces standard login flows with a custom systemd service.
+This page outlines the deployment procedure for the framework and the associated systemd services.
 
 ---
 
