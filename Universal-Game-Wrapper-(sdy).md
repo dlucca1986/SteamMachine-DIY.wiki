@@ -3,7 +3,7 @@
 [![Code Style: PEP8](https://img.shields.io/badge/Code%20Style-PEP8-brightgreen.svg)](https://www.python.org/dev/peps/pep-0008/)
 [![Language: Python](https://img.shields.io/badge/Language-Python-3776AB.svg?logo=python&logoColor=white)](#)
 
-This page details `sdy.py`, the engine responsible for intercepting game launches. It dynamically injects environments and configurations based on the game's identity, eliminating the need for manual Steam launch options.
+This page outlines the execution wrapper responsible for process interception and dynamic environment injection.
 
 ---
 
