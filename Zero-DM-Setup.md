@@ -3,7 +3,7 @@
 [![Logic](https://img.shields.io/badge/Logic-Systemd%20Service%20Architecture-blue.svg)](#)
 [![Session](https://img.shields.io/badge/Session-PAM%20Authenticated-blue.svg)](#)
 
-This page details the implementation of a Display Manager-less boot sequence. By replacing traditional login managers (GDM/SDDM) with a dedicated systemd service, the framework provides a direct-to-GPU session handover with minimal overhead.
+This page outlines the DM-less boot sequence and the direct GPU session handover implementation.
 
 ---
 
