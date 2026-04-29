@@ -19,7 +19,7 @@
 ### 🎮 Gaming & Compatibility
 * 🎮 **[SteamOS Session Launch](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Steamos-Session-Launch)**: Documentation for `session_launch.py` and the session management loop.
 * ⚙️ **[Dynamic Gamescope Mapping](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Dynamic-Gamescope-Mapping)**: Parsing logic for injecting custom **Gamescope** arguments.
-* 🎮 **[Universal Game Wrapper (sdy)](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Universal-Game-Wrapper-(sdy))**: Game discovery, `AppID`matching, and profile overrides logic.
+* 🎮 **[Game Wrapper (sdy)](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Game-Wrapper-(sdy))**: Game discovery, `AppID`matching, and profile overrides logic.
 
 ### 🛠️ Tools & Maintenance
 * 🛠️ **[SteamMachine-DIY Control Center](https://github.com/dlucca1986/SteamMachine-DIY/wiki/SteamMachine-DIY-Control-Center)**: Reference for the PyQt6 configuration dashboard.
