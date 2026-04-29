@@ -3,8 +3,7 @@
 [![Session](https://img.shields.io/badge/Logic-Atomic%20State-orange.svg)](#)
 [![Framework](https://img.shields.io/badge/Framework-SSoT%20Architecture-blue.svg)](#)
 
-
-This page provides an overview into the **SteamMachine-DIY framework**. It documents the interaction between the configuration, session management, and compatibility layers.
+This page outlines the core framework components, including configuration, session management, and compatibility layers.
 
 ---
 
