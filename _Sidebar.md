@@ -8,7 +8,7 @@
 ### 🎮 Gaming
 * **[[Steamos-Session-Launch]]**
 * **[[Dynamic Gamescope Mapping]]**
-* **[[Universal Game Wrapper (sdy)]]**
+* **[[Game Wrapper (sdy)]]**
 
 ### 🛠️ Tools & Support
 * **[[SteamMachine-DIY Control Center]]**
