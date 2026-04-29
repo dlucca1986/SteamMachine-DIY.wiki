@@ -3,8 +3,7 @@
 [![Support](https://img.shields.io/badge/Support-Documentation-blue.svg)](#)
 [![Status](https://img.shields.io/badge/Status-Active-success.svg)](#)
 
-
-This page provides answers to common questions about the **SteamMachine-DIY** architecture, its philosophy, and technical implementation.
+This page outlines common technical inquiries regarding the SteamMachine-DIY architecture, philosophy, and implementation.
 
 ---
 
