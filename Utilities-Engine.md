@@ -3,7 +3,7 @@
 [![Session](https://img.shields.io/badge/Logic-Atomic%20State-orange.svg)](#)
 [![Framework](https://img.shields.io/badge/Framework-SSoT%20Architecture-blue.svg)](#)
 
-This page provides a deep dive into the **SteamMachine-DIY framework**. It explores the interaction between the centralized configuration, the atomic session management, and the compatibility layers.
+This page outlines the centralized logic for system configuration and atomic process management.
 
 > [!IMPORTANT]
 > **TESTING BRANCH ONLY:** This feature is currently available exclusively in the `testing` branch for validation.
