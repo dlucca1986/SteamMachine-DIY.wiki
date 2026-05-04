@@ -45,6 +45,10 @@ Replaces traditional Display Managers with a custom systemd service:
 * **Watchdog Protection:** Configured with `Restart=always` for automatic session recovery.
 
 ### 6. Security Policy & ALPM Hooks
+> [!IMPORTANT]
+>
+> The installer applies `setcap` privileges to the Gamescope binary.
+
 * **Gamescope Privileges:** Applies `cap_sys_admin,cap_sys_nice,cap_ipc_lock+ep` to `/usr/bin/gamescope` for HDR support and system priority.
 * **Persistence:** Installs an **ALPM Hook** (`/usr/share/libalpm/hooks/gamescope-privs.hook`) to re-apply capabilities after every Gamescope update.
 * **DM Deactivation:** Automatically disables `sddm`, `gdm`, `lightdm`, or `lxdm` to prevent session conflicts.
