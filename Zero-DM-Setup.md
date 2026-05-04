@@ -11,7 +11,16 @@ This page outlines the DM-less boot sequence and the direct GPU session handover
 Traditional desktop environments utilize a Display Manager (DM) to reach `graphical.target`. SteamMachine-DIY bypasses this middleware:
 
 * **Target Configuration**: The installer sets the system default to `graphical.target`.
-* **Service Management**: Standard DMs (SDDM, GDM, LightDM, LXDM) are masked to prevent resource contention on TTY7 or TTY1.
+* **Service Management**: Standard DMs (SDDM, GDM, Plasma Login Manager) are **disabled** to prevent resource contention on TTY7 or TTY1. This allows the system to remain "DM-less" while keeping the services available for manual activation if needed.
+
+> [!IMPORTANT]
+> **Plasma 6 Migration & `plasmalogin` Manager**
+>
+> With the transition to Plasma 6, the ecosystem introduced `plasmalogin.service` as an alternative to traditional Display Managers.
+> * **For New Users**: SteamMachine-DIY (v1.2.2+) automatically detects and disables this service to ensure a seamless boot to Gamescope.
+> * **Manual Migration**: If you are switching from SDDM to the native Plasma Login Manager, ensure you update your system's active units.
+>
+> For detailed configuration and technical background, refer to the official [Arch Wiki: Plasma Login Manager](https://wiki.archlinux.org/title/Plasma_Login_Manager).
 * **Service Binding**: The `steamos_diy.service` is linked to `/etc/systemd/system/graphical.target.wants/`, establishing it as the primary provider for the graphical session.
 
 ---
