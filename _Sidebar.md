@@ -27,4 +27,4 @@
 * **[Feature Request](https://github.com/dlucca1986/SteamMachine-DIY/issues)**
 * **[Report a Bug](https://github.com/dlucca1986/SteamMachine-DIY/issues)**
 
-*If you love this project, feel free to join and help us make it better!*
+*If you love this project, feel free to join and help me make it better!*
