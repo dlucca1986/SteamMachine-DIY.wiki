@@ -36,7 +36,7 @@ The `steamos_diy.service` replaces traditional Display Managers to provide a for
 ---
 
 ## 🏎️ 3. Performance Optimization: Removing Plymouth
-To minimize boot latency, removing Plymouth is recommended. It introduces middleware that can cause flickering between the kernel and the Gamescope compositor.
+To minimize boot latency, removing Plymouth is recommended.
 
 ### **Step 1: Initramfs Configuration**
 
