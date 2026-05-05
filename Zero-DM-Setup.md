@@ -11,7 +11,7 @@ This page outlines the DM-less boot sequence and the direct GPU session handover
 Traditional desktop environments utilize a Display Manager (DM) to reach `graphical.target`. SteamMachine-DIY bypasses this middleware:
 
 * **Target Configuration**: The installer sets the system default to `graphical.target`.
-* **Service Management**: Standard DMs (SDDM, GDM, Plasma Login Manager) are **disabled** to prevent resource contention on TTY7 or TTY1. This allows the system to remain "DM-less" while keeping the services available for manual activation if needed.
+* **Service Management**: Standard DMs (SDDM, Plasma Login Manager) are **disabled** to prevent resource contention on TTY7 or TTY1. This allows the system to remain "DM-less" while keeping the services available for manual activation if needed.
 
 > [!IMPORTANT]
 > **Plasma 6 Migration & `plasmalogin` Manager**
