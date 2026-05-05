@@ -28,7 +28,7 @@ This page outlines the modular framework for configuring Arch Linux as a dedicat
 ### 🚀 SSOT Architecture Features
 
 #### 1. Zero-DM & Service-Based Boot
-This project eliminates the overhead and conflicts of display managers like SDDM or GDM.
+This project eliminates the overhead and conflicts of display managers like SDDM or PLM.
 * **Direct DRM Access**: The session manager runs as a high-priority systemd service. Gamescope gains exclusive "DRM Master" access, reducing input lag and stuttering.
 * **Visual Handover**: The integrated `notify` engine provides clean visual banners during transitions, hiding raw TTY output for a seamless experience.
 
