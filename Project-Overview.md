@@ -25,7 +25,7 @@ This page outlines the modular framework for configuring Arch Linux as a dedicat
 
 ---
 
-### 🚀 SSOT Architecture Features
+### 🚀 Features
 
 #### 1. Zero-DM & Service-Based Boot
 This project eliminates the overhead and conflicts of display managers like SDDM or PLM.
