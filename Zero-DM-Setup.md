@@ -14,7 +14,7 @@ Traditional desktop environments utilize a Display Manager (DM) to reach `graphi
 * **Service Management**: Standard DMs (SDDM, Plasma Login Manager) are **disabled** to prevent resource contention on TTY7 or TTY1. This allows the system to remain "DM-less" while keeping the services available for manual activation if needed.
 
 > [!IMPORTANT]
-> **Plasma 6 Migration & `plasmalogin` Manager**
+> **Plasma 6 Migration & `plasmalogin` Manager (PLM)**
 >
 > With the transition to Plasma 6, the ecosystem introduced `plasmalogin.service` as an alternative to traditional Display Managers.
 > * **For New Users**: SteamMachine-DIY (v1.2.2+) automatically detects and disables this service to ensure a seamless boot to Gamescope.
