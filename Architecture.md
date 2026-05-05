@@ -80,24 +80,7 @@ The v1.2.1 installer synchronizes **11 strategic symbolic links**. These fulfill
 | `/usr/bin/steamos-update` | `helpers/steamos-update.py` | System-wide compatibility alias for binary lookup. |
 | `/usr/bin/steamos-select-branch` | `helpers/steamos-select-branch.py` | Mocks the Beta/Stable update channel selection in Steam UI. |
 | `usr/local/bin/sdy` | `sdy.py` | CLI wrapper for game execution. |
-| `/usr/local/bin/sdy-control-center` | `control_center.py` | CLI entry point for the Dashboard. |
-
----
-
-## 💡 Tech Tip: Early KMS (Kernel Mode Setting)
-To achieve a professional "Console-like" experience and avoid monitor flickering, your graphics drivers should load as early as possible.
-
-#### **Method A: For Systems using `mkinitcpio` (Standard Arch)**
-Edit `/etc/mkinitcpio.conf` and add your driver to the `MODULES` array:
-* **AMD**: `MODULES=(amdgpu)` | **Intel**: `MODULES=(i915)` | **NVIDIA (NVK)**: `MODULES=(nouveau)`
-
-**Run**: `sudo mkinitcpio -P`
-
-#### **Method B: For Systems using `dracut` (EndeavourOS Default)**
-Create `/etc/dracut.conf.d/kms.conf` and add:
-`force_drivers+=" amdgpu "` (Use `i915` or `nouveau` if needed).
-
-**Run**: `sudo dracut-rebuild` , or sudo `reinstall-kernels`
+| `/usr/local/bin/sdy-control-center` | `control_center.py` | CLI entry point for the Dashboard.
 
 ---
 **[⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)**.
