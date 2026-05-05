@@ -12,7 +12,7 @@ This page outlines the modular framework for configuring Arch Linux as a dedicat
 
 * **Distribution**: Arch Linux / EndeavourOS (or any Arch-based distro using `systemd`).
 * **Graphics Stack**: **100% Open Source Drivers** (Mesa).
-    * **AMD**: RADV (Mesa)
+    * **AMD**: RADV (Mesa) - Recommended
     * **Intel**: ANV (Mesa)
     * **NVIDIA**: NVK (via `vulkan-nouveau` / Mesa)
 
