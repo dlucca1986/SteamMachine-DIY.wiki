@@ -10,7 +10,7 @@ This page outlines the modular framework for configuring Arch Linux as a dedicat
 
 ### 📍 System Requirements
 
-* **Distribution**: Arch Linux / EndeavourOS (or any Arch-based distro using `systemd`).
+* **Distribution**: Arch Linux or Arch-based distributions (e.g., EndeavourOS) using `systemd`.
 * **Graphics Stack**: **100% Open Source Drivers** (Mesa).
     * **AMD**: RADV (Mesa) - Recommended
     * **Intel**: ANV (Mesa)
@@ -20,7 +20,7 @@ This page outlines the modular framework for configuring Arch Linux as a dedicat
 > **NVK** is currently in active development; users may experience varying compatibility compared to proprietary drivers.
 >
 
-* **Display Manager**: **NONE**. The system handles the GPU handover directly via a dedicated **Systemd Service** on TTY1.
+* **Display Manager**: **None**. The system manages session handovers via a `systemd`service on TTY1.
 * **Desktop Environment**: **KDE Plasma 6.x** (Wayland).
 
 ---
@@ -28,35 +28,37 @@ This page outlines the modular framework for configuring Arch Linux as a dedicat
 ### 🚀 Features
 
 #### 1. Zero-DM & Service-Based Boot
-This project eliminates the overhead and conflicts of display managers like SDDM or PLM.
-* **Direct DRM Access**: The session manager runs as a high-priority systemd service. Gamescope gains exclusive "DRM Master" access, reducing input lag and stuttering.
-* **Visual Handover**: The integrated `notify` engine provides clean visual banners during transitions, hiding raw TTY output for a seamless experience.
+Replaces traditional Display Managers (SDDM/PLM) to eliminate session conflicts and reduce overhead.
 
-#### 2. Atomic Session Management
+* **Direct DRM Access**: The session manager runs as a high-priority service, granting `Gamescope` "DRM Master" status to minimize latency.
+* **Visual Transitions**: The integrated `notify` engine manages visual feedback during session swaps, suppressing raw TTY output.
+
+#### 2. Session Management
 Transitions between Gaming Mode and Desktop are handled using **Atomic Write Operations** and **Kernel-level Monitoring**:
 
-* **Resilient against corruption**: State files are updated via the `write_atomic` protocol (temporary buffer + `os.replace`). This ensures the system never reads a partial or corrupted state, even after an unexpected power-off.
+* **State Persistence**: State files are updated via the `write_atomic` protocol (temporary buffer + `os.replace`). This ensures the system never reads a partial or corrupted state, even after an unexpected power-off.
 * **Event-Driven Watchdog**: Instead of high-overhead polling, the launcher uses a native `proc.wait` event. If a session (Gamescope or Plasma) crashes or fails to stabilize within the `VALIDATION_TIMEOUT` (default: 5s), the system automatically triggers a recovery boot to the Desktop environment to prevent soft-locks.
 * **SSoT Integration**: All session states are synchronized through the `next_session` variable defined in the global configuration, ensuring System-wide consistency across the entire DIY stack.
 
 #### 3. Dynamic Parameter Mapping
-The launcher removes the need for manual script editing by acting as a dynamic bridge:
-* **YAML Translation**: The engine parses the `config.yaml` manifesto and automatically maps flags and variables into optimized command-line arguments (FSR, HDR, etc.) on the fly.
-* **Zero-Coding Tuning**: Users can modify GPU behavior by editing a simple text file, without touching the Python source code.
+Acts as a bridge between user configuration and the compositor:
+
+* **Argument Translation**: The engine parses `config.yaml` and maps variables into command-line arguments for Gamescope (e.g., FSR, HDR, Sharpness).
+* **Configuration-driven Tuning**: Allows modification of rendering behavior and display output through text files without altering the Python source code.
 
 #### 4. Game Wrapper
-The `sdy` wrapper automates game execution:
-* **Recursive Profile Search**: It climbs the directory tree to find specific `.yaml` configurations.
-* **Smart Identity**: Uses `SteamAppId` or directory names to apply per-game tweaks, environment variables, or custom wrappers (MangoHud, GameMode).
+Utility for automated game execution and environment setup:
 
+* **Profile Lookup**: Searches the directory tree for specific `.yaml` configurations based on `SteamAppId` or directory names.
+* **Environment Injection**: Applies per-game environment variables and wrappers (e.g., GameMode).
 ---
 
 ### ⚙️ Centralized Configuration
 
-The architecture relies on a strict separation between system-wide logic and user-specific preferences:
+Separates system-wide logic from user-specific preferences:
 
-1.  **System Master (SSoT)** (`/etc/default/steamos_diy.conf`): Defines core system identity, user context, global binary paths, and log levels.
-2.  **User Manifesto** (`~/.config/steamos_diy/config.yaml`): The primary interface for users to define Gamescope parameters and global environment variables.
+1.  **System Level (SSoT)** (`/etc/default/steamos_diy.conf`): Defines core system identity, user context, global binary paths, and log levels.
+2.  **User Level** (`~/.config/steamos_diy/config.yaml`): The primary interface for users to define Gamescope parameters and global environment variables.
 
 #### 📁 Directory Structure
 * **Core Logic**: `/usr/local/lib/steamos_diy/` (Binaries and session scripts)
