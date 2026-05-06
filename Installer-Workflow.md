@@ -11,32 +11,34 @@ This page outlines the deployment procedure for the framework and the associated
 ## 🚀 Installation Stages
 
 ### 1. Hardware & Driver Audit
-The installer audits the GPU via `lspci` to deploy a 32/64-bit Vulkan stack, required for Proton and 32-bit compatibility:
+The installer identifies the GPU via `lspci` to deploy the Vulkan stack (32/64-bit) required for Proton compatibility:
 
-* **Intel (ANV):** Installs `vulkan-intel` + `lib32-vulkan-intel` and mandatory Mesa layers.
-* **AMD (RADV):** Deploys `vulkan-radeon` + `lib32-vulkan-radeon` with full ACO compiler support.
-* **NVIDIA:** Detects active kernel modules. Installs `nvidia-utils` for proprietary stacks or falls back to `vulkan-nouveau` for the open-source **NVK** path.
-* **Video Acceleration:** Includes `libva` drivers (`libva-intel-driver` or `libva-mesa-driver`) for hardware-level video decoding.
+* **Intel (ANV):** Installs `vulkan-intel` + `lib32-vulkan-intel`.
+* **AMD (RADV):** Installs `vulkan-radeon` + `lib32-vulkan-radeon`.
+* **NVIDIA:** Installs `nvidia-utils` for proprietary stacks or `vulkan-nouveau` for the NVK open-source path.
+* **Video Acceleration:** Installs `libva` drivers (`libva-intel-driver` or `libva-mesa-driver`) for hardware-level video decoding.
 
 ### 2. Dependency & Privilege Management
-Configures the system for direct hardware access:
+Configures system access and installs the software stack:
+
 * **Core Stack:** Installs `steam`, `gamescope`, `mangohud`, `gamemode`, `python-pyqt6`, `python-ruamel-yaml`, `qt6-tools`, and `rsync`.
 * **Vulkan Infrastructure:** Includes `vulkan-icd-loader` (32/64bit), `lib32-vulkan-icd-loader`, and `vulkan-tool`s for precise ICD dispatching.
 * **Hardware Groups:** Automatically manages user membership to ensure hardware access and system administration rights. Adds user to: `video`, `render`, `input`, `audio`, `storage`, `gamemode`, `wheel`, `autologin`, and `systemd-journal`.
 
 ### 3. SSOT Deployment & Filesystem Policy
-Defines the Single **Source of Truth** (SSoT) strategy for the architecture:
+Defines the Single **Source of Truth** (SSoT) strategy:
+
 * **System Master:** Generates `/etc/default/steamos_diy.conf`, using `sed` to inject the active **Username**, **UID**, and **Home** paths.
-* **Binary Hierarchy:** Places all core logic in `/usr/local/lib/steamos_diy/` with standardized execution permissions.
-* **State Management:** Initializes the session tracker at `/var/lib/steamos_diy/next_session` to maintain state across reboots.
+* **Binary Hierarchy:** Installs all core logic in `/usr/local/lib/steamos_diy/` with execution permissions.
+* **State Management:** Initializes the session tracker at `/var/lib/steamos_diy/next_session`.
 
 ### 4. SteamOS Compatibility Shim Layer
-Synchronizes a "Shim Layer" of symbolic links that emulate the SteamOS environment:
+Deploys symbolic links to align the environment with **SteamOS** expectations:
 
 * **Polkit Helpers:** Maps BIOS, Timezone, and Update helpers to `/usr/bin/steamos-polkit-helpers/`.
 * **System Binaries:** Provides standard aliases like `steamos-update`, `jupiter-biosupdate`, and `steamos-session-launch`.
-* **Branch Management:** Links `steamos-select-branch` for UI-based update channel selection.
-* **User Tools:** Exposes the `sdy` CLI and `sdy-control-center` in `/usr/local/bin/`.
+* **Branch Management:** Links `steamos-select-branch` for update channel selection.
+* **User Tools:**  Maps `sdy` CLI and `sdy-control-center` in `/usr/local/bin/`.
 
 ### 5. Systemd Service & TTY1 Lockdown
 Replaces traditional Display Managers with a custom systemd service:
