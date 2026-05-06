@@ -22,7 +22,7 @@ The installer identifies the GPU via `lspci` to deploy the Vulkan stack (32/64-b
 Configures system access and installs the software stack:
 
 * **Core Stack:** Installs `steam`, `gamescope`, `mangohud`, `gamemode`, `python-pyqt6`, `python-ruamel-yaml`, `qt6-tools`, and `rsync`.
-* **Vulkan Infrastructure:** Includes `vulkan-icd-loader` (32/64bit), `lib32-vulkan-icd-loader`, and `vulkan-tool`s for precise ICD dispatching.
+* **Vulkan Infrastructure:** Includes `vulkan-icd-loader` (32/64bit), `lib32-vulkan-icd-loader`, and `vulkan-tool`s for ICD dispatching.
 * **Hardware Groups:** Automatically manages user membership to ensure hardware access and system administration rights. Adds user to: `video`, `render`, `input`, `audio`, `storage`, `gamemode`, `wheel`, `autologin`, and `systemd-journal`.
 
 ### 3. SSOT Deployment & Filesystem Policy
