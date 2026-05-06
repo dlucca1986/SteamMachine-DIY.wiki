@@ -17,7 +17,7 @@ The system bypasses traditional login managers to initialize the graphical envir
 4.  **Session Execution**:
     *   **Gaming Mode**: Generates Gamescope parameters ➔ Spawns Steam ➔ Activates Watchdog.
     *   **Desktop Mode**: Spawns a native KDE Plasma session.
-5.  **Clean Handover**: Upon exit, `session_select.py` updates the state and triggers a service restart or system shutdown.
+5.  *   **Session Transition**: `session_select.py` updates the state file and sends a termination signal to the active session. The Launcher (`session_launch.py`) detects the session exit, handles the notification delay, and terminates. Finally, `systemd` triggers an automatic **Unit Restart**.
 
 ---
 
@@ -47,12 +47,13 @@ The framework achieves a "zero-footprint" boot by integrating directly into the 
 
 ## 🖥️ 3. Session Handover Mechanism
 
-Transitions between Steam and Desktop are handled via **Atomic State Updates** to ensure persistence across reboots.
+The transition between Gaming and Desktop modes is a coordinated process between the **Switcher**, the **Launcher**, and **systemd**.
 
-*   **Logic**: `session_select.py` writes the next target to the state file and terminates the current session.
-*   **Steam Exit**: Sends a native `-shutdown` signal to the client for a clean cloud-sync before closing.
-*   **Desktop Exit**: Triggers a logout via DBus (`org.kde.Shutdown`).
-*   **Cycling**: Once the process terminates, the systemd unit detects the exit and restarts, reading the new target from the state file.
+* **The Switcher** (`session_select.py`): Acts as a **Passive Trigger**. It writes the next target to the state file and dispatches a shutdown command (-shutdown for Steam or a DBus logout for KDE).
+
+* **The Launcher** (`session_launch.py`): Acts as the **Session Supervisor**. It monitors the spawned process. Once the session exits (triggered by the Switcher), the Launcher captures the exit, displays a transition message, and closes its own process.
+
+* **The Service** (`steamos_diy.service`): Acts as the **Watchdog**. With `Restart=always` and `RestartSec=1.0s`, it detects the Launcher's exit and re-initializes the entire stack, reading the new target from the state file.
 
 ---
 
