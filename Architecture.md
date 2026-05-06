@@ -10,7 +10,13 @@ This page outlines the core framework components, including configuration, sessi
 ## 🛠️ The Core Logic Components
 
 ### 0. Core Engine (`utils.py`)
-The framework's base component. It centralizes all critical functions: atomic writes, hardware-safe logging (`qlog`/`jlog`), SSoT variable resolution, and permission enforcement (`fix_ownership`). No script runs without importing this engine.
+Centralizes shared functions used across the framework:
+
+* **Atomic I/O**: Implements hardware-safe file writes.
+
+* **Logging**: Provides standardized logging interfaces (`qlog`/`jlog`).
+
+* **Environment Resolution**: Handles SSoT variable parsing and permission enforcement (`fix_ownership`).
 
 > [!IMPORTANT]
 > **TESTING BRANCH ONLY:** This feature is currently available exclusively in the `testing` branch for validation.
@@ -19,16 +25,16 @@ The framework's base component. It centralizes all critical functions: atomic wr
 ---
 
 ### 1. SSoT (Single Source of Truth)
-Located at `/etc/default/steamos_diy.conf`. It defines system-wide variables (binaries, user identities, paths, and log levels). All Python scripts source this file to ensure hardware-agnostic behavior.
+Located at `/etc/default/steamos_diy.conf`. It stores system-wide variables including binary paths, user identities, and log levels. This configuration ensures consistent behavior across all Python components.
 
 ### 2. Session Launcher (`session_launch.py`)
-Managed by `steamos_diy.service`, it decides whether to boot into Steam (Gaming Mode) or KDE Plasma (Desktop Mode) based on the state file.
+Primary execution logic managed by `steamos_diy.service`. It determines the session target (Gaming Mode or Desktop Mode) by evaluating the state file at runtime.
 
 ### 3. DGM Engine (Dynamic Gamescope Mapping)
-Inside `session_launch.py`, this logic parses the `flags:` block in `config.yaml` to build the `gamescope` command dynamically at runtime.
+A module within the launcher that parses `config.yaml`. It dynamically generates the `gamescope` execution command based on defined flags and parameters.
 
 ### 4. SDY Discovery Engine (`sdy.py`)
-A wrapper that identifies games via SteamAppId or executable name and applies per-game YAML overrides from `games.d/`.
+A wrapper that identifies games via `SteamAppId` or executable name and applies per-game YAML overrides from `games.d/`.
 
 ### 5. Control Center (`control_center.py`)
 The PyQt6 dashboard that manages YAML configurations using the `ruamel.yaml` library to preserve user comments and formatting.
@@ -37,12 +43,12 @@ The PyQt6 dashboard that manages YAML configurations using the `ruamel.yaml` lib
 
 ## 🔄 The SSOT Boot Flow
 
-1. **System Boot** ➔ `steamos_diy.service` starts on TTY1 (bypassing DMs).
-2. **Initialization** ➔ The launcher sources `/etc/default/steamos_diy.conf`.
-3. **Validation** ➔ The launcher checks `/var/lib/steamos_diy/next_session` for the target.
-4. **Execution** ➔ 
-    * **If Steam**: Generates Gamescope command from YAML ➔ Starts Session ➔ Monitors for 5s (Watchdog).
-    * **If Desktop**: Starts KDE Plasma session.
+1. **System Boot** ➔ `steamos_diy.service` starts on TTY1.
+2. **Environment Loading** ➔ The launcher sources global variables from `/etc/default/steamos_diy.conf`.
+3. **State Validation** ➔ The target session is identified via `/var/lib/steamos_diy/next_session`.
+4. **Session Execution** ➔ 
+    * **Steam**: Generates Gamescope command from YAML ➔ Starts Session ➔ Monitors for 5s (Watchdog).
+    * **Desktop**: Executes the KDE Plasma session.
 5. **Transition** ➔ `session_select.py` updates the state file atomically and triggers a clean logout/shutdown.
 
 ---
@@ -51,10 +57,10 @@ The PyQt6 dashboard that manages YAML configurations using the `ruamel.yaml` lib
 
 | Path | Type | Purpose |
 | :--- | :--- | :--- |
-| `/etc/default/steamos_diy.conf` | **Master Config** | **SSoT**: System identity (User/UID) and global paths injected by the installer. |
+| `/etc/default/steamos_diy.conf` | **Master Config** | **SSoT**: System identity (User/UID) and global paths. |
 | `~/.config/steamos_diy/` | **User Config** | Directory containing YAML manifests for Gamescope flags and user presets. |
 | `/var/lib/steamos_diy/next_session` | **State File** | **Atomic**: Persistence flag determining if the next boot loads Steam or Desktop. |
-| `/usr/local/lib/steamos_diy/` | **Logic Core** | Stores framework logic and Python engines (`session_launch.py`, `sdy.py`). |
+| `/usr/local/lib/steamos_diy/` | **Logic Core** | Framework core and Python engines. |
 | `/etc/systemd/system/steamos_diy.service` | **System Service** | Manages the TTY1 graphical session lifecycle. |
 | `/usr/share/libalpm/hooks/gamescope-privs.hook` | **Pacman Hook** | Restores `setcap` privileges to Gamescope after every package update. |
 
@@ -62,25 +68,27 @@ The PyQt6 dashboard that manages YAML configurations using the `ruamel.yaml` lib
 
 ## 🔗 Architecture & Compatibility Layer
 
-The v1.2.1 installer synchronizes **11 strategic symbolic links**. These fulfill two distinct roles:
+The framework implements a redirection layer using symbolic links to satisfy Steam's expectations for specific SteamOS paths and to provide CLI access.
 
-* **SteamOS UI Shims**: "Spoof" the environment to satisfy Steam's requirement for fixed SteamOS paths. These prevent UI errors in Game Mode by redirecting system requests (updates, BIOS, timezone) to the steamos_diy logic.
+* **SteamOS UI Shims**: These links prevent UI errors in Game Mode by redirecting SteamOS-specific system requests to the framework logic.
 
-* **Management Shortcuts**: Provide clean, system-wide CLI access to the framework’s core binaries and user tools.
-
-| Path (Steam Expects) | Target (DIY Logic in `/usr/local/lib/steamos_diy/`) | Purpose |
+| Target (Logic in `/usr/local/lib/steamos_diy/`) | Shim Paths (Steam & System) | Purpose |
 | :--- | :--- | :--- |
-| `/usr/bin/steamos-polkit-helpers/jupiter-biosupdate` | `helpers/jupiter-biosupdate.py` | Prevents UI errors when Steam checks for firmware. |
-| `/usr/bin/steamos-polkit-helpers/steamos-update` | `helpers/steamos-update.py` | Redirects UI update requests to the DIY engine. |
-| `/usr/bin/steamos-polkit-helpers/steamos-set-timezone` | `helpers/set-timezone.py` | Enables timezone changes directly from the Deck interface. |
-| `/usr/bin/steamos-polkit-helpers/jupiter-dock-updater` | `helpers/jupiter-dock-updater.py` | Dummy shim for official Steam Deck Dock compatibility. |
-| `/usr/bin/steamos-session-launch` | `session_launch.py` | **Entry Point:** Primary command to spawn the graphical session. |
-| `/usr/bin/steamos-session-select` | `session_select.py` | Logic to toggle between Steam and Desktop modes. |
-| `/usr/bin/jupiter-biosupdate` | `helpers/jupiter-biosupdate.py` | System-wide compatibility alias for binary lookup. |
-| `/usr/bin/steamos-update` | `helpers/steamos-update.py` | System-wide compatibility alias for binary lookup. |
-| `/usr/bin/steamos-select-branch` | `helpers/steamos-select-branch.py` | Mocks the Beta/Stable update channel selection in Steam UI. |
-| `usr/local/bin/sdy` | `sdy.py` | CLI wrapper for game execution. |
-| `/usr/local/bin/sdy-control-center` | `control_center.py` | CLI entry point for the Dashboard.
+| `helpers/steamos-update.py` | `/usr/bin/steamos-update`<br>`/usr/bin/steamos-polkit-helpers/steamos-update` | Redirects UI update requests to the DIY engine. |
+| `helpers/jupiter-biosupdate.py` | `/usr/bin/jupiter-biosupdate`<br>`/usr/bin/steamos-polkit-helpers/jupiter-biosupdate` | Handles firmware check requests to prevent UI errors. |
+| `helpers/set-timezone.py` | `/usr/bin/steamos-polkit-helpers/steamos-set-timezone` | Enables timezone management via the Steam interface. |
+| `helpers/jupiter-dock-updater.py` | `/usr/bin/steamos-polkit-helpers/jupiter-dock-updater` | Provides compatibility for official Steam Deck Dock accessories. |
+| `helpers/steamos-select-branch.py` | `/usr/bin/steamos-select-branch` | Mocks the update channel selection in the Steam UI. |
+
+
+* **System Aliases** : Standard CLI entry points for framework management and game execution.
+
+| Target (Logic in `/usr/local/lib/steamos_diy/`) | Shim Paths (Steam & System) | Purpose |
+| :--- | :--- | :--- |
+| `session_launch.py` | `/usr/bin/steamos-session-launch` | **Entry Point**: Primary command to spawn the graphical session. |
+| `session_select.py` | `/usr/bin/steamos-session-select` | Interface for toggling between system modes. |
+| `sdy.py` | `/usr/local/bin/sdy` | CLI wrapper for game execution using YAML profiles. |
+| `control_center.py`| `/usr/local/bin/sdy-control-center` | CLI entry point for the Dashboard.
 
 ---
 **[⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)**.
