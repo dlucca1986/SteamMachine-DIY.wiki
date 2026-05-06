@@ -7,33 +7,56 @@ This page outlines the DM-less boot sequence and the direct GPU session handover
 
 ---
 
-## 🏗️ 1. Graphical Target Integration
-The framework replaces traditional Display Managers (DM) by integrating a dedicated service directly into the boot sequence.
+## 🔄 1. The Startup Sequence (Boot Flow)
 
-* **Target Configuration**: The system default is set to `graphical.target`, with standard DMs (e.g., SDDM, Plasma Login Manager) disabled to prevent resource contention.
-* **Core Service** (`steamos_diy.service`): This unit acts as the primary session provider, linked to `graphical.target.wants`/ to manage the TTY1 lifecycle.
-* **PAM Integration**: Uses `PAMName=login` to initialize an authenticated user session, granting access to Pipewire, hardware acceleration, and mount points.
-* **TTY Control**: The service masks `getty@tty1.service` to take exclusive control of `/dev/tty1`, ensuring a direct transition to the graphical environment.
+The system bypasses traditional login managers to initialize the graphical environment directly:
+
+1.  **Unit Initialization**: `systemd` triggers `steamos_diy.service` on TTY1 as part of the `graphical.target`.
+2.  **Configuration Sourcing**: The launcher reads global variables from the SSoT file (`/etc/default/steamos_diy.conf`).
+3.  **State Identification**: The engine queries `/var/lib/steamos_diy/next_session` to determine the target environment.
+4.  **Session Execution**:
+    *   **Gaming Mode**: Generates Gamescope parameters ➔ Spawns Steam ➔ Activates Watchdog.
+    *   **Desktop Mode**: Spawns a native KDE Plasma session.
+5.  **Clean Handover**: Upon exit, `session_select.py` updates the state and triggers a service restart or system shutdown.
+
+---
+
+## 🏗️ 2. Core Implementation
+
+The framework achieves a "zero-footprint" boot by integrating directly into the systemd hierarchy.
+
+### Systemd & TTY Control
+*   **Targeting**: The unit is linked to `graphical.target.wants/`. Standard DMs (SDDM, PLM) are disabled to avoid resource conflicts.
+*   **TTY Exclusive Access**: The service masks `getty@tty1.service` to take direct control of `/dev/tty1`, preventing login prompts from flickering during boot.
+*   **PAM Authentication**: By using `PAMName=login`, the service initializes a full authenticated session, ensuring proper permissions for **Pipewire**, **DRI/GPU acceleration**, and device mounting.
+
+### Environment & Recovery
+*   **Runtime Context**: The service manages `XDG_RUNTIME_DIR` manually to support Wayland/Gamescope outside of a standard desktop environment.
+*   **Fault Tolerance**: A `Restart=always` policy with a `1-second` delay ensures the session recovers automatically from crashes or unexpected terminations.
 
 > [!IMPORTANT]
-> **Plasma 6.x Migration to Plasma Login Manager (PLM)**
+> **Plasma 6 & PLM (Plasma Login Manager)**
 >
-> With the transition to Plasma 6, the ecosystem introduced `plasmalogin.service` as an alternative to traditional Display Managers (SDDM).
-> * **For New Users**: SteamMachine-DIY Installer (v1.2.2+) automatically detects and disables this service.
+> Modern Plasma 6.x environments may use `plasmalogin.service`.
 >
-> For technical background, please refer to the official: **[Arch Wiki: Plasma Login Manager](https://wiki.archlinux.org/title/Plasma_Login_Manager)**.
+> The SteamMachine-DIY installer (v1.2.2+) automatically detects and disables this to ensure framework priority.
+>
+> Please refer to the **[Arch Wiki](https://wiki.archlinux.org/title/Plasma_Login_Manager)** for technical details.
 
 ---
 
-## 🚀 2. Operational Environment
-The `steamos_diy.service` establishes the necessary environment for standalone Wayland execution:
+## 🖥️ 3. Session Handover Mechanism
 
-* **Environment Management**: Explicitly handles `XDG_RUNTIME_DIR` to ensure Gamescope and Wayland functionality outside of a standard desktop session.
-* **Fault Tolerance**: Implements a `Restart=always` policy with a `1.0s` delay for automatic session restoration upon termination or crash.
+Transitions between Steam and Desktop are handled via **Atomic State Updates** to ensure persistence across reboots.
+
+*   **Logic**: `session_select.py` writes the next target to the state file and terminates the current session.
+*   **Steam Exit**: Sends a native `-shutdown` signal to the client for a clean cloud-sync before closing.
+*   **Desktop Exit**: Triggers a logout via DBus (`org.kde.Shutdown`).
+*   **Cycling**: Once the process terminates, the systemd unit detects the exit and restarts, reading the new target from the state file.
 
 ---
 
-## 🏎️ 3. Performance Optimization: Removing Plymouth
+## 🏎️ 4. Performance Optimization: Removing Plymouth
 To minimize boot latency, removing Plymouth is recommended.
 
 ### **Step 1: Initramfs Configuration**
@@ -60,23 +83,13 @@ Remove the `splash` flag from the kernel command line.
 
 ---
 
-## 🖥️ 4. Session Handover (Steam ↔ Desktop)
-The transition logic is managed via `session_select.py`:
-
-* **State Persistence**: Performs an atomic update to `/var/lib/steamos_diy/next_session`.
-* **Session Termination**:
-    * **Steam**: Sends a `-shutdown` signal to the Steam client.
-    * **Desktop**: Triggers a logout via DBus: `qdbus6 org.kde.Shutdown /Shutdown logout`.
-* **Re-Initialization**: Upon session exit, `steamos_diy.service` detects termination and restarts, reading the target from the state file.
-
----
-
 ## 🔄 5. Architecture Comparison
-| Feature | Traditional DM (SDDM/PLM) | SteamMachine-DIY |
+| Feature | Standard DM (SDDM/PLM) | SteamMachine-DIY |
 | :--- | :--- | :--- |
-| **Resources** | Background GUI processes | Negligible |
-| **Input Latency** | Higher (Multiple layers) | Minimal (Direct TTY Control) |
-| **Boot Speed** | Slower (Wait for DM/Splash) | Instant (Parallel Service Start) |
+| **Overhead** | Background GUI processes | Negligible (CLI-based) |
+| **Input Latency** | Higher (Extra abstraction layers) | Minimal (Direct TTY Control) |
+| **Boot Speed** | Slower (Sequentially waits for DM) | Instant (Parallel Service Start) |
+| **Security** | Visual Login Prompt | Hardware-bound TTY Autologin |
 
 ---
 
