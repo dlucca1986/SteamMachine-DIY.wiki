@@ -41,18 +41,6 @@ The PyQt6 dashboard that manages YAML configurations using the `ruamel.yaml` lib
 
 ---
 
-## 🔄 The SSOT Boot Flow
-
-1. **System Boot** ➔ `steamos_diy.service` starts on TTY1.
-2. **Environment Loading** ➔ The launcher sources global variables from `/etc/default/steamos_diy.conf`.
-3. **State Validation** ➔ The target session is identified via `/var/lib/steamos_diy/next_session`.
-4. **Session Execution** ➔ 
-    * **Steam**: Generates Gamescope command from YAML ➔ Starts Session ➔ Monitors for 5s (Watchdog).
-    * **Desktop**: Executes the KDE Plasma session.
-5. **Transition** ➔ `session_select.py` updates the state file atomically and triggers a clean logout/shutdown.
-
----
-
 ## 📂 File System Hierarchy & Logic
 
 | Path | Type | Purpose |
