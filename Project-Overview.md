@@ -12,16 +12,16 @@ This page outlines the modular framework for configuring Arch Linux as a dedicat
 
 * **Distribution**: Arch Linux or Arch-based distributions (e.g., EndeavourOS) using `systemd`.
 * **Graphics Stack**: **100% Open Source Drivers** (Mesa).
-    * **AMD**: RADV (Mesa) - Recommended
-    * **Intel**: ANV (Mesa)
-    * **NVIDIA**: NVK (via `vulkan-nouveau` / Mesa)
+    * **AMD**: RADV - Recommended
+    * **Intel**: ANV
+    * **NVIDIA**: NVK
+    * **Display Manager**: **None**. The system manages session handovers via a `systemd`service on TTY1.
+    * **Desktop Environment**: **KDE Plasma 6.x** (Wayland).
 
 > [!IMPORTANT]
-> **NVK** is currently in active development; users may experience varying compatibility compared to proprietary drivers.
 >
+> **NVK** is currently in active development; users may experience varying compatibility compared to proprietary drivers.
 
-* **Display Manager**: **None**. The system manages session handovers via a `systemd`service on TTY1.
-* **Desktop Environment**: **KDE Plasma 6.x** (Wayland).
 
 ---
 
