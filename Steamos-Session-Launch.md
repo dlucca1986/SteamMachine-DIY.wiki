@@ -9,17 +9,16 @@ This page outlines the Python-based supervisor responsible for session transitio
 
 ## 🏗️ Technical Architecture
 
-### 1. SSoT Initialization
+### 1. Configuration Management
 The launcher utilizes the **Single Source of Truth (SSoT)** configuration located at `/etc/default/steamos_diy.conf`.
-* **I/O Strategy**: To optimize boot performance, the supervisor reads the configuration once at startup and caches the values.
-* **State Integrity**: All transitions are managed in memory to prevent reliance on slow disk I/O during critical boot sequences.
-* **Error Handling**: If the SSoT configuration is unreachable, the supervisor terminates with a `CRITICAL` error to prevent an undefined system state.
+* **I/O Strategy**: Values are read at startup and cached in memory to minimize disk I/O during the boot sequence.
+* **Error Handling**: The process terminates with a `CRITICAL` error if the configuration is unreachable, preventing an undefined system state.
 
 ### 2. Dynamic Gamescope Mapping (DGM)
-The launcher utilizes a **YAML-based configuration** to generate execution arguments, replacing fragile shell scripts.
+Execution arguments are generated from a **YAML configuration**.
 
 #### **Transformation Logic**
-The `get_gamescope_args()` function constructs the execution command:
+The `get_gamescope_args()` function constructs the execution string:
 * **Flag Injection**: Parses the `flags` list from the YAML and appends them to the `gamescope` command.
 * **Environment Overrides**: Injects custom variables (e.g., `MANGOHUD=1`) into the session environment.
 * **Safe Execution**: Uses `subprocess.Popen` with argument arrays to prevent shell-injection vulnerabilities.
