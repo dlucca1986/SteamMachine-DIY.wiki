@@ -84,6 +84,8 @@ Separates system-wide logic from user-specific preferences:
 * **[Bottles](https://github.com/bottlesdevs/Bottles)**: Run Windows software and games.
 * **[ProtonUp-Qt](https://davidotek.github.io/protonup-qt/)**: Manage Proton-GE and Wine-GE versions.
 * **[Lutris](https://lutris.net/)**: Central interface for all your game libraries.
+* **[Ludusavi](https://github.com/mtkennerly/ludusavi)**: Ludusavi is a tool for backing up your PC video game save data, written in Rust.
+* **[Protontricks](https://github.com/matoking/protontricks)**: Run Winetricks commands for Steam Play/Proton games among other common Wine features, such as launching external Windows executables.
 
 ---
 **[⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)**.
