@@ -1,65 +1,83 @@
-[![Version](https://img.shields.io/badge/Version-1.7.5-blue.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
+[![Version](https://img.shields.io/badge/Version-1.7.9-blue.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Logic](https://img.shields.io/badge/Logic-C--Core%20Bindings-orange.svg)](#)
 [![Framework](https://img.shields.io/badge/Framework-SSoT%20Architecture-blue.svg)](#)
 
-This library centralizes system configuration logic and process management through direct integration with the **C-Core** (`libcore.so`).
-
-> [!IMPORTANT]
-> **TESTING BRANCH ONLY:** This feature is currently available exclusively in the `testing` branch for validation.
+`utils.py` centralizes shared logic for all Python modules in the framework. Performance-critical operations (file I/O, process management, logging) are delegated to the **C-Core** (`libcore.so`). The shared library is loaded via `ctypes` at import time — if `/usr/local/lib/steamos_diy/libcore.so` is missing, the import fails immediately with `sys.exit(127)`.
 
 ---
 
 ## 🏗️ Core Responsibilities
 
-### 1. Data Integrity (Atomic Writes)
-To prevent filesystem corruption during power failures or system crashes, the `write_atomic()` function implements a hardware-level safety protocol:
+### 1. Data Integrity (`write_atomic`)
+State files are written via a three-step protocol executed entirely in the C-Core:
 
-* **Procedure**: Data is first written to a temporary `.tmp` file.
-* **Synchronization**: An `os.fsync()` (via C-Core) is executed to force data from software buffers to physical storage.
-* **Commit**: The original file is replaced only after the sync is confirmed, using an atomic `replace()` operation.
+1. Write data to `<path>.tmp`.
+2. Call `fdatasync()` to flush write buffers to physical storage.
+3. Call `rename()` to atomically replace the target file.
 
-### 2. Configuration Management
-The system configuration (`/etc/default/steamos_diy.conf`) is managed as the **Single Source of Truth** (SSoT) with in-memory caching.
+The target file is never left in a partial state, even after a sudden power loss.
 
-* **Efficient Access**: `get_ssot_var()` reads values via the C-Core on the first call and stores them in `_SSOT_CACHE`, eliminating redundant disk I/O.
-* **Environment Injection**: At startup, SSoT variables are injected into `os.environ` to ensure they are available to all child processes and external scripts.
+### 2. Configuration Management (`get_ssot_var`, `load_ssot`)
+`get_ssot_var(key)` reads a value from `/etc/default/steamos_diy.conf` via the C-Core on the **first call** for that key, storing the result in the module-level `_SSOT_CACHE` dict. Subsequent calls return the cached value without disk I/O. Each resolved value is also written into `os.environ` so child processes inherit it.
+
+`load_ssot()` returns `True` if the SSoT file exists and is readable.
+
+### 3. YAML (`load_yaml_safe`, `apply_env_map`)
+`load_yaml_safe(path)` parses a YAML file and returns a dict. Returns `{}` silently on any error (missing file, parse error, missing PyYAML module). Never raises.
+
+`apply_env_map(data_dict)` injects all key/value pairs from a dict into `os.environ`. Non-dict input and `None` values are silently ignored.
+
+### 4. Session State (`read_session_target`)
+`read_session_target(path, default="steam")` reads the first line of `path` via the C-Core. Returns the stripped string, or `default` if the file is missing or unreadable.
 
 ---
 
-## 📊 Standardized Feedback & Logging
+## 📊 Feedback & Logging
 
-The library provides a unified interface for communication between framework components and the operating system.
-
-| Function | Output Target | Purpose |
+| Function | Output target | Notes |
 | :--- | :--- | :--- |
-| **`notify()`** | `/dev/tty1` | Instant visual feedback on the boot console using ANSI escape codes. |
-| **`jlog()`** | `systemd-journal` | Native API injection into the system journal with priority-based filtering. |
-| **`sd_notify_ready()`** | `systemd` | Signals `READY=1` status to the system service manager. |
+| `jlog(tag, msg, level)` | `systemd-journal` via `syslog()` | Filtered against `LOG_LEVEL` from the SSoT before any C call. A re-entry guard (`_JLOG_REENTRY`) prevents recursion if the SSoT lookup itself triggers a log call. |
+| `notify(status, clear_after)` | `/dev/tty1` | Written via `O_NOCTTY` to avoid acquiring the controlling terminal. |
+| `sd_notify_ready()` | `NOTIFY_SOCKET` | Sends `READY=1` to systemd after session validation succeeds. Supports the `@` prefix for abstract Unix sockets. |
 
 ---
 
 ## 🛡️ Permissions & Process Management
 
-The framework manages the transition between root privileges and user-space contexts to ensure data security.
-
-* **Identity Detection** (`get_real_user`): Identifies the real user behind elevated sessions (via `sudo` or `pkexec`), essential for locating correct home paths and user configs.
-* **Ownership Enforcement** (`fix_ownership`): Recursively adjusts file ownership to ensure the Steam user maintains proper access to configurations.
-* **Native Execution** (`spawn_native`): Utilizes the C-Core for fork/exec operations in separate sessions, preventing "zombie" processes and reducing Python overhead.
+| Function | Description |
+| :--- | :--- |
+| `check_root()` | Calls `sys.exit(1)` if the effective UID is not 0. |
+| `get_real_user()` | Returns `(username, home_path)` for the real user behind `sudo` or `pkexec` (via `SUDO_UID` / `PKEXEC_UID`), falling back to the current effective UID. |
+| `fix_ownership(path, user)` | `chown -R user:user path` for directories (via subprocess), `os.chown` for single files. No-op if `user` is empty or `"root"`. |
+| `spawn_native(path, args)` | Forks via C-Core (`fork` → `setsid` → `execv`), redirects child stdout/stderr to `/dev/null`. Returns the child PID, or `0` on failure. |
+| `spawn_process(cmd)` | `subprocess.Popen` wrapper with `start_new_session=True` and both streams devnull'd. Returns the `Popen` object or `None` on `OSError`. |
+| `monitor_pid(pid, timeout)` | Polls `/proc/<pid>` every 200 ms for up to `timeout` seconds. Returns `True` if the process is still alive at the end of the window. Avoids `waitpid` conflicts with Python's `subprocess`. |
 
 ---
 
-### 📂 Framework Dependencies
+## 📖 Journal Utilities
 
-| Component | Status | Core Engine Integration |
-| :--- | :--- | :--- |
-| **`session_launch.py`** | **Core Dependent** | Uses `write_atomic` and `monitor_pid` for zero-overhead lifecycle monitoring. |
-| **`session_select.py`** | **Core Dependent** | Leverages `spawn_native` and `get_ssot_var` for synchronized session handovers. |
-| **`sdy.py`** | **Core Dependent** | Utilizes `load_yaml_safe` and `apply_env_map` for zero-fork game execution. |
-| **`backup_tool.py`** | **Core Dependent** | System state backup and validation tool. |
-| **`restore.py`** | **Core Dependent** | Uses `check_root` and `fix_ownership` for safe, path-validated recovery. |
-| **`Compatibility Shims`** | **Shim Layer** | Interceptors (`steamos_update`, etc.) using `jlog` for SteamOS emulation. |
-| **`control_center.py`** | **UI Layer** | PyQt6 interface to manage system configs and hardware diagnostics. |
+Used by `control_center.py` for log display and game discovery.
+
+| Function | Description |
+| :--- | :--- |
+| `get_journal_cmd(tag)` | Returns the `journalctl` argv for a given tag (`CORE`, `STEAM`, `SYSTEM`, `ALL`, or any custom tag). Fixed window: last 12 hours, 300 entries, `--no-pager -o export`. |
+| `extract_game_metadata(line)` | Parses a raw journal export line for a game name (`chdir` pattern) or AppID (`gameID` / `AppID` pattern). Non-Steam shortcut AppIDs wider than 32 bits are shifted right to their real AppID. Returns `("NAME", value)`, `("ID", value)`, or `(None, None)`. |
+
+---
+
+## 📂 Framework Dependencies
+
+| Component | `utils` imports used |
+| :--- | :--- |
+| `session_launch.py` | `write_atomic`, `read_session_target`, `load_yaml_safe`, `apply_env_map`, `notify`, `jlog`, `sd_notify_ready`, `get_ssot_var` |
+| `session_select.py` | `write_atomic`, `spawn_native`, `notify`, `jlog`, `get_ssot_var` |
+| `sdy.py` | `load_yaml_safe`, `apply_env_map`, `jlog`, `get_ssot_var` |
+| `backup.py` | `check_root`, `fix_ownership`, `get_real_user`, `get_ssot_var`, `jlog`, `load_ssot` |
+| `restore.py` | `check_root`, `fix_ownership`, `get_real_user`, `get_ssot_var`, `jlog`, `load_ssot` |
+| `control_center.py` | `get_ssot_var`, `get_journal_cmd`, `extract_game_metadata` |
+| Compatibility shims | `jlog` |
 
 ---
 **[⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)**.
