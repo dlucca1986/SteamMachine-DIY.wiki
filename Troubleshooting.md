@@ -14,10 +14,9 @@ The framework uses a unified tagging system. Use `journalctl` to filter logs and
 
 | Tag | Origin | Diagnostic Value |
 | :--- | :--- | :--- |
-| `[CORE]` | `launch` / `utils` | SSoT loading, atomic writes, and file-swap integrity. |
-| `[STEAM]` | `launch` / `sdy` | Full Gamescope command strings and execution logs. |
-| `[BACKUP]` | `backup_tool` | Snapshot success/failure and file exclusions. |
-| `[UPDATE-SHIM]`| `helpers/*` | Intercepted SteamOS OTA/Firmware requests. |
+| `CORE` | `session_launch`, `session_select`, `sdy` | Crash recovery, session switch requests, binary not found errors. |
+| `STEAM` | `session_launch`, `sdy` | Gamescope launch args, game launch and execution failures. |
+| `SYSTEM` | `backup`, `restore`, `helpers/*` | Backup/restore operations and SteamOS shim intercepts. |
 
 ---
 
@@ -25,12 +24,16 @@ The framework uses a unified tagging system. Use `journalctl` to filter logs and
 
 | Command | Purpose |
 | :--- | :--- |
-| `journalctl -u steamos-diy` | View logs specifically from the systemd service. |
+| `journalctl -u steamos_diy.service -f` | Live logs from the session launcher (session_launch.py). |
+| `journalctl -t CORE -t STEAM -t SYSTEM` | Full project log view across all components and tags. |
+| `journalctl -t SYSTEM` | Backup/restore operations and shim intercepts (run outside the service cgroup). |
+| `journalctl -t CORE` | Crash recovery, switch requests, binary errors. |
+| `journalctl -t STEAM` | Gamescope launch args and game execution events. |
 | `sudo fuser -v /dev/dri/card*` | Identify which process is currently locking the GPU. |
 | `cat /sys/class/drm/*/modes` | List all resolutions natively detected by the Kernel (DRM). |
 | `vulkaninfo --summary` | Verify that the Vulkan stack (Mesa/NVK) is operational. |
 | `python3 -m py_compile script.py` | Check for syntax errors in the core logic after a manual edit. |
-| `pkexec journalctl --rotate` | Manually rotate and cleanup system logs via Control Center logic. |
+| `pkexec journalctl --rotate && pkexec journalctl --vacuum-time=1s` | Rotate and purge system logs (mirrors the Control Center cleanup action). |
 
 ---
 
