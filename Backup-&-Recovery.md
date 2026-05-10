@@ -1,4 +1,4 @@
-[![Version](https://img.shields.io/badge/Version-1.0.0-blue.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
+[![Version](https://img.shields.io/badge/Version-1.3.0-blue.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Logic](https://img.shields.io/badge/Logic-Selective%20State%20Capture-blue.svg)](#)
 [![Integrity](https://img.shields.io/badge/Integrity-Atomic%20Restoration-orange.svg)](#)
@@ -24,16 +24,17 @@ The easiest way to manage your data is through the **Maintenance** tab in the Co
 1. Navigate to the **Maintenance** tab.
 2. Click on **📦 Create Full System Backup**.
 3. A `pkexec` prompt will ask for your password to access system files.
-4. The system will create a compressed `.tar.gz` archive in your home directory named `steamos_diy_backup_YYYYMMDD.tar.gz`.
+4. The system will create a compressed `.tar.gz` archive in `~/.config/steamos_diy/backups/` named `sdy_backup_YYYYMMDD_HHMMSS.tar.gz`.
 
 ### Restoring the System
 1. Click on **🔄 Restore from Archive**.
 2. Select the `.tar.gz` file you previously created.
 3. The tool will automatically:
-   - Restore system configurations (`/etc/default/steamos_diy.conf`).
-   - Restore all game profiles in `games.d/`.
-   - Reconstruct symbolic links.
-   - **Fix Permissions**: Automatically re-assigns ownership to your user even if the restore was run as root.
+   - Restore the SSoT (`/etc/default/steamos_diy.conf`), the systemd service, and the session state file (`next_session`).
+   - Restore all core Python scripts (`/usr/local/lib/steamos_diy/`).
+   - Restore user config and game profiles (`~/.config/steamos_diy/`).
+   - Reconstruct symbolic links via the embedded `restore_links.sh`.
+   - **Fix Permissions**: Re-assigns ownership to your user for home directory files even when run as root.
 
 ---
 
@@ -43,16 +44,17 @@ The utility targets specific paths to maintain a minimal backup footprint:
 
 | Source Path | Description |
 |:---|:---|
+| `/var/lib/steamos_diy/next_session` | Session state (steam / desktop) |
 | `/etc/default/steamos_diy.conf` | The Single Source of Truth (SSoT) |
-| `/usr/local/lib/steamos_diy/` | The core Python scripts |
-| `~/.config/steamos_diy/` | Global YAML and `games.d/` profiles |
 | `/etc/systemd/system/steamos_diy.service` | System service definition |
+| `/usr/local/lib/steamos_diy/` | The core Python scripts and C-Core |
+| `~/.config/steamos_diy/` | Global YAML and `games.d/` profiles |
 
 
 > [!IMPORTANT]
 > **Link Reconstruction**
 >
-> During backup, the system generates `restore_links.sh`. During the restore phase, this script executes to recreate symbolic links, ensuring Steam and Gamescope paths remain valid across different environment states.
+> During backup, `restore_links.sh` is generated and embedded in the archive. During restore, it is extracted into a private root-only temp directory (mode `0700`, not `/tmp`) and executed from there. This eliminates the TOCTOU window that would exist if the script were written to a world-writable location before being executed.
 
 ---
 
