@@ -20,20 +20,18 @@ The system manages two types of configuration inputs:
 
 ---
 
-### 🛠️ Key Features
-* **Prioritization & Merging**: `sdy.py` merges global settings from `config.yaml` with per-game overrides. If a game profile defines its own `GAME_WRAPPER`, it overrides the global default entirely.
-* **Execution Transparency**: The system uses `os.execvpe` to replace the launcher process with the game process, ensuring that the `GAME_WRAPPER` command becomes the new parent of the game, maintaining a clean process tree.
+Per-game profiles in `games.d/` override individual keys from `config.yaml`. If a game profile defines its own `GAME_WRAPPER`, it replaces the global value for that game only. See [Game Wrapper (sdy)](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Game-Wrapper-(sdy)) for the full merge and execution logic.
 
 ### 2. Gamescope Flags (`flags`)
 This is a **YAML List** that defines how Gamescope should render the session.
-* **Resolution**: `-W 1920` and `-H 1080` (Output resolution).
+* **Resolution**: `-W 1280` and `-H 720` (Output resolution).
 * **Upscaling**: `-F fsr` (AMD FidelityFX) and `--sharpness 5`.
 * **Performance**: `--rt` (Realtime scheduling) and `--immediate-flips` (Low latency/Tearing).
 
 #### ⚠️ Essential Syntax Rule
 In YAML, parameters and values must be enclosed in the **same set of quotes** to be parsed correctly by the launcher.
 * ✅ **Correct**: `- "-F fsr"`
-* ❌ **Wrong**: `- "-F" "fsr"` or `- -F -fsr`
+* ❌ **Wrong**: `- -F fsr` (missing quotes), `- "-F" "fsr"` (split into two items), `- "-Ffsr"` (missing space between flag and value)
 
 ---
 
@@ -43,11 +41,7 @@ In YAML, parameters and values must be enclosed in the **same set of quotes** to
 While the Global Config handles the "window" (Gamescope), `sdy.py` handles the **individual game execution**. The system identifies the correct profile by scanning the **content** of the files for a matching ID, ensuring that logic remains consistent even if files are renamed.
 
 
-### 🛠️ Key Features
-
-* **Identification**: Profiles are linked to games via `SDY_ID:` or `STEAM_APPID:` inside the YAML. This means you can name the file whatever you like (e.g., `cyberpunk_modded.yaml`) and the engine will still find it.
-* **Smart Fallback**: If no ID matches, `sdy` intelligently searches for a profile named after the game's executable, its parent directory, or the provided `eff_name`.
-* **Environment Merging**: Any variable defined in the `env_vars` section here will overwrite the global settings from `config.yaml` for this specific game only.
+Profiles are matched by scanning file content for `SDY_ID:` or `STEAM_APPID:`, so the filename is irrelevant. If no ID matches, `sdy` searches by executable name or parent directory name. Any `env_vars` key defined here overwrites the corresponding key from `config.yaml` for this game only.
 
 ---
 
@@ -65,6 +59,7 @@ env_vars:
 flags:
   - "-W 1280"
   - "-H 720"
+  - "-r 60"
   - "-F fsr"
   - "--sharpness 5"
   - "--rt"
@@ -75,13 +70,15 @@ flags:
 ```yaml
 # Identification (Used by sdy.py to match the game automatically)
 SDY_ID: 1091500
+STEAM_APPID: "1091500"
 
-"GAME_WRAPPER": "mangohud gamemoderun"
-"GAME_EXTRA_ARGS": "--skip-intro"
+GAME_WRAPPER: "mangohud gamemoderun"
+GAME_EXTRA_ARGS: ""
 
 env_vars:
-  "DXVK_HUD": ""
-  "MANGOHUD_CONFIG": ""
+  PROTON_USE_WINED3D: "1"
+  DXVK_HUD: "fps"
+  MANGOHUD_CONFIG: "cpu_temp,gpu_temp,fps"
 ```
 
 ## 🚀 Dynamic Argument Mapping (DGM)
@@ -97,7 +94,7 @@ The **DGM** engine maps **YAML** flags directly to the gamescope command line. T
 
 > [!TIP]
 > **Don't struggle with manual file paths!**
-> All configuration templates and active files are centrally managed within the GUI. For a full walkthrough on how to use the editor and the dry-run feature, check out the:
+> All configuration templates and active files are centrally managed within the GUI. For a full walkthrough on how to use the editor, check out the:
 >
 > 🔍 **[SteamMachine-DIY Control Center Guide](https://github.com/dlucca1986/SteamMachine-DIY/wiki/SteamMachine-DIY-Control-Center)**.
 
