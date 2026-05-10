@@ -28,17 +28,15 @@ This page outlines the modular framework for configuring Arch Linux as a dedicat
 ### 🚀 Features
 
 #### 1. Zero-DM & Service-Based Boot
-Replaces traditional Display Managers (SDDM/PLM) to eliminate session conflicts and reduce overhead.
+Replaces traditional Display Managers (SDDM/plasmalogin) to eliminate session conflicts and reduce overhead.
 
 * **Direct DRM Access**: The session manager runs as a high-priority service, granting `Gamescope` "DRM Master" status to minimize latency.
 * **Visual Transitions**: The integrated `notify` engine manages visual feedback during session swaps, suppressing raw TTY output.
 
 #### 2. Session Management
-Transitions between Gaming Mode and Desktop are handled using **Atomic Write Operations** and **Kernel-level Monitoring**:
+Session state is persisted to `/var/lib/steamos_diy/next_session` via atomic writes (fdatasync + rename), so the file is never partially written after a power loss.
 
-* **State Persistence**: State files are updated via the `write_atomic` protocol (temporary buffer + `os.replace`). This ensures the system never reads a partial or corrupted state, even after an unexpected power-off.
-* **Event-Driven Watchdog**: Instead of high-overhead polling, the launcher uses a native `proc.wait` event. If a session (Gamescope or Plasma) crashes or fails to stabilize within the `VALIDATION_TIMEOUT` (default: 5s), the system automatically triggers a recovery boot to the Desktop environment to prevent soft-locks.
-* **SSoT Integration**: All session states are synchronized through the `next_session` variable defined in the global configuration, ensuring System-wide consistency across the entire DIY stack.
+* **Crash Recovery**: The launcher monitors sessions via `proc.wait()`. If a session exits before `VALIDATION_TIMEOUT` (default: 5s), the system boots to Desktop to prevent a soft-lock loop.
 
 #### 3. Dynamic Parameter Mapping
 Acts as a bridge between user configuration and the compositor:
@@ -55,16 +53,7 @@ Utility for automated game execution and environment setup:
 
 ### ⚙️ Centralized Configuration
 
-Separates system-wide logic from user-specific preferences:
-
-1.  **System Level (SSoT)** (`/etc/default/steamos_diy.conf`): Defines core system identity, user context, global binary paths, and log levels.
-2.  **User Level** (`~/.config/steamos_diy/config.yaml`): The primary interface for users to define Gamescope parameters and global environment variables.
-
-#### 📁 Directory Structure
-* **Core Logic**: `/usr/local/lib/steamos_diy/` (Binaries and session scripts)
-* **User Config**: `~/.config/steamos_diy/config.yaml` (The "User Manifesto")
-* **Game Profiles**: `~/.config/steamos_diy/games.d/` (Per-game overrides)
-* **State Control**: `/var/lib/steamos_diy/next_session` (Atomic session tracker)
+Configuration is split into system-level (`/etc/default/steamos_diy.conf`) and user-level (`~/.config/steamos_diy/config.yaml`), with optional per-game overrides in `games.d/`. See [Architecture](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Architecture) for the full filesystem hierarchy.
 
 ---
 
