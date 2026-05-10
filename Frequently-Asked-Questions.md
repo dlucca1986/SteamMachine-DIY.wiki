@@ -9,16 +9,18 @@ This page outlines common technical inquiries regarding the SteamMachine-DIY arc
 
 ## 🛠️ General Questions
 
-### 1. Why replace SDDM/GDM ?
-Traditional Display Managers can conflict with Gamescope's requirement for exclusive display control. Replacing the DM with a `systemd`service (`steamos_diy.service`) ensures:
-* **Deterministic Boot**: The Python logic starts immediately after TTY auto-login.
-* **Clean Handover**: We ensure the GPU is fully released before switching between Steam and Plasma.
-* **Minimal Overhead**: No background X11/DM processes consuming resources.
+### 1. Why replace SDDM/GDM?
+Traditional display managers conflict with Gamescope's requirement for exclusive display control. Replacing them with `steamos_diy.service` means:
+* The service starts immediately after TTY auto-login on `graphical.target`.
+* The GPU is released before switching between Steam and Plasma.
+* No background display manager processes consuming resources.
 
 ### 2. Is NVIDIA supported?
-Yes, NVIDIA GPUs are supported via the **NVK (Vulkan-Nouveau)** driver stack.
+Yes, both open-source (**NVK/Nouveau** via Mesa) and proprietary NVIDIA drivers are supported. The installer automatically deploys the appropriate packages.
 > [!IMPORTANT]
-> For the best experience (HDR, advanced frame-pacing), AMD (Mesa/RADV) remains the recommended hardware. Proprietary NVIDIA drivers are **not compatible** with the Gamescope-session logic and will be skipped by the installer.
+> For the best experience (HDR, advanced frame-pacing), AMD (Mesa/RADV) remains the recommended hardware.
+>
+> **Proprietary drivers + Gamescope**: To use Gamescope with proprietary drivers, you **must** enable DRM Kernel Mode Setting (KMS) by adding `nvidia-drm.modeset=1` to your bootloader. See the [Arch Wiki: NVIDIA DRM kernel mode setting](https://wiki.archlinux.org/title/NVIDIA#DRM_kernel_mode_setting) for instructions.
 
 ### 3. How do I access the terminal if the UI is frozen?
 Since there is no Desktop Environment behind Steam Mode, use the Linux Virtual Terminals:
@@ -45,7 +47,7 @@ This is expected on non-Valve hardware. We provide **Compatibility Shims** that 
 ## 💻 Logic & Control Center
 
 ### 7. What is the "Atomic Write" technique?
-To prevent file corruption during power loss, the Python engine writes data to a `.tmp` file, performs a hardware sync (`fsync`), and then replaces the target file. This ensures your `config.yaml` or `next_session` files are always valid.
+A write pattern (tmp file → `fdatasync()` → `rename()`) that ensures files like `config.yaml` and `next_session` are never left in a partial state after a power loss. The full protocol is documented in [Utilities Engine](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Utilities-Engine).
 
 ### 8. How do I switch to Desktop Mode?
 1. **From Steam**: Use the "Switch to Desktop" button in the Steam Power menu.
@@ -70,10 +72,13 @@ The project uses a **non-destructive** approach. We don't modify core system bin
 > If you update the Kernel, ensure your **Early KMS** is rebuilt so the driver loads before the `steamos_diy` service starts.
 
 ### 11. Where are the configuration files?
-We follow a strict **SSOT (Single Source of Truth)** hierarchy:
-1. **System Level**: `/etc/default/steamos_diy.conf` (Defines paths for binaries and global log levels).
-2. **User Level**: `~/.config/steamos_diy/config.yaml` (Your Gamescope and Global Environment settings).
-3. **Game Level**: `~/.config/steamos_diy/games.d/*.yaml` (Per-game specific overrides).
+| Level | Path | Purpose |
+| :--- | :--- | :--- |
+| System | `/etc/default/steamos_diy.conf` | Binary paths, log level, timeouts |
+| User | `~/.config/steamos_diy/config.yaml` | Gamescope flags and global env vars |
+| Game | `~/.config/steamos_diy/games.d/*.yaml` | Per-game overrides |
+
+See [Architecture](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Architecture) for the complete filesystem hierarchy.
 
 ### 12. Where can I find the logs for debugging?
 We use the **System Journal**. Use the following command or check the **Logs** tab in the Control Center:
