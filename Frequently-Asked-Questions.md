@@ -9,7 +9,7 @@ This page outlines common technical inquiries regarding the SteamMachine-DIY arc
 
 ## 🛠️ General Questions
 
-### 1. Why replace SDDM/GDM?
+### 1. Why replace SDDM/Plasmalogin?
 Traditional display managers conflict with Gamescope's requirement for exclusive display control. Replacing them with `steamos_diy.service` means:
 * The service starts immediately after TTY auto-login on `graphical.target`.
 * The GPU is released before switching between Steam and Plasma.
