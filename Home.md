@@ -24,7 +24,7 @@
 ### 🛠️ Tools & Maintenance
 * 🛠️ **[SteamMachine-DIY Control Center](https://github.com/dlucca1986/SteamMachine-DIY/wiki/SteamMachine-DIY-Control-Center)**: Reference for the PyQt6 configuration dashboard.
 * 📦 **[Backup & Recovery](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Backup-&-Recovery)**: Procedures for system state restoration.
-* 🔍 **[Troubleshooting & Logs](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Troubleshooting)**: Decoding `qlog` tags, solving GPU DRI locks, and handling TTY handovers.
+* 🔍 **[Troubleshooting & Logs](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Troubleshooting)**: Decoding `jlog` tags, solving GPU DRI locks, and handling TTY handovers.
 * ❓ **[Frequently Asked Questions](https://github.com/dlucca1986/SteamMachine-DIY/wiki/Frequently-Asked-Questions)**: Common implementation queries.
 
 ---
