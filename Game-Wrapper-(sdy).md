@@ -1,4 +1,4 @@
-[![Version](https://img.shields.io/badge/Version-1.0.0-blue.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
+[![Version](https://img.shields.io/badge/Version-1.3.4-blue.svg)](https://github.com/dlucca1986/SteamMachine-DIY)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Code Style: PEP8](https://img.shields.io/badge/Code%20Style-PEP8-brightgreen.svg)](https://www.python.org/dev/peps/pep-0008/)
 [![Language: Python](https://img.shields.io/badge/Language-Python-3776AB.svg?logo=python&logoColor=white)](#)
@@ -8,22 +8,19 @@ This page outlines the execution wrapper responsible for process interception an
 ---
 
 ## 🧠 Discovery Logic
-When `sdy %command%` is executed, the script performs a hierarchical search for a configuration profile in `~/.config/steamos_diy/games.d/`:
+When `sdy %command%` is executed, the script performs a hierarchical lookup for a configuration profile in `~/.config/steamos_diy/games.d/` (first hit wins):
 
-1. **Steam AppID**: If `SteamAppId` is present, it scans YAML files for a matching `STEAM_APPID` or `SDY_ID`.
-2. **Path-Based Discovery (Climbing Logic)**: If no ID matches, `sdy` identifies the executable path and performs an upward search (up to 3 directory levels). It attempts to match:
-    * The executable filename (e.g., `Cyberpunk2077.yaml`).
-    * The parent directory name (to handle generic launchers like `start.exe`).
-3. **Exclusion**: The engine automatically ignores common system/bin folders (`bin`, `x64`, `common`) during the search.
+1. **Steam AppID**: If the `SteamAppId` environment variable is set, each YAML file's first 1024 bytes are scanned for `STEAM_APPID: <id>` or `SDY_ID: <id>`.
+2. **Effective name**: If no ID match is found, `sdy` derives a lookup key from the executable path. If the executable stem is a generic word (`start`, `run`, `launcher`, `launch`, `game`, `main`), the parent directory name is used instead. Then `<games.d>/<eff_name>.yaml` is checked.
+3. **Raw stem fallback**: If the effective-name file is absent, `<games.d>/<stem>.yaml` is tried as a last resort.
 
 ---
 
 ## 🛠️ Configuration Hierarchy
-`sdy.py` merges configurations using a cascading priority system. Values defined at lower levels are overridden by higher levels:
+`sdy.py` merges configurations in two layers (higher number wins):
 
-1. **System Defaults**: `/etc/default/steamos_diy.conf`
-2. **Global User Manifesto**: `~/.config/steamos_diy/config.yaml`
-3. **Game-Specific Profile**: `.yaml` file found in `games.d/`.
+1. **Global User Config**: `~/.config/steamos_diy/config.yaml` — `env_vars` applied first; `GAME_WRAPPER` / `GAME_EXTRA_ARGS` used as fallback when the profile does not define them.
+2. **Game-Specific Profile**: `.yaml` file found in `games.d/` — `env_vars` applied on top of globals; `GAME_WRAPPER` / `GAME_EXTRA_ARGS` override the global values when present.
 
 ### Mapping Table
 | Key | Type | Description |
@@ -34,7 +31,7 @@ When `sdy %command%` is executed, the script performs a hierarchical search for 
 
 ---
 
-## 🛡️ Atomic Execution
+## 🔄 Process Replacement
 To maintain a clean process tree, `sdy` uses `os.execvpe`. The launcher process is replaced by the game process, ensuring that the `GAME_WRAPPER` becomes the direct parent of the game.
 
 ```python
@@ -44,11 +41,12 @@ full_cmd.extend(raw_args)
 if extra:
     full_cmd.extend(shlex.split(str(extra)))
 
-# Process replacement
+# Resolve the real executable path, then replace this process
+executable = shutil.which(full_cmd[0])
 os.execvpe(executable, full_cmd, os.environ)
 ```
 
-**YAML Resilience**: If a game-specific YAML contains syntax errors, `load_yaml_safe` catches the exception, logs a `YAML_PARSE_ERR`, and defaults to the global configuration, ensuring the game launches regardless of profile corruption.
+**YAML Resilience**: If a profile YAML is missing or unparseable, `load_yaml_safe` returns `{}` silently. The game still launches using only the global `config.yaml` values — no error is raised and no message is logged.
 
 ---
 
@@ -68,19 +66,14 @@ To enable the wrapper for any game:
 
 To verify if `sdy` has correctly identified your game and applied the right config, check the centralized log via the **Control Center** or the system journal.
 
-**Real-world Log Example:**
-`STEAM: Profile via AppID [1091500] -> cyberpunk.yaml`
-`STEAM: EXEC: mangohud gamemoderun Cyberpunk2077...`
-
-| Log Component | Description |
-| :--- | :--- |
-| `STEAM` | The primary tag for game discovery and launch events. |
-| `Profile via AppID` | Indicates a successful match using the Steam AppID. |
-| `Profile Loaded by Name`| Indicates a match found via Executable or Folder name climbing. |
-| `EXEC` | Shows the final command being executed, including wrappers and extra arguments. |
+| Log message | Level | Description |
+| :--- | :--- | :--- |
+| `GAME_LAUNCH: <stem> (AppID: <id>)` | INFO | Emitted just before `os.execvpe`; confirms the resolved stem and AppID. |
+| `EXECUTION_FAILED: <err>` | ERROR | Binary not found or `execvpe` failed; process exits with code 1. |
+| `SCAN_ERROR: <dir> - <err>` | DEBUG | `games.d/` directory could not be scanned (e.g. missing directory). |
 
 > [!TIP]
-> If a profile is not found after the 3-level directory climb, the script will skip the "Profile Loaded" message and proceed using only the global environment variables defined in `config.yaml`.
+> If no profile is found, `sdy` proceeds silently using only the global `config.yaml` values — no "profile not found" message is logged.
 
 ---
 **[⬅️ Back to Home](https://github.com/dlucca1986/SteamMachine-DIY/wiki)**.
