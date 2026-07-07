@@ -1,6 +1,7 @@
 ### 🏗️ Core & Setup
 * **[[Project Overview]]**
 * **[[Installer Workflow]]**
+* **[[Updating]]**
 * **[[Architecture]]**
 * **[[Utilities Engine]]**
 * **[[Zero-DM Setup]]**
