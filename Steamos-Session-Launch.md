@@ -62,7 +62,6 @@ Before the user's `env_vars`, the launcher applies a fixed map of **session vari
 | `vk_xwayland_wait_ready=false` | Read by gamescope and its Vulkan WSI layer; value as in Valve's session (session tweak, no Steam control) |
 | `SDL_VIDEO_MINIMIZE_ON_FOCUS_LOSS=0` | Keep SDL games up on focus loss (session tweak) |
 | `ENABLE_GAMESCOPE_WSI=1`, `VKD3D_SWAPCHAIN_LATENCY_FRAMES=3`, `WINEDLLOVERRIDES=dxgi=n` | Proton/vkd3d session defaults (session tweak, no Steam control) |
-| `STEAM_MULTIPLE_XWAYLANDS=1` | Tells Steam the session has more than one Xwayland server. Gamescope starts one by default and a second only with `--xwayland-count 2` in your `flags` (checked on gamescope 3.17.0); the shipped `config.yaml` doesn't set it (session tweak, no Steam control) |
 | `SRT_LOG_TO_JOURNAL=1` | Routes Steam's own `steam-runtime-tools` logger to the journal (session tweak, no Steam control) |
 | `SRT_URLOPEN_PREFER_STEAM=1` | Links clicked in Game Mode open in Steam's own overlay browser instead of `steam-runtime-tools`' `xdg-open` reaching for a desktop browser (session tweak, no Steam control) |
 | `QT_QPA_PLATFORM_THEME=kde` | Plasma styling (icons) for Qt apps inside gamescope (session tweak, no Steam control) |
@@ -71,15 +70,6 @@ Before the user's `env_vars`, the launcher applies a fixed map of **session vari
 The values come from Valve's gamescope-session. Checked on this project's machines: `ENABLE_GAMESCOPE_WSI` (the layer's `[Gamescope WSI]` lines appear in the journal), `SRT_LOG_TO_JOURNAL` (Steam's logs reach the journal via `srt-logger`), `QT_QPA_PLATFORM_THEME=kde` (needs Plasma's `KDEPlasmaPlatformTheme6.so`, present); the others are used as Valve's session uses them.
 
 These don't depend on the display. **Display-dependent** capabilities — VRR (`STEAM_GAMESCOPE_VRR_SUPPORTED`) and HDR (`STEAM_GAMESCOPE_HDR_SUPPORTED`) — are deliberately left out: declare them in your own `env_vars` **only when your monitor supports them**. Since user `env_vars` are applied after `GAME_MODE_ENV`, they can override any of these defaults.
-
----
-
-## ⚙️ Post-Start Hook
-After Gamescope is spawned, the launcher checks `post_start_cmds` from `config.yaml`. If the list is non-empty, a **background thread** sleeps `POST_START_DELAY` seconds (SSoT, default `2.0s`) and then runs each command via `spawn_native` (detached, `start_new_session=True`) — unless the session was already detected as crashed by then, in which case the commands are skipped (see Validation Window & Recovery below). The check runs once, when the delay ends: a session that crashes after that (between `POST_START_DELAY` and `VALIDATION_TIMEOUT`) has already run them.
-
-This mechanism is designed for runtime calls that require the Gamescope socket to be open (e.g. `gamescopectl`). Commands are only dispatched for the `steam` session target — the Plasma desktop session does not trigger this hook.
-
-* **Tags used by this module**: `STEAM` — `POST_START_CMD: <cmd>` logged at INFO after each command is dispatched; a malformed entry (unbalanced quote) falls back to a plain whitespace split and still runs, logged as `BAD_POST_START_CMD` at `WARN`; skipped entirely after a detected crash, logged as `POST_START_CMDS_SKIPPED` at `DEBUG`.
 
 ---
 
